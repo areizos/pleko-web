@@ -3408,3 +3408,9 @@ body,
   .stream__stage { min-height: 11.5rem; gap: 0.1rem; }
   .stream__pill { font-size: 0.88rem; padding: 0.45rem 0.85rem; }
 }
+
+/* Desktop only (above 1000px): slightly taller menu bar and bigger logo. Tablets and phones keep their sizes. */
+@media (min-width: 1001px) {
+  .site-header__inner { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+  .brand__logo { height: 36px; }
+}
