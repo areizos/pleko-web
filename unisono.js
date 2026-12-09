@@ -97,12 +97,12 @@
   for(var j=0;j<N-1;j++){var th=document.createElement('div');th.className='thread';stack.appendChild(th);threads.push(th);}
   var nodes=[];
   segs.filter(function(s){return s.type==='L'}).forEach(function(s,li){
-    [0.3,0.7].forEach(function(f,n){
+    [0.2,0.5,0.8].forEach(function(f,n){
       var el=document.createElement('div');el.className='node';
       var t1=document.createElement('div'),t2=document.createElement('div');t1.className=t2.className='tail';
       stack.appendChild(t2);stack.appendChild(t1);stack.appendChild(el);
       var c0=Math.floor(Math.random()*MN*MN), adj=mazes[li].adj;
-      nodes.push({el:el,t1:t1,t2:t2,base:s.start+s.len*f,last:0,layer:li,cell:c0,prev:-1,next:-1,f:0,v:0,pause:0,fall:-1,fromL:li,fadeT:-1,born:0});
+      nodes.push({el:el,t1:t1,t2:t2,base:s.start+s.len*f,last:0,layer:li,cell:c0,prev:-1,next:-1,f:0,v:0,pause:0,fall:-1,fromL:li,fadeT:-1,toL:-1,born:0});
     });
   });
   var labels=LABELS.map(function(d){
@@ -114,7 +114,7 @@
 
   var k=1,cx=0,cy=0,scrollMode=false;
   function layout(){
-    var w=stage.clientWidth, small=w<430, labelW=small?126:176, leader=small?14:38;
+    var w=stage.clientWidth, small=w<430, labelW=small?142:176, leader=small?14:38;
     k=Math.max(0.5,Math.min(1,(w-labelW-leader-14)/283));
     if(scrollMode){var oneCol=copy.getBoundingClientRect().bottom<=stage.getBoundingClientRect().top+4, avail=pinH()-(oneCol?copy.offsetHeight+40:0)-110; k=Math.max(0.42,Math.min(k,avail/((150+4*GAP_LOOSE*SIN+50))));}
     var h=Math.round((150+4*GAP_LOOSE*SIN+50)*k);
@@ -148,9 +148,18 @@
     }}
   }
   var DIRS=[[1,0],[-1,0],[0,1],[0,-1]], TX=[0,0,0,0,0], TY=[0,0,0,0,0], tiltDir=[0,1,2,3,0], tiltT=[0.4,0.9,0.2,1.1,0.6];
+  function onLayer(i){var c_=0;nodes.forEach(function(m){if(m.layer===i&&m.fall<0&&m.fadeT<0)c_++;});return c_;}
+  function refill(i){
+    // keep at least 3 marbles on every board: borrow the oldest one from the fullest board
+    if(snapped||onLayer(i)>=3) return;
+    var best=-1,bc=3; for(var j_=0;j_<N;j_++){var c_=onLayer(j_); if(j_!==i&&c_>bc){bc=c_;best=j_;}}
+    if(best<0) return;
+    var pool=nodes.filter(function(m){return m.layer===best&&m.fall<0&&m.fadeT<0;}).sort(function(a,b_){return a.born-b_.born;});
+    if(pool.length){pool[0].fadeT=0;pool[0].toL=i;}
+  }
   function stepTilt(i,dt,amp){
     tiltT[i]-=dt;
-    if(tiltT[i]<=0){ tiltT[i]=1.5+Math.random()*1.5; var d=Math.floor(Math.random()*4), dd_=mazes[i].dist;
+    if(tiltT[i]<=0){ tiltT[i]=1.5+Math.random()*1.5; refill(i); var d=Math.floor(Math.random()*4), dd_=mazes[i].dist;
       if(dd_&&Math.random()<0.35){ var on=nodes.filter(function(m){return m.layer===i&&m.fall<0;});
         if(on.length){var m=on[Math.floor(Math.random()*on.length)], best=-1, bd=dd_[m.cell];
           mazes[i].adj[m.cell].forEach(function(nb){if(dd_[nb]<bd){bd=dd_[nb];best=nb;}});
@@ -161,11 +170,11 @@
   }
   function stepMouse(n,dt){
     if(n.fadeT>=0){var was=n.fadeT; n.fadeT+=dt;
-      if(was<0.3&&n.fadeT>=0.3){n.layer=N-1;n.cell=Math.floor(Math.random()*12);n.next=-1;n.f=0;n.v=0;n.born=clock;}
+      if(was<0.3&&n.fadeT>=0.3){n.layer=(n.toL>=0?n.toL:N-1);n.toL=-1;n.cell=Math.floor(Math.random()*12);n.next=-1;n.f=0;n.v=0;n.born=clock;}
       if(n.fadeT>=0.6)n.fadeT=-1; if(n.fadeT>=0&&n.fadeT<0.3)return;}
     if(n.fall>=0){n.fall+=dt/0.55; if(n.fall>=1){n.fall=-1;n.v=0;
         if(n.layer===0){var low=nodes.filter(function(m){return m.layer===0&&m.fall<0&&m.fadeT<0&&m!==n;});
-          if(low.length>=3){low.sort(function(a,b_){return a.born-b_.born;});low[0].fadeT=0;}}
+          if(low.length>=4){low.sort(function(a,b_){return a.born-b_.born;});low[0].fadeT=0;low[0].toL=N-1;}}
       } return;}
     var D_=DIRS[tiltDir[n.layer]], want=n.cell+D_[0]+D_[1]*MN;
     if(n.next<0){
@@ -174,7 +183,7 @@
     } else if(n.next-n.cell===-(D_[0]+D_[1]*MN)){ var tmp=n.cell;n.cell=n.next;n.next=tmp;n.f=1-n.f;n.v=0; }
     n.v=Math.min(4,n.v+6*dt); n.f+=n.v*dt;
     if(n.f>=1){ n.cell=n.next; n.next=-1; n.f=0;
-      if(n.cell===HOLE[n.layer]&&!snapped){n.fromL=n.layer;n.layer-=1;n.fall=0;n.v=0;n.born=clock;}
+      if(n.cell===HOLE[n.layer]&&!snapped&&onLayer(n.layer)>=3){n.fromL=n.layer;n.layer-=1;n.fall=0;n.v=0;n.born=clock;}
     }
   }
 
