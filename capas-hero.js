@@ -28,7 +28,7 @@
   }
   for(var j=0;j<NL-1;j++){beams.push({e:el('ch-beam',box),op:0,h:0})}
   for(var q=0;q<2;q++)pk.push(el('ch-pk',box));
-  var labTxt=['📥|Lo que llega|datos y mensajes','🔗|Tus herramientas|las que ya usas','🤖|Un paso de IA|con revisión humana','✅|Hecho|y avisado'];
+  var labTxt=['1|Lo que llega|datos y mensajes','2|Tus herramientas|las que ya usas','3|Un paso de IA|con revisión humana','✓|Hecho|y avisado'];
   var lab=labTxt.map(function(t){t=t.split('|');var li=document.createElement('li');li.innerHTML='<span class="em">'+t[0]+'</span><span><b>'+t[1]+'</b><small>'+t[2]+'</small></span>';labs.appendChild(li);return li});
   var T_LAYER=1.5,T_JUMP=.9,T_REST=1.4,PL=P.map(len);
   var cycle=0;PL.forEach(function(x){cycle+=x*T_LAYER});cycle+=(NL-1)*T_JUMP+T_REST;
