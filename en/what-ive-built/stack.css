@@ -7,3 +7,10 @@
 .hc-stack dd span{font-size:12.5px;line-height:1.3;padding:.25rem .6rem;border-radius:99px;background:#e1f5ee;color:#0b3d3d}
 .hc-stack dd.sec span{background:#0b3d3d;color:#8ff6d0}
 @media (max-width:600px){.hc-stack dl{grid-template-columns:1fr;gap:.2rem}.hc-stack dd{margin-bottom:.5rem}}
+/* Problem / idea / what changed lines, star card (pleko HQ) and principles */
+.hc-why{margin:.15rem 0;font-size:.95em;line-height:1.5}
+.hc-why strong{color:#006565}
+.hc-why{max-width:68ch}
+.hc-star{border:2px solid #006565!important;box-shadow:0 0 0 5px #e1f5ee}
+.hc-sub{margin:-.2rem 0 .2rem;font-weight:600;color:#006565}
+.hc-principles .card h3{color:#006565}
