@@ -133,3 +133,8 @@
 .gx-path li.now:before{background:var(--o);border-color:var(--o);box-shadow:0 0 0 4px rgba(204,85,0,.2)}
 .gx-path li small{display:block;color:var(--mut);font-size:10.5px}
 .gx-timer .w{display:none}.gx-timer.done .n{display:none}.gx-timer.done .w{display:inline;color:var(--t)}
+/* Graphic beside the H1 on service pages */
+.sh-grid{display:grid;gap:2rem;align-items:center}
+.sh-art{width:100%;max-width:440px;justify-self:center}
+@media (min-width:960px){.sh-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:3.5rem}}
+.sh-art .gx p{font-size:inherit;max-width:none}
