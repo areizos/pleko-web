@@ -41,7 +41,7 @@
 .capas-sum{display:flex;align-items:center;gap:10px;margin:1.1rem auto 0;max-width:26rem;background:#fff;border-radius:10px;padding:12px 14px;box-shadow:0 8px 24px rgba(40,30,10,.08);font-size:15px}
 .capas-sum span.t{flex:1}
 .capas-sum em{font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-style:normal;background:var(--t);color:#fff;border-radius:6px;padding:6px 9px}
-@media(max-width:480px){.capas{--L:106px;--lead:10px}.capas-labels{width:9.6rem}.capas-labels b{font-size:12.5px}.capas-sum{font-size:14px}}
+@media(max-width:480px){.capas{--L:106px;--lead:10px}.capas-labels{width:10rem}.capas-labels small{font-size:10px}.capas{--L:100px}.capas-labels b{font-size:12.5px}.capas-sum{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.capas-l,.capas-labels li{transition:none}.capas.js:not(.in) .capas-l{transform:translateZ(calc(var(--i)*var(--dz)))}.capas.js:not(.in) .capas-labels li{opacity:1}}
 
 /* Hero concept: layers drift together, nodes run along each layer and jump between layers (capas-hero.js) */
