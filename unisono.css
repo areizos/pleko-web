@@ -1,0 +1,18 @@
+/* pleko "in unison" stack section (light-DOM part; the stage itself is styled inside unisono.js) */
+.uni{position:relative}
+.uni.is-scroll{height:calc(var(--uni-pin,700px) + 1200px)}
+.uni-pin{position:relative;display:grid;align-items:center}
+.uni.is-scroll .uni-pin{position:sticky;top:0;height:var(--uni-pin,700px)}
+.uni-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:3rem;align-items:center;width:100%}
+.uni-copy .section-head{margin-bottom:1.25rem}
+.uni-pill{display:inline-flex;align-items:center;gap:12px;background:#fff;border:1px solid #e3e8e7;border-radius:10px;padding:10px 12px 10px 14px;box-shadow:0 6px 18px rgba(11,61,61,.06);font-size:14px;font-weight:500;max-width:100%}
+.uni-badge{font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:6px 8px;border-radius:6px;background:#f0eded;color:#5c6767;transition:background-color .4s,color .4s;flex:none}
+.uni.is-connected .uni-badge{background:#8ff6d0;color:#0b3d3d}
+.uni-hint{font-size:13px;color:#5c6767;margin:14px 0 0;transition:opacity .4s}
+.uni.is-connected .uni-hint{opacity:0}
+.uni-pause{font:500 12px/1 Inter,system-ui,sans-serif;color:#5c6767;background:none;border:1px solid #e3e8e7;border-radius:8px;padding:8px 10px;margin-top:12px;cursor:pointer}
+.uni-pause:hover{color:#1b1c1c;border-color:#bdc9c8}
+.uni-line{position:absolute;background:#006565;border-radius:1px;pointer-events:none;z-index:3;transition:background-color .5s}
+.uni-line--dim{background:#cfd8d7}
+@media (max-width:900px){.uni-cols{grid-template-columns:1fr;gap:.75rem}.uni-copy .section-head{margin-bottom:.75rem}.uni-copy .h2{font-size:1.45rem}.uni-hint{margin-top:8px}.uni-pause{margin-top:8px}}
+@media (prefers-reduced-motion:reduce){.uni-pause,.uni-hint{display:none}.uni-line{display:none}}
