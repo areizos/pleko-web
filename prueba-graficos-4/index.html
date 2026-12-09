@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="robots" content="noindex, nofollow"/><title>Prueba interna: gráficos para la web</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3"/><link rel="stylesheet" href="/style.css?v=63"/><link rel="stylesheet" href="/gfx.css?v=2"/>
+<style>
+body{padding:2rem 1rem 4rem;background:#fcf9f8;font-family:Inter,system-ui,sans-serif;color:#0b3d3d}
+.intro{max-width:1100px;margin:0 auto 2.5rem;font-size:14px;color:#5c6767}
+.item{max-width:1100px;margin:0 auto 3.5rem;display:grid;gap:1.5rem;align-items:center;padding-bottom:3rem;border-bottom:1px solid #e3e8e7}
+@media(min-width:900px){.item{grid-template-columns:1fr 1.1fr}}
+.item h2{font:600 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#006565;margin:0 0 .4rem}
+.item h3{font-size:22px;margin:0 0 .6rem}
+.item p{margin:.3rem 0;font-size:14.5px;line-height:1.55;color:#33433f;max-width:46ch}
+.item code{font-size:13px;background:#e1f5ee;padding:1px 6px;border-radius:5px}
+</style><style>
+.fx{--t:#006565;--m:#8ff6d0;--o:#CC5500;--ink:#0b3d3d;position:relative;font-family:Inter,system-ui,sans-serif;color:var(--ink)}
+.fx [data-s]{opacity:0;transform:translateY(6px);transition:opacity .5s ease,transform .5s ease}.fx [data-s].show{opacity:1;transform:none}
+/* A receipt */
+.rc{width:270px;margin:0 auto;background:#fff;padding:18px 18px 26px;font:12px/1.6 "Courier New",ui-monospace,monospace;box-shadow:0 20px 40px -22px rgba(0,60,60,.45);
+ -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 8px) no-repeat,radial-gradient(circle 6px at 8px 100%,transparent 6px,#000 6.5px) bottom/16px 8px repeat-x;
+ mask:linear-gradient(#000 0 0) top/100% calc(100% - 8px) no-repeat,radial-gradient(circle 6px at 8px 100%,transparent 6px,#000 6.5px) bottom/16px 8px repeat-x}
+.rc h4{font:700 14px "Courier New",monospace;text-align:center;margin:0}.rc .c{text-align:center;color:#6b7a77;font-size:11px}
+.rc hr{border:0;border-top:1px dashed #b9c9c4;margin:8px 0}.rc .r{display:flex;justify-content:space-between}.rc .r.x span:last-child{color:var(--o)}
+.rc .tot{font-weight:700;font-size:14px}.rc .tot span:last-child{color:var(--t)}.rc .bc{height:26px;margin-top:10px;background:repeating-linear-gradient(90deg,#0b3d3d 0 2px,#fff 2px 4px,#0b3d3d 4px 5px,#fff 5px 8px)}
+/* B sticky notes */
+.sn{width:300px;height:280px;margin:0 auto;position:relative}
+.sn .mon{position:absolute;inset:30px 20px 60px;background:#fff;border:3px solid var(--ink);border-radius:10px}
+.sn .mon:after{content:"";position:absolute;left:50%;bottom:-40px;width:60px;height:34px;margin-left:-30px;border:3px solid var(--ink);border-top:0;border-radius:0 0 6px 6px}
+.sn .n{position:absolute;width:74px;height:64px;padding:6px;font:600 10.5px/1.25 "Comic Sans MS","Chalkboard SE",cursive;background:#fff3a6;box-shadow:0 3px 6px rgba(0,0,0,.15);transition:transform .7s cubic-bezier(.5,-0.4,.7,1),opacity .6s}
+.sn .n:nth-child(odd){background:#ffd7c2}.sn.clean .n{transform:translate(var(--x),320px) rotate(40deg);opacity:0}
+.sn .todo{position:absolute;inset:44px 36px 74px;font-size:12px;opacity:0;transition:opacity .6s .5s}.sn.clean .todo{opacity:1}
+.sn .todo div{padding:4px 0;border-bottom:1px solid #eef3f1}.sn .todo div:before{content:"✓ ";color:var(--t);font-weight:700}
+.sn .todo b{display:block;font-size:11px;color:var(--t);letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+/* C thread */
+.th{width:100%;max-width:440px;margin:0 auto}.th svg{width:100%;height:auto;display:block}
+.th .mess{fill:none;stroke:#7fbfae;stroke-width:3;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 2.2s ease,opacity .8s}
+.th.a .mess{stroke-dashoffset:0}.th.b .mess{opacity:0}
+.th .line{fill:none;stroke:var(--t);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:400;stroke-dashoffset:400;transition:stroke-dashoffset 1.2s ease}
+.th.b .line{stroke-dashoffset:0}.th .dot{fill:var(--o);opacity:0}.th.c .dot{opacity:1;animation:th-run 2.4s ease-in-out infinite}
+@keyframes th-run{0%{transform:translateX(0)}100%{transform:translateX(330px)}}
+.th .cap{display:flex;justify-content:space-between;font:600 12px Inter,sans-serif;color:#5c6767;margin-top:6px}.th .cap b{color:var(--t)}
+/* D kinetic type */
+.kt{background:var(--ink);color:#e9f2ef;border-radius:14px;padding:26px 26px 30px;font:700 30px/1.15 Inter,sans-serif;letter-spacing:-.02em;min-height:250px}
+.kt s{text-decoration-color:var(--o);text-decoration-thickness:3px;color:#7d9c97;display:block}
+.kt em{font-style:normal;color:var(--m);display:block;font-size:44px;margin-top:8px}.kt small{display:block;font:500 13px Inter,sans-serif;color:#9fbcb6;margin-top:12px;letter-spacing:0}
+/* E coffee */
+.cf{display:flex;gap:26px;align-items:center;justify-content:center;padding-top:34px}
+.cup{position:relative;width:110px;height:120px}
+.cup .body{position:absolute;left:0;bottom:0;width:96px;height:96px;border:4px solid var(--ink);border-top-width:4px;border-radius:0 0 30px 30px;overflow:hidden;background:#fff}
+.cup .body i{position:absolute;left:0;right:0;bottom:0;height:80%;background:#b59b86;transition:background 1s}
+.cup.warm .body i{background:#7a4a2a}
+.cup .h{position:absolute;right:0;top:42px;width:26px;height:36px;border:4px solid var(--ink);border-left:0;border-radius:0 18px 18px 0}
+.cup .st{position:absolute;bottom:100px;width:6px;height:24px;border-radius:6px;background:#c9dcd6;opacity:0}.cup.warm .st{animation:cf-st 2.4s ease-in-out infinite}
+.cup .st:nth-child(1){left:28px}.cup .st:nth-child(2){left:46px;animation-delay:.6s}.cup .st:nth-child(3){left:64px;animation-delay:1.2s}
+@keyframes cf-st{0%{transform:translateY(8px) scaleY(.6);opacity:0}50%{opacity:.9}100%{transform:translateY(-14px);opacity:0}}
+.cup .ice{position:absolute;left:30px;top:-16px;font-size:20px;transition:opacity .4s}.cup.warm .ice{opacity:0}
+.cf .num{font:800 64px/1 Inter,sans-serif;color:var(--o);transition:color .6s}.cf .num.ok{color:var(--t)}
+.cf .lbl{font-size:13px;color:#5c6767;max-width:16ch}
+.cf .v1,.cf .v2{display:none}.cf .num:not(.ok) .v1,.cf .num.ok .v2{display:inline}
+@media (prefers-reduced-motion:reduce){.fx [data-s]{opacity:1;transform:none}.cup .st,.th .dot{animation:none}}
+</style></head><body>
+<p class="intro">Página de prueba interna (no indexada, sin enlaces). Otra dirección: menos pantallas, más ilustración, tipografía y un punto de humor. Para comparar con las tandas 1 y 2. Datos inventados. Cada uno se repite con calma mientras está a la vista.</p>
+
+<section class="item"><div><h2>A · Ticket de tu semana</h2><h3>El tique de compra de una semana con pleko</h3><p><b>Dónde:</b> Portada, sección de resultados, o <code>/servicios/</code>.</p><p><b>Por qué:</b> formato que todo el mundo reconoce y nadie espera en una web de IA. El humor está en las líneas: «Reuniones que podían ser un email: 0».</p></div><div class="gx fx" data-rest="6000"><div class="rc"><h4>PLEKO · TU SEMANA</h4><div class="c">Barcelona · gracias por su visita</div><hr><div class="r" data-s="600"><span>Emails contestados</span><span>42</span></div><div class="r" data-s="450"><span>Facturas leídas</span><span>18</span></div><div class="r" data-s="450"><span>Copiar y pegar</span><span>0</span></div><div class="r x" data-s="450"><span>Reuniones que eran un email</span><span>0</span></div><div class="r" data-s="450"><span>Cafés tomados calientes</span><span>5/5</span></div><hr><div class="r tot" data-s="700"><span>TOTAL</span><span>6 h para ti</span></div><div class="c" data-s="600">IVA de estrés no incluido</div><div class="bc" data-s="300"></div></div></div></section>
+<section class="item"><div><h2>B · Lluvia de pósits</h2><h3>Los pósits se caen y queda una lista limpia</h3><p><b>Dónde:</b> Portada, sección «¿Te suena?» o <code>/ia-para-autonomos/</code>.</p><p><b>Por qué:</b> el caos de pósits es universal y gracioso, y la caída hace el cambio muy visible. Dibujo de línea, nada de pantallas brillantes.</p></div><div class="gx fx" data-rest="5000"><div class="sn"><div class="mon"></div><div class="n" style="left:8px;top:40px;transform:rotate(-8deg);--x:-60px">URGENTE (creo)</div><div class="n" style="left:96px;top:30px;transform:rotate(6deg);--x:20px">¿factura de Pepe??</div><div class="n" style="left:190px;top:44px;transform:rotate(-4deg);--x:80px">llamar a… ¿quién?</div><div class="n" style="left:30px;top:120px;transform:rotate(5deg);--x:-40px">contraseña: ver otro pósit</div><div class="n" style="left:120px;top:112px;transform:rotate(-7deg);--x:10px">responder a todos 😩</div><div class="n" style="left:200px;top:128px;transform:rotate(8deg);--x:60px">reunión 9h ¿o 10h?</div><div class="todo"><b>Hoy</b><div>Factura de Pepe enviada</div><div>Reunión: jueves 10h</div><div>3 emails respondidos</div></div></div><span style="display:none" data-s="2600" data-cls=".sn|clean"></span><span style="display:none" data-s="1500"></span></div></section>
+<section class="item"><div><h2>C · El hilo</h2><h3>Del nudo al hilo</h3><p><b>Dónde:</b> Portada (bajo «Primero simplifico, luego automatizo») o <code>/sobre-mi/</code>.</p><p><b>Por qué:</b> es la idea de la marca (pleko = tejer) en un solo gesto: un hilo enredado que se convierte en una línea limpia con el punto naranja recorriéndola. Sobrio y muy recordable.</p></div><div class="gx fx" data-rest="4000"><div class="th"><svg viewBox="0 0 370 180" aria-hidden="true"><path class="mess" d="M20 90 C 60 10, 90 170, 130 80 S 60 20, 110 60 S 220 170, 200 90 S 120 30, 230 50 S 300 160, 260 100 S 330 20, 350 90"/><path class="line" d="M20 90 H350"/><circle class="dot" cx="20" cy="90" r="7"/></svg><div class="cap"><span>Tu día ahora</span><b>Tu día, simplificado</b></div></div><span style="display:none" data-s="200" data-cls=".th|a"></span><span style="display:none" data-s="2800" data-cls=".th|b"></span><span style="display:none" data-s="1300" data-cls=".th|c"></span><span style="display:none" data-s="3000"></span></div></section>
+<section class="item"><div><h2>D · Tipografía en movimiento</h2><h3>Copiar. Pegar. Copiar. Pegar. Listo.</h3><p><b>Dónde:</b> Portada, franja a todo el ancho entre secciones.</p><p><b>Por qué:</b> sin dibujo ni pantalla: solo palabras grandes que se tachan solas. Es la dirección más editorial y la más rápida de leer.</p></div><div class="gx fx" data-rest="5000"><div class="kt"><s data-s="500">Copiar.</s><s data-s="500">Pegar.</s><s data-s="500">Copiar.</s><s data-s="500">Pegar.</s><em data-s="1000">Listo.</em><small data-s="900">Lo repetitivo, automatizado. Lo importante, para ti.</small></div></div></section>
+<section class="item"><div><h2>E · El café frío</h2><h3>Cafés que se te enfrían esta semana</h3><p><b>Dónde:</b> <code>/ia-para-autonomos/</code> o la sección de preguntas de la portada.</p><p><b>Por qué:</b> humor muy cercano: todo autónomo tiene un café olvidado en la mesa. El contador baja de 4 a 0 y el café vuelve a humear.</p></div><div class="gx fx" data-rest="5000"><div class="cf"><div class="cup cp"><span class="st"></span><span class="st"></span><span class="st"></span><span class="ice">🧊</span><div class="body"><i></i></div><div class="h"></div></div><div><div class="num nm"><span class="v1">4</span><span class="v2">0</span></div><div class="lbl">cafés que se te han enfriado esta semana</div></div></div><span style="display:none" data-s="2200" data-cls=".cp|warm;.nm|ok"></span></div></section>
+<script src="/gfx.js?v=2"></script></body></html>

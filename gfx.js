@@ -13,7 +13,7 @@
     function cycle() {
       timers = []; [].forEach.call(steps, function (s) { apply(s, false); });
       var t = 400;
-      [].forEach.call(steps, function (s) { t += +s.dataset.s || 900; timers.push(setTimeout(function () { apply(s, true); }, t)); });
+      [].forEach.call(steps, function (s) { t += s.dataset.s === "" ? 900 : +s.dataset.s; timers.push(setTimeout(function () { apply(s, true); }, t)); });
       timers.push(setTimeout(cycle, t + rest));
     }
     new IntersectionObserver(function (es) {
