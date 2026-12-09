@@ -57,6 +57,7 @@
       try { nodes = JSON.parse(b.textContent); } catch (err) { continue; }
       var d = document.createElement('div');
       d.innerHTML = chain(nodes, b.getAttribute('data-label'));
+      if (b.hasAttribute('data-play')) d.firstChild.classList.add('hc-play');
       b.replaceWith(d.firstChild);
     }
   }
