@@ -2,59 +2,17 @@
 <html lang="es"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="robots" content="noindex, nofollow"/><title>Prueba interna: nuevo hero</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3"/><link rel="stylesheet" href="/style.css?v=61"/>
 <style>body{padding:2rem 1rem;background:#fcf9f8}.cmp{display:grid;gap:2.5rem;max-width:1200px;margin:0 auto}@media(min-width:1000px){.cmp{grid-template-columns:1fr 1fr}}.cmp h2{font:600 14px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#006565;margin:0 0 1rem}.old svg{width:100%;height:auto}
-
-.lp{--t:#006565;--m:#8ff6d0;--o:#CC5500;max-width:640px;margin:0 auto;font-family:Inter,system-ui,sans-serif}
-.lp-screen{background:#123c3c;border-radius:18px 18px 6px 6px;padding:12px 12px 16px;box-shadow:0 24px 50px -24px rgba(0,60,60,.45)}
-.lp-win{background:#fcf9f8;border-radius:8px;overflow:hidden}
-.lp-bar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#e9f2ef;border-bottom:1px solid #d6e6e1}
-.lp-bar i{width:9px;height:9px;border-radius:50%;background:#c9dcd6}
-.lp-bar span{margin-left:10px;font-size:11px;color:#5c7470;background:#fff;border-radius:99px;padding:2px 12px}
-.lp-body{display:grid;grid-template-columns:150px 1fr;min-height:250px}
-.lp-side{border-right:1px solid #e3ece9;padding:16px 14px;display:flex;flex-direction:column;align-items:center;gap:6px;background:#f6faf8}
-.lp-ring{position:relative;width:76px;height:76px}
-.lp-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.lp-ring circle{fill:none;stroke-width:4}
-.lp-ring .bg{stroke:#e1f5ee}.lp-ring .fg{stroke:var(--t);stroke-linecap:round;stroke-dasharray:97.4;stroke-dashoffset:97.4;transition:stroke-dashoffset .9s ease}
-.lp-ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:17px;color:#0b3d3d}
-.lp-k{margin:4px 0 0;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#6b7d7a}
-.lp-v{margin:0;font-size:13px;color:#0b3d3d}.lp-v b{font-size:16px}
-.lp-next{margin-top:auto;font-size:11px;line-height:1.35;color:#0b3d3d;background:#fff;border:1px solid #d6e6e1;border-radius:8px;padding:7px 8px;width:100%}
-.lp-next span{display:block;font-size:9.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--o);font-weight:600}
-.lp-main{padding:16px 18px;display:flex;flex-direction:column}
-.lp-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
-.lp-head b{font-size:17px;color:#0b3d3d}.lp-head em{font-style:normal;font-size:12px;color:var(--t)}
-.lp-list{position:relative;display:flex;flex-direction:column;gap:10px;padding-left:22px}
-.lp-thread{position:absolute;left:6px;top:20px;bottom:20px;width:2px;background:#d6e6e1}
-.lp-dot{position:absolute;left:-4px;top:0;width:10px;height:10px;border-radius:50%;background:var(--o);box-shadow:0 0 0 4px rgba(204,85,0,.2),0 0 10px var(--o);opacity:0;transition:top .8s ease-in-out,opacity .3s}
-.lp-row{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #dfe9e6;border-radius:10px;padding:9px 11px;transition:border-color .4s,box-shadow .4s}
-.lp-row div{flex:1;min-width:0}
-.lp-row b{display:block;font-size:13px;color:#0b3d3d;font-weight:600}
-.lp-row small{display:block;font-size:11px;color:#6b7d7a;margin-top:1px}
-.lp-ic{width:28px;height:28px;border-radius:7px;background:#e1f5ee;display:grid;place-items:center;font-size:14px}
-.lp-st{font-size:10.5px;font-weight:600;padding:3px 8px;border-radius:99px;background:#f1f1ef;color:#7a7f7e;white-space:nowrap;transition:background .4s,color .4s}
-.lp-row.on{border-color:var(--t);box-shadow:0 0 0 3px var(--m)}
-.lp-row.ok{border-color:#bfe3d6}
-.lp-row.ok .lp-st{background:var(--m);color:#0b3d3d}
-.lp-done{margin:14px 0 0;font-size:13px;font-weight:600;color:var(--t);opacity:0;transform:translateY(4px);transition:opacity .6s,transform .6s}
-.lp.fin .lp-done{opacity:1;transform:none}
-.lp-base{height:14px;margin:0 -6%;background:linear-gradient(#dfe7e5,#c6d2cf);border-radius:0 0 14px 14px;position:relative}
-.lp-base:before{content:"";position:absolute;left:50%;top:0;width:18%;height:5px;transform:translateX(-50%);background:#b7c4c1;border-radius:0 0 8px 8px}
-@media (max-width:640px){
-  .lp-screen{border-radius:14px;padding:7px}.lp-base{display:none}
-  .lp-body{grid-template-columns:1fr}.lp-side{flex-direction:row;border-right:0;border-bottom:1px solid #e3ece9;padding:10px 12px;flex-wrap:wrap}
-  .lp-ring{width:50px;height:50px}.lp-ring b{font-size:12px}.lp-next{display:none}
-}
-</style></head><body>
+</style><link rel="stylesheet" href="/hero-laptop.css?v=2"/></head><body>
 <p style="max-width:1200px;margin:0 auto 2rem;font:14px Inter,sans-serif;color:#5c6767">Página de prueba interna (no indexada, sin enlaces). Recarga para ver la animación otra vez.</p>
 <div class="cmp"><div><h2>Nuevo · portátil</h2><div class="lp" id="lp" role="img" aria-label="Un portátil muestra tu semana: facturas registradas, reservas confirmadas y seguimientos enviados, todo hecho sin copiar y pegar.">
   <div class="lp-screen"><div class="lp-win">
-    <div class="lp-bar"><i></i><i></i><i></i><span>tu-negocio · panel</span></div>
+    <div class="lp-bar"><i></i><i></i><i></i><span><img class="lp-fav" src="/favicon.svg?v=3" alt="" width="14" height="14" />tu-negocio · panel</span><em class="lp-live"><i></i>en directo</em></div>
     <div class="lp-body">
-      <div class="lp-side">
+      <div class="lp-side"><p class="lp-clock">09<i>:</i><span id="lp-min">41</span></p>
         <div class="lp-ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" class="bg"/><circle cx="18" cy="18" r="15.5" class="fg" id="lp-ring"/></svg><b id="lp-pct">0%</b></div>
         <p class="lp-k">Esta semana</p>
         <p class="lp-v"><b id="lp-h">0</b> h ahorradas</p>
-        <div class="lp-next"><span>Siguiente</span>Llamada con cliente · 10:30</div>
+        <div class="lp-next"><span>Siguiente</span>Llamada con cliente · 10:30<b class="lp-caret"></b></div>
       </div>
       <div class="lp-main">
         <div class="lp-head"><b>Tu semana</b><em>lun – vie</em></div>
@@ -64,24 +22,11 @@
           <div class="lp-row" data-h="2"><span class="lp-ic">📅</span><div><b>Reservas confirmadas</b><small>8 reservas · calendario al día</small></div><span class="lp-st">Pendiente</span></div>
           <div class="lp-row" data-h="2"><span class="lp-ic">✉️</span><div><b>Seguimientos enviados</b><small>5 clientes · revisados por ti</small></div><span class="lp-st">Pendiente</span></div>
         </div>
-        <p class="lp-done">Todo hecho. Sin copiar y pegar.</p>
+        <p class="lp-sync"><i>↻</i> Sincronizado con tu email y tu calendario</p><p class="lp-done">Todo hecho. Sin copiar y pegar.</p>
       </div>
     </div>
   </div></div>
   <div class="lp-base"></div>
+  <button type="button" class="lp-pause" id="lp-pause" aria-label="Pausar animación" aria-pressed="false"></button>
 </div></div><div class="old"><h2>Actual · iMac dibujado</h2><svg class="hero__art" viewBox="40 14 900 506" data-crop="244 60 472 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración: un ordenador muestra tu semana hecha: facturas leídas y registradas, reservas confirmadas y emails de seguimiento enviados. En la mesa, dos notas tachadas: «¿en qué email estaba?» y «copiar a la hoja»." fill="none" stroke-linecap="round" stroke-linejoin="round"><defs><pattern id="hh-d" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1.3" fill="#006565" opacity=".16"/></pattern><filter id="hh-w" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></defs><rect width="960" height="540" fill="#fcf9f8"/><rect width="960" height="540" fill="url(#hh-d)"/><g filter="url(#hh-w)"><path d="M20 474C240 471 700 477 940 474" stroke="#006565" stroke-width="2.2" opacity=".55"/><rect x="250" y="70" width="460" height="344" rx="18" fill="#fff" stroke="#006565" stroke-width="3"/><rect x="264" y="84" width="432" height="286" rx="6" fill="#fcf9f8" stroke="#006565" stroke-width="1.8"/><path d="M250 378H710" stroke="#006565" stroke-width="2"/><path d="M442.0 414L432.0 470H528.0L518.0 414" fill="#e1f5ee" stroke="#006565" stroke-width="2.6"/><path d="M400.0 472H560.0" stroke="#006565" stroke-width="3.2"/><rect x="264" y="84" width="432" height="44" rx="5" fill="#e1f5ee" stroke="none"/><g transform="translate(277.0 91.0) scale(0.3)"><rect x="1" y="1" width="98" height="98" rx="22" fill="#fcf9f8" stroke="#006565" stroke-width="8.666666666666668"/><path transform="translate(16.288 66.211) scale(0.0860 -0.0860)" fill="#1f5f5f" stroke="none" d="M103 412Q104 434 98.0 443.5Q92 453 78 453Q67 453 49.0 447.5Q31 442 20 435L4 488Q20 497 42.0 505.5Q64 514 89.5 519.5Q115 525 140 525Q186 525 205.0 496.5Q224 468 218 420L191 199L199 197L234 326Q247 373 261.5 410.0Q276 447 295.5 472.5Q315 498 343.5 511.5Q372 525 412 525Q465 525 500.5 499.0Q536 473 554.0 425.5Q572 378 572 310Q572 239 554.0 179.5Q536 120 502.5 76.5Q469 33 421.5 9.5Q374 -14 315 -14Q281 -14 249.5 -6.0Q218 2 200 11L187 -161L284 -175L277 -225L85 -227L69 -211L90 61ZM381 447Q362 447 347.5 437.5Q333 428 320.0 404.0Q307 380 292.5 336.5Q278 293 259 225L215 68Q233 59 255.0 53.0Q277 47 302 47Q335 47 361.0 67.0Q387 87 405.5 123.5Q424 160 433.5 209.5Q443 259 443 315Q443 341 440.5 364.0Q438 387 432.0 406.0Q426 425 413.5 436.0Q401 447 381 447Z"/><circle cx="77.86" cy="19.77" r="5.5" fill="#CC5500" stroke="none"/></g><rect x="300" y="140" width="380" height="46" rx="8" fill="#fff" stroke="#006565" stroke-width="1.8"/><g transform="translate(326 163) rotate(0) scale(1)"><circle r="12" fill="#8ff6d0" stroke="#006565" stroke-width="2.6"/><path d="M-5.04 0L-1.2000000000000002 3.84L5.4 -3.5999999999999996" stroke="#006565" stroke-width="3"/></g><path d="M286 163H300" stroke="#006565" stroke-width="2.4"/><rect x="300" y="198" width="380" height="46" rx="8" fill="#fff" stroke="#006565" stroke-width="1.8"/><g transform="translate(326 221) rotate(0) scale(1)"><circle r="12" fill="#8ff6d0" stroke="#006565" stroke-width="2.6"/><path d="M-5.04 0L-1.2000000000000002 3.84L5.4 -3.5999999999999996" stroke="#006565" stroke-width="3"/></g><path d="M286 221H300" stroke="#006565" stroke-width="2.4"/><rect x="300" y="256" width="380" height="46" rx="8" fill="#fff" stroke="#006565" stroke-width="1.8"/><g transform="translate(326 279) rotate(0) scale(1)"><circle r="12" fill="#8ff6d0" stroke="#006565" stroke-width="2.6"/><path d="M-5.04 0L-1.2000000000000002 3.84L5.4 -3.5999999999999996" stroke="#006565" stroke-width="3"/></g><path d="M286 279H300" stroke="#006565" stroke-width="2.4"/><path d="M286 128V279" stroke="#006565" stroke-width="2.4"/><circle cx="286" cy="163" r="3.8" fill="#fff" stroke="#006565" stroke-width="2.6"/><circle cx="286" cy="221" r="3.8" fill="#fff" stroke="#006565" stroke-width="2.6"/><circle cx="286" cy="279" r="5" fill="#CC5500" stroke="#fcf9f8" stroke-width="3"/><rect x="300" y="318" width="380" height="10" rx="5" fill="#e1f5ee" stroke="#006565" stroke-width="1.4"/><rect x="300" y="318" width="380" height="10" rx="5" fill="#8ff6d0" stroke="#006565" stroke-width="1.4"/><g transform="translate(130 330) rotate(-8)"><path d="M-72.0 -39.0H78.0V47.0H-72.0Z" fill="#006565" opacity=".08" stroke="none"/><path d="M-75.0 -43.0H75.0V31.0L63.0 43.0H-75.0Z" fill="#fff" stroke="#006565" stroke-width="2.2"/><rect x="-14" y="-49.0" width="28" height="11" fill="#8ff6d0" opacity=".8" stroke="none"/><text x="0" y="-4.4" font-family="'Covered By Your Grace',cursive" font-size="22" fill="#006565" stroke="none" text-anchor="middle" transform="rotate(0 0 -4.4)" >¿en qué email</text><text x="0" y="19.8" font-family="'Covered By Your Grace',cursive" font-size="22" fill="#006565" stroke="none" text-anchor="middle" transform="rotate(0 0 19.8)" >estaba?</text><path d="M-61.0 6C-20 -4 20 10 61.0 -6" stroke="#CC5500" stroke-width="3"/></g><g transform="translate(120 430) rotate(6)"><path d="M-67.0 -31.0H73.0V39.0H-67.0Z" fill="#006565" opacity=".08" stroke="none"/><path d="M-70.0 -35.0H70.0V23.0L58.0 35.0H-70.0Z" fill="#e1f5ee" stroke="#006565" stroke-width="2.2"/><rect x="-14" y="-41.0" width="28" height="11" fill="#8ff6d0" opacity=".8" stroke="none"/><text x="0" y="-4.4" font-family="'Covered By Your Grace',cursive" font-size="22" fill="#006565" stroke="none" text-anchor="middle" transform="rotate(0 0 -4.4)" >copiar a</text><text x="0" y="19.8" font-family="'Covered By Your Grace',cursive" font-size="22" fill="#006565" stroke="none" text-anchor="middle" transform="rotate(0 0 19.8)" >la hoja</text><path d="M-56.0 6C-20 -4 20 10 56.0 -6" stroke="#CC5500" stroke-width="3"/></g><g transform="translate(840 440) rotate(0) scale(1.3)"><path d="M-18 -14H14V8C14 18 -18 18 -18 8Z" fill="#8ff6d0" stroke="#006565" stroke-width="2.4"/><path d="M14 -8C26 -8 26 8 14 6" stroke="#006565" stroke-width="2.4"/><path d="M-8 -22c-4-6 4-8 0-14M2 -22c-4-6 4-8 0-14" stroke="#006565" stroke-width="2" opacity=".6"/></g><path d="M790 165C790 200 760 215 716 222" stroke="#006565" stroke-width="2.2"/><path d="M725.2 215.9L716 222L726.1 226.4" stroke="#006565" stroke-width="2.2"/></g><text x="318" y="113" font-family="Inter,sans-serif" font-weight="700" font-size="20" fill="#0f4f4f" stroke="none" text-anchor="start" >Tu semana</text><text x="684" y="113" font-family="Inter,sans-serif" font-weight="500" font-size="15" fill="#006565" stroke="none" text-anchor="end" >lun – vie</text><text x="348" y="169" font-family="Inter,sans-serif" font-weight="500" font-size="16.5" fill="#0f4f4f" stroke="none" text-anchor="start" >Facturas leídas y registradas</text><text x="348" y="227" font-family="Inter,sans-serif" font-weight="500" font-size="16.5" fill="#0f4f4f" stroke="none" text-anchor="start" >Reservas confirmadas</text><text x="348" y="285" font-family="Inter,sans-serif" font-weight="500" font-size="16.5" fill="#0f4f4f" stroke="none" text-anchor="start" >Emails de seguimiento enviados</text><text x="300" y="350" font-family="Inter,sans-serif" font-weight="600" font-size="15" fill="#006565" stroke="none" text-anchor="start" >Todo hecho. Sin copiar y pegar.</text><text x="745" y="110" font-family="'Covered By Your Grace',cursive" font-size="34" fill="#006565" stroke="none" text-anchor="start" transform="rotate(-4 745 110)" >tu semana,</text><text x="760" y="148" font-family="'Covered By Your Grace',cursive" font-size="38" fill="#006565" stroke="none" text-anchor="start" transform="rotate(-4 760 148)" >hecha</text></svg></div></div>
-<script>
-(function(){var lp=document.getElementById('lp');if(!lp)return;
-var rows=lp.querySelectorAll('.lp-row'),dot=document.getElementById('lp-dot'),ring=document.getElementById('lp-ring'),pct=document.getElementById('lp-pct'),hrs=document.getElementById('lp-h'),list=lp.querySelector('.lp-list');
-function done(){[].forEach.call(rows,function(r){r.classList.add('ok');r.querySelector('.lp-st').textContent='Hecho ✓'});ring.style.strokeDashoffset=0;pct.textContent='100%';hrs.textContent='7';lp.classList.add('fin')}
-if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){done();return}
-function run(){var t=500,h=0;[].forEach.call(rows,function(r,k){
-  setTimeout(function(){dot.style.opacity=1;dot.style.top=(r.offsetTop+r.offsetHeight/2-list.querySelector('.lp-thread').offsetTop-5)+'px';},t);
-  t+=900;
-  setTimeout(function(){r.classList.add('on')},t);
-  t+=700;
-  setTimeout(function(){r.classList.remove('on');r.classList.add('ok');r.querySelector('.lp-st').textContent='Hecho ✓';h+=+r.dataset.h;hrs.textContent=h;var p=Math.round((k+1)/rows.length*100);pct.textContent=p+'%';ring.style.strokeDashoffset=97.4*(1-(k+1)/rows.length)},t);
-  t+=500;});
-  setTimeout(function(){dot.style.opacity=0;lp.classList.add('fin')},t+300);}
-var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();run()}},{threshold:.4});io.observe(lp);})();
-</script></body></html>
+<script src="/hero-laptop.js?v=2"></script></body></html>
