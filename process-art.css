@@ -43,3 +43,15 @@
   .pf-cap{display:none}
 }
 @media (prefers-reduced-motion:reduce){.pf-note{animation:none}}
+/* v2: the "after" side pops, the "before" side steps back */
+.pf-before{opacity:.88;filter:saturate(.75);transform:scale(.96)}
+.pf-after{border:2px solid var(--t);box-shadow:0 0 0 5px #e1f5ee,0 22px 40px -20px rgba(0,80,80,.55);transform:scale(1.04);background:#fff}
+.pf-after .pf-bar{background:var(--t);border-bottom-color:var(--t)}
+.pf-after .pf-bar i{background:rgba(255,255,255,.35)}
+.pf-after .pf-bar b{color:#fff}
+.pf-after .pf-bar b:before{content:"";display:inline-block;width:6px;height:6px;margin-right:5px;border-radius:50%;background:var(--m);vertical-align:1px}
+.pf-row{font-weight:500}
+.pf-row.ok{background:#effcf7;border-color:#9fdcc6}
+.pf-row.ok u{color:var(--t)}
+.pf-cap b{font-size:12px}
+@media (max-width:520px){.pf-before{transform:none}.pf-after{transform:none}}
