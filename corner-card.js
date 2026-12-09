@@ -40,7 +40,7 @@
       es: {
         label: 'Reservar una llamada',
         title: 'Antes de automatizar, simplificar.',
-        body: 'Cuéntame en 20 minutos qué proceso te quita más tiempo y te digo por dónde empezaría yo.',
+        body: 'Cuéntame en 20 minutos qué proceso te quita más tiempo. Te digo por dónde empezaría y te enseño algo parecido funcionando.',
         button: 'Reservar llamada gratis',
         second: 'o escríbeme por WhatsApp',
         secondHref: 'https://wa.me/34656310631?text=' + encodeURIComponent('Hola Alex, vengo de pleko.es. '),
@@ -49,7 +49,7 @@
       en: {
         label: 'Book a call',
         title: 'Simplify first, then automate.',
-        body: "Tell me in 20 minutes which process takes up most of your time and I'll tell you where I'd start.",
+        body: "Tell me in 20 minutes which process takes up most of your time. I'll tell you where I'd start and show you something similar working.",
         button: 'Book a free call',
         second: 'or message me on WhatsApp',
         secondHref: 'https://wa.me/34656310631?text=' + encodeURIComponent('Hi Alex, I found you on pleko.es. '),
