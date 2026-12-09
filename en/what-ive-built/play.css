@@ -9,3 +9,12 @@
 .hc-play .hc-on .hc-anim{opacity:1;transform:none}
 .hc-play .hc-on .hc-nd.hc-anim:after{animation:hc-pop .6s both;animation-delay:inherit}
 @keyframes hc-pop{from{transform:scale(0)}to{transform:scale(1)}}
+/* orange dot travelling along the connector (desktop: elbow, phone: down) */
+.hc-dot{position:absolute;left:100%;top:31px;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#CC5500;box-shadow:0 0 0 4px rgba(204,85,0,.22),0 0 10px #CC5500;z-index:2;pointer-events:none;animation:hc-run-o .9s ease-in-out both}
+.hc-col:nth-child(even) .hc-dot{animation-name:hc-run-e}
+@keyframes hc-run-o{0%{transform:translate(0,0)}40%{transform:translate(15px,0)}60%{transform:translate(15px,22px)}100%{transform:translate(30px,22px)}}
+@keyframes hc-run-e{0%{transform:translate(0,0)}40%{transform:translate(15px,0)}60%{transform:translate(15px,-22px)}100%{transform:translate(30px,-22px)}}
+@media (max-width:640px){
+  .hc-dot,.hc-col:nth-child(even) .hc-dot{left:29px;top:100%;animation-name:hc-run-m}
+  @keyframes hc-run-m{0%{transform:translate(0,0)}100%{transform:translate(0,18px)}}
+}
