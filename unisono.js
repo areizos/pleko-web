@@ -114,7 +114,7 @@
 
   var k=1,cx=0,cy=0,scrollMode=false;
   function layout(){
-    var w=stage.clientWidth, small=w<430, labelW=small?126:176, leader=small?14:38;
+    var w=stage.clientWidth, small=w<430, labelW=small?142:176, leader=small?14:38;
     k=Math.max(0.5,Math.min(1,(w-labelW-leader-14)/283));
     if(scrollMode){var oneCol=copy.getBoundingClientRect().bottom<=stage.getBoundingClientRect().top+4, avail=pinH()-(oneCol?copy.offsetHeight+40:0)-110; k=Math.max(0.42,Math.min(k,avail/((150+4*GAP_LOOSE*SIN+50))));}
     var h=Math.round((150+4*GAP_LOOSE*SIN+50)*k);
