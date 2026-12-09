@@ -301,6 +301,8 @@ def main():
             for pg in (home[lang], about[lang]):
                 hp = os.path.join(ROOT, pg.strip("/"), "index.html")
                 s = open(hp, encoding="utf-8").read()
+                if "<!-- latest-post:start -->" not in s:  # homepage no longer shows the card (2026-12-10)
+                    continue
                 i = s.index("<!-- latest-post:start -->") + len("<!-- latest-post:start -->")
                 j = s.index("        <!-- latest-post:end -->")
                 open(hp, "w", encoding="utf-8").write(s[:i] + card + s[j:])
