@@ -1,5 +1,6 @@
 /* Portfolio: makes marked tile chains "play" (tiles light up in order and the
-   mini screens fill in) when they scroll into view, once, at a calm pace.
+   mini screens fill in) when they scroll into view, once, at a calm pace, with an orange dot
+   travelling along each connector to the next tile.
    Chains are marked by data-play on their hc-data block in the gated content. */
 (function () {
   var box = document.getElementById('portfolio-body');
@@ -19,6 +20,10 @@
     [].forEach.call(cols, function (c, k) {
       var parts = c.querySelectorAll(PARTS);
       [].forEach.call(parts, function (p, j) { p.classList.add('hc-anim'); p.style.transitionDelay = (350 + j * 350) + 'ms'; });
+      if (k > 0 && getComputedStyle(cols[k - 1], '::after').display !== 'none') {
+        wrap._timers.push(setTimeout(function () { travel(cols[k - 1]); }, t));
+        t += 900;
+      }
       wrap._timers.push(setTimeout(function () {
         if (k > 0) { cols[k - 1].classList.remove('hc-now'); cols[k - 1].classList.add('hc-lit'); }
         c.classList.add('hc-on', 'hc-now');
@@ -29,6 +34,13 @@
       cols[cols.length - 1].classList.remove('hc-now');
       wrap.classList.add('hc-done');
     }, t);
+  }
+  // orange dot that runs along the connector from one tile to the next
+  function travel(col) {
+    var d = document.createElement('span');
+    d.className = 'hc-dot';
+    col.appendChild(d);
+    setTimeout(function () { d.remove(); }, 1000);
   }
   function setup() {
     [].forEach.call(box.querySelectorAll('.hc-play:not(.hc-ready)'), function (w) {
