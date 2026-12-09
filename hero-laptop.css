@@ -1,0 +1,68 @@
+/* Homepage hero: laptop "Your week" dashboard (replaces the drawn iMac, 9 Dec 2026). */
+.lp{--t:#006565;--m:#8ff6d0;--o:#CC5500;max-width:640px;margin:0 auto;font-family:Inter,system-ui,sans-serif}
+.lp-screen{background:#123c3c;border-radius:18px 18px 6px 6px;padding:12px 12px 16px;box-shadow:0 24px 50px -24px rgba(0,60,60,.45)}
+.lp-win{background:#fcf9f8;border-radius:8px;overflow:hidden}
+.lp-bar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#e9f2ef;border-bottom:1px solid #d6e6e1}
+.lp-bar i{width:9px;height:9px;border-radius:50%;background:#c9dcd6}
+.lp-bar span{margin-left:10px;font-size:11px;color:#5c7470;background:#fff;border-radius:99px;padding:2px 12px}
+.lp-body{display:grid;grid-template-columns:150px 1fr;min-height:250px}
+.lp-side{border-right:1px solid #e3ece9;padding:16px 14px;display:flex;flex-direction:column;align-items:center;gap:6px;background:#f6faf8}
+.lp-ring{position:relative;width:76px;height:76px}
+.lp-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.lp-ring circle{fill:none;stroke-width:4}
+.lp-ring .bg{stroke:#e1f5ee}.lp-ring .fg{stroke:var(--t);stroke-linecap:round;stroke-dasharray:97.4;stroke-dashoffset:97.4;transition:stroke-dashoffset .9s ease}
+.lp-ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:17px;color:#0b3d3d}
+.lp-k{margin:4px 0 0;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#6b7d7a}
+.lp-v{margin:0;font-size:13px;color:#0b3d3d}.lp-v b{font-size:16px}
+.lp-next{margin-top:auto;font-size:11px;line-height:1.35;color:#0b3d3d;background:#fff;border:1px solid #d6e6e1;border-radius:8px;padding:7px 8px;width:100%}
+.lp-next span{display:block;font-size:9.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--o);font-weight:600}
+.lp-main{padding:16px 18px;display:flex;flex-direction:column}
+.lp-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.lp-head b{font-size:17px;color:#0b3d3d}.lp-head em{font-style:normal;font-size:12px;color:var(--t)}
+.lp-list{position:relative;display:flex;flex-direction:column;gap:10px;padding-left:22px}
+.lp-thread{position:absolute;left:6px;top:20px;bottom:20px;width:2px;background:#d6e6e1}
+.lp-dot{position:absolute;left:-4px;top:0;width:10px;height:10px;border-radius:50%;background:var(--o);box-shadow:0 0 0 4px rgba(204,85,0,.2),0 0 10px var(--o);opacity:0;transition:top .8s ease-in-out,opacity .3s}
+.lp-row{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #dfe9e6;border-radius:10px;padding:9px 11px;transition:border-color .4s,box-shadow .4s}
+.lp-row div{flex:1;min-width:0}
+.lp-row b{display:block;font-size:13px;color:#0b3d3d;font-weight:600}
+.lp-row small{display:block;font-size:11px;color:#6b7d7a;margin-top:1px}
+.lp-ic{width:28px;height:28px;border-radius:7px;background:#e1f5ee;display:grid;place-items:center;font-size:14px}
+.lp-st{font-size:10.5px;font-weight:600;padding:3px 8px;border-radius:99px;background:#f1f1ef;color:#7a7f7e;white-space:nowrap;transition:background .4s,color .4s}
+.lp-row.on{border-color:var(--t);box-shadow:0 0 0 3px var(--m)}
+.lp-row.ok{border-color:#bfe3d6}
+.lp-row.ok .lp-st{background:var(--m);color:#0b3d3d}
+.lp-done{margin:14px 0 0;font-size:13px;font-weight:600;color:var(--t);opacity:0;transform:translateY(4px);transition:opacity .6s,transform .6s}
+.lp.fin .lp-done{opacity:1;transform:none}
+.lp-base{height:14px;margin:0 -6%;background:linear-gradient(#dfe7e5,#c6d2cf);border-radius:0 0 14px 14px;position:relative}
+.lp-base:before{content:"";position:absolute;left:50%;top:0;width:18%;height:5px;transform:translateX(-50%);background:#b7c4c1;border-radius:0 0 8px 8px}
+@media (max-width:640px){
+  .lp-screen{border-radius:14px;padding:7px}.lp-base{display:none}
+  .lp-body{grid-template-columns:1fr}.lp-side{flex-direction:row;border-right:0;border-bottom:1px solid #e3ece9;padding:10px 12px;flex-wrap:wrap}
+  .lp-ring{width:50px;height:50px}.lp-ring b{font-size:12px}.lp-next{display:none}
+}
+/* v2: orange accents, calm always-on details, loop + pause */
+.lp{position:relative}
+.lp-live{margin-left:auto;display:flex;align-items:center;gap:5px;font-style:normal;font-size:10.5px;font-weight:600;color:var(--o);letter-spacing:.04em}
+.lp-live i{width:7px;height:7px;border-radius:50%;background:var(--o);animation:lp-pulse 2.4s ease-in-out infinite}
+@keyframes lp-pulse{0%,100%{box-shadow:0 0 0 0 rgba(204,85,0,.35)}50%{box-shadow:0 0 0 5px rgba(204,85,0,0)}}
+.lp-clock{margin:0 0 4px;font:600 13px/1 Inter,system-ui,sans-serif;color:#0b3d3d;letter-spacing:.04em}
+.lp-clock i{font-style:normal;animation:lp-blink 2s steps(1) infinite}
+@keyframes lp-blink{50%{opacity:.15}}
+.lp-caret{display:inline-block;width:1.5px;height:11px;margin-left:3px;vertical-align:-1px;background:var(--o);animation:lp-blink 1.2s steps(1) infinite}
+.lp-row{position:relative}
+.lp-row:before{content:"";position:absolute;left:-1px;top:10px;bottom:10px;width:3px;border-radius:2px;background:var(--o);opacity:0;transition:opacity .4s}
+.lp-row.on:before{opacity:1}
+.lp-row.ok .lp-ic{background:#fdf0e8}
+.lp-sync{margin:12px 0 0;font-size:11px;color:#6b7d7a}
+.lp-sync i{display:inline-block;font-style:normal;color:var(--o);animation:lp-spin 6s linear infinite}
+@keyframes lp-spin{to{transform:rotate(360deg)}}
+.lp-done{margin-top:4px}
+.lp-done:after{content:"";display:inline-block;width:6px;height:6px;margin-left:6px;border-radius:50%;background:var(--o);vertical-align:2px}
+.lp-pause{position:absolute;right:10px;bottom:24px;width:26px;height:26px;border-radius:50%;border:1px solid #d6e6e1;background:#fff;cursor:pointer;opacity:.75;padding:0}
+.lp-pause:before{content:"";position:absolute;inset:0;margin:auto;width:8px;height:9px;border-left:2.5px solid #006565;border-right:2.5px solid #006565;box-sizing:border-box}
+.lp-pause[aria-pressed="true"]:before{width:0;height:0;border:0;border-left:8px solid #006565;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-left:10px}
+.lp.paused .lp-live i,.lp.paused .lp-clock i,.lp.paused .lp-caret,.lp.paused .lp-sync i{animation-play-state:paused}
+@media (max-width:640px){.lp-clock{margin:0}.lp-pause{bottom:12px}}
+@media (prefers-reduced-motion:reduce){.lp-live i,.lp-clock i,.lp-caret,.lp-sync i{animation:none}.lp-pause{display:none}}
+.lp-bar span{display:inline-flex;align-items:center;gap:6px}
+.lp-fav{width:14px;height:14px;border-radius:3px}
