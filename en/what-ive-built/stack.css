@@ -5,5 +5,5 @@
 .hc-stack dt{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#5c6767;font-weight:600;padding-top:.3rem}
 .hc-stack dd{margin:0;display:flex;flex-wrap:wrap;gap:.35rem}
 .hc-stack dd span{font-size:12.5px;line-height:1.3;padding:.25rem .6rem;border-radius:99px;background:#e1f5ee;color:#0b3d3d}
-.hc-stack dt:nth-of-type(2)+dd span{background:#0b3d3d;color:#8ff6d0}
+.hc-stack dd.sec span{background:#0b3d3d;color:#8ff6d0}
 @media (max-width:600px){.hc-stack dl{grid-template-columns:1fr;gap:.2rem}.hc-stack dd{margin-bottom:.5rem}}
