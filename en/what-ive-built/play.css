@@ -1,14 +1,11 @@
 /* Portfolio "play" animation for marked tile chains (see play.js). */
-.hc-play.hc-ready .hc-col{opacity:.35;transition:opacity .5s}
+.hc-play.hc-ready .hc-col{opacity:.35;transition:opacity .8s}
 .hc-play.hc-ready .hc-col.hc-on{opacity:1}
-.hc-play.hc-ready .hc-col:after{opacity:.2;transition:opacity .5s}
+.hc-play.hc-ready .hc-col:after{opacity:.2;transition:opacity .8s}
 .hc-play.hc-ready .hc-col.hc-lit:after,.hc-play.hc-done .hc-col:after{opacity:1}
 .hc-play .hc-tile{transition:box-shadow .4s,border-color .4s}
 .hc-play .hc-now .hc-tile{border-color:#006565;box-shadow:0 0 0 3px #8ff6d0}
-.hc-play .hc-anim{opacity:0;transform:translateY(5px);transition:opacity .35s,transform .35s}
+.hc-play .hc-anim{opacity:0;transform:translateY(5px);transition:opacity .6s,transform .6s}
 .hc-play .hc-on .hc-anim{opacity:1;transform:none}
-.hc-play .hc-on .hc-nd.hc-anim:after{animation:hc-pop .4s both;animation-delay:inherit}
+.hc-play .hc-on .hc-nd.hc-anim:after{animation:hc-pop .6s both;animation-delay:inherit}
 @keyframes hc-pop{from{transform:scale(0)}to{transform:scale(1)}}
-.hc-replay{display:none;margin:14px auto 0;font:600 12.5px/1 Inter,system-ui,sans-serif;color:#006565;background:#e1f5ee;border:1px solid #8fd3bd;border-radius:99px;padding:.5rem .9rem;cursor:pointer}
-.hc-replay:hover{background:#d3efe5}
-.hc-done .hc-replay{display:block}
