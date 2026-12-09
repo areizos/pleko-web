@@ -2531,6 +2531,8 @@ a[target="_blank"]:not(.btn):not(.floating__btn):not(.latest-post):not(.contact_
 }
 .credentials__list li:hover::before { background: var(--color-signal); }
 .credentials__list strong { color: var(--color-text); font-weight: 600; }
+.credentials__verify { color: var(--color-primary); white-space: nowrap; }
+.credentials__verify:hover { text-decoration: underline; }
 
 /* 05: the pieces now sit inside the "IA con cabeza" section */
 .pieces-block {
