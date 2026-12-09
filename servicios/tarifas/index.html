@@ -181,6 +181,54 @@
       </div>
     </section>
 
+    <!-- ============ FREE TEST + HOURS CALCULATOR (moved from the homepage 2026-12-10) ============ -->
+    <section class="pains pains--diagnostic">
+      <div class="wrap pains__inner">
+        <!-- Diagnostic box (lead questionnaire), joined to the pain points.
+             The button opens the Tally form in a popup (site.js loads Tally);
+             without the script it is a plain link to the form. -->
+        <div id="diagnostico" class="diagnostic diagnostic--box">
+          <div class="diagnostic__inner">
+            <div class="diagnostic__copy">
+              <p class="section-label">Test gratuito · 2&nbsp;min</p>
+              <h2 class="h2">¿Cuántas horas se te van cada semana?</h2>
+              <p class="lead">Responde 7 preguntas rápidas y verás al momento cuántas horas al año podrías recuperar. Después te escribo con 2 o 3 ideas concretas para tu caso, sin compromiso.</p>
+            </div>
+            <a href="https://tally.so/r/gDy5D1" data-tally-form="gDy5D1" class="btn btn--primary">Haz el test <span class="arrow" aria-hidden="true">→</span></a>
+            <!-- Quick hours calculator: hidden until site.js runs it. 46 working weeks; hourly cost slider starts at ~20 € (Spanish office average). -->
+            <div class="calc" hidden aria-label="Calculadora rápida de horas" role="group" data-locale="es-ES">
+              <div class="calc__field">
+                <label for="calc-people">¿Cuántas personas sois, contándote a ti?</label>
+                <div class="calc__control">
+                  <input type="range" id="calc-people" min="1" max="50" step="1" value="1" />
+                  <span class="calc__value" data-for="calc-people">1</span>
+                </div>
+              </div>
+              <div class="calc__field">
+                <label for="calc-hours">¿Cuántas horas a la semana pierde cada persona en tareas repetitivas?</label>
+                <div class="calc__control">
+                  <input type="range" id="calc-hours" min="1" max="20" step="1" value="4" />
+                  <span class="calc__value" data-for="calc-hours">4</span>
+                </div>
+              </div>
+              <div class="calc__field">
+                <label for="calc-rate">¿Cuánto cuesta una hora de trabajo? (€)</label>
+                <div class="calc__control">
+                  <input type="range" id="calc-rate" min="10" max="100" step="5" value="20" />
+                  <span class="calc__value" data-for="calc-rate">20</span>
+                </div>
+              </div>
+              <p class="calc__result" aria-live="polite">
+                <span class="calc__figure"><output class="calc__total" for="calc-hours calc-people">184</output> <span>horas al año</span></span>
+                <span class="calc__figure"><output class="calc__money" for="calc-hours calc-people calc-rate">3.680&nbsp;€</output> <span>al año en tiempo perdido</span></span>
+                <span class="calc__note">Estimación con 46 semanas laborables. Los 20&nbsp;€ por hora de partida son, aproximadamente, el coste medio de una hora de trabajo de oficina en España; ajústalo a tu caso. El test te dice qué parte se puede automatizar.</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ BOOK A CALL ============ -->
     <section id="reserva" class="contact contact--compact">
       <div class="wrap contact__inner">
