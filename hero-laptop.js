@@ -7,7 +7,7 @@
       pct = document.getElementById('lp-pct'), hrs = document.getElementById('lp-h'), min = document.getElementById('lp-min'),
       list = lp.querySelector('.lp-list'), thread = lp.querySelector('.lp-thread'), btn = document.getElementById('lp-pause');
   var timers = [], paused = false, visible = false, started = false, m = 41;
-  function set(k, p) { ring.style.strokeDashoffset = 97.4 * (1 - p); pct.textContent = Math.round(p * 100) + '%'; }
+  function set(k, p) { ring.style.setProperty('--p', p * 100); ring.classList.toggle('zero', p === 0); pct.textContent = Math.round(p * 100) + '%'; }
   function finish() { [].forEach.call(rows, function (r) { r.classList.add('ok'); r.querySelector('.lp-st').textContent = DONE; }); set(0, 1); hrs.textContent = '7'; lp.classList.add('fin'); }
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { finish(); return; }
   function reset() {

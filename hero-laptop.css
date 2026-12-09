@@ -8,9 +8,6 @@
 .lp-body{display:grid;grid-template-columns:150px 1fr;min-height:250px}
 .lp-side{border-right:1px solid #e3ece9;padding:16px 14px;display:flex;flex-direction:column;align-items:center;gap:6px;background:#f6faf8}
 .lp-ring{position:relative;width:76px;height:76px}
-.lp-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.lp-ring circle{fill:none;stroke-width:4}
-.lp-ring .bg{stroke:#e1f5ee}.lp-ring .fg{stroke:var(--t);stroke-linecap:round;stroke-dasharray:97.4;stroke-dashoffset:97.4;transition:stroke-dashoffset .9s ease}
 .lp-ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:17px;color:#0b3d3d}
 .lp-k{margin:4px 0 0;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#6b7d7a}
 .lp-v{margin:0;font-size:13px;color:#0b3d3d}.lp-v b{font-size:16px}
@@ -66,3 +63,12 @@
 @media (prefers-reduced-motion:reduce){.lp-live i,.lp-clock i,.lp-caret,.lp-sync i{animation:none}.lp-pause{display:none}}
 .lp-bar span{display:inline-flex;align-items:center;gap:6px}
 .lp-fav{width:14px;height:14px;border-radius:3px}
+/* v3: ring = mint at the start fading to dark teal as it fills; orange when at 0% */
+@property --p{syntax:'<number>';inherits:true;initial-value:0}
+.lp-ring{--p:0;transition:--p .9s ease}
+.lp-ring:before{content:"";position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(#8ff6d0 0%,#006565 calc(var(--p) * 1%),#e1f5ee calc(var(--p) * 1%) 100%);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));
+          mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px))}
+.lp-ring.zero:before{background:#CC5500}
+.lp-ring.zero b{color:#CC5500}
