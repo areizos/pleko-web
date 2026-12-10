@@ -100,7 +100,7 @@
   --color-primary: #006565;            /* deep teal — headings, buttons */
   --color-primary-hover: #004d4d;
   --color-accent: #8ff6d0;             /* mint — small highlights only */
-  --color-accent-text: #007257;
+  --color-accent-text: #006565;
   --color-accent-soft: #e1f5ee;        /* pale mint — icon backgrounds */
   --color-border: #e3e8e7;             /* hairline dividers between sections and cards */
   --color-dark: #0b3d3d;               /* dark teal — closing booking band */
@@ -882,7 +882,7 @@ section {
 
 /* The four top borders go from deep teal to mint, like the logo underline */
 .step--2 { --thread: #2f8a83; }
-.step--3 { --thread: #5fbfa6; }
+.step--3 { --thread: #5fb5b5; }
 .step--4 { --thread: var(--color-accent); }
 
 .step h3 {
@@ -1100,7 +1100,7 @@ section {
   font-weight: 600;
   text-decoration: none;
   padding: 0.6rem 0;
-  border-bottom: 1px solid #5fbfa6;
+  border-bottom: 1px solid #5fb5b5;
 }
 
 .contact__links a:not(.btn):hover {

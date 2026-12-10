@@ -33,7 +33,7 @@
 .hc-cv{display:flex;flex-direction:column;justify-content:space-around;align-items:center;padding:8px 0;flex:1;border-radius:8px;background:#f6f3f2 radial-gradient(#cfd8d6 1px,transparent 1px) 0 0/10px 10px;position:relative}
 .hc-nd{position:relative;z-index:1;width:96px;line-height:1.2;background:#fff;border:1px solid #bdc9c8;border-radius:7px;padding:5px 6px;display:flex;gap:5px;align-items:center;font-size:7.5px;font-weight:600;color:#0b3d3d}
 .hc-nd i{width:12px;height:12px;border-radius:3px;background:#e1f5ee;flex:none;border:1px solid #8fd3bd}
-.hc-nd:after{content:"✓";position:absolute;right:-5px;top:-5px;width:11px;height:11px;border-radius:50%;background:#1fbf7a;color:#fff;font-size:7px;display:flex;align-items:center;justify-content:center}
+.hc-nd:after{content:"✓";position:absolute;right:-5px;top:-5px;width:11px;height:11px;border-radius:50%;background:#1fa8a8;color:#fff;font-size:7px;display:flex;align-items:center;justify-content:center}
 .hc-lk{position:absolute;left:50%;top:24px;bottom:24px;width:2px;background:#006565;transform:translateX(-50%)}
 .hc-tbl{border:1px solid #e3e8e7;border-radius:6px;overflow:hidden;background:#fff}
 .hc-tr{display:grid;grid-template-columns:1.6fr 1fr;border-top:1px solid #eef1f0}

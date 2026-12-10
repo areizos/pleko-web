@@ -5,7 +5,7 @@
 
 
 const NS="http://www.w3.org/2000/svg";
-const BG="#0b3d3d", TOWER="#f3faf7", LINE="#006565", MINT="#00a37a", MID="#2f8f86", GREY="#bdc9c8", SLATE="#5c6767", PAPER="#ffffff", ORANGE="#ff7a1a", CHECK="#1fbf7a";
+const BG="#0b3d3d", TOWER="#f3faf7", LINE="#006565", MINT="#1a9e9e", MID="#2f8f86", GREY="#bdc9c8", SLATE="#5c6767", PAPER="#ffffff", ORANGE="#ff7a1a", CHECK="#1fa8a8";
 const L=18; // loop length, seconds
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const seg=(t,a,b)=>clamp((t-a)/(b-a));
