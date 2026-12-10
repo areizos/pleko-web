@@ -10,27 +10,43 @@
     pay: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/>',
     mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/>',
     form: '<path d="M6 3.5h9l3.5 3.5v13.5H6z"/><path d="M9 11h6M9 15h6"/>',
+    cam: '<path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/>',
+    sign: '<path d="M6 3.5h9l3.5 3.5v13.5H6z"/><path d="M9 16c1.5-3 2.5-3 3 0 .5-1.5 1.5-1.5 3 0"/>',
+    user: '<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0114 0"/>',
+    post: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 15l4.5-4 4 3.5 3-2.5 4.5 4"/>',
     bell: '<path d="M6 16v-5a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20.5h4"/>'
   };
   /* [icon, day 0-4, hours, needs OK, chip, title, detail, title after OK] */
   var EV = en ? [
     ['mail', 0, 1, 0, 'New email', 'Invoice logged', 'From email to your sheet'],
     ['chat', 0, .5, 1, 'New WhatsApp', 'Reply drafted', 'You check it first', 'Reply sent'],
-    ['cal', 1, 1, 0, 'Booking request', 'Booking confirmed', 'Thu 16:00 · calendar'],
-    ['mail', 1, 1, 1, 'New email', 'Quote prepared', 'Nothing sent without you', 'Quote sent'],
+    ['cam', 0, .5, 0, 'Receipt photo', 'Receipt read and filed', 'Photo to your records'],
+    ['cal', 1, .5, 0, 'Booking request', 'Booking confirmed', 'Thu 16:00 · calendar'],
+    ['mail', 1, 1, 0, 'New email', 'Quote prepared', 'Ready for you to review'],
+    ['sign', 1, .5, 1, 'Deal agreed', 'Contract ready', 'You approve it first', 'Contract sent to sign'],
     ['pay', 2, .5, 0, 'Payment received', 'Payment matched', 'Marked as paid'],
+    ['pay', 2, .5, 0, 'Invoice overdue', 'Payment reminder sent', 'Polite, in your words'],
     ['bell', 3, .5, 0, 'Appointment tomorrow', 'Reminder sent', 'To your client'],
     ['mic', 3, 1, 0, 'Voice note', 'Tasks from voice note', '3 tasks in your list'],
-    ['form', 4, 1.5, 0, 'Web form', 'Contact saved', 'Follow-up scheduled']
+    ['sign', 3, .5, 0, 'Signature received', 'Contract signed', 'Filed in the client folder'],
+    ['form', 4, .5, 0, 'Web form', 'Contact saved', 'Follow-up scheduled'],
+    ['user', 4, 1, 0, 'New client', 'Client onboarding under way', 'Automatic · welcome pack sent'],
+    ['post', 4, 1, 1, 'Content day', 'Social post drafted', 'Waits for your OK', 'Social post scheduled']
   ] : [
     ['mail', 0, 1, 0, 'Email nuevo', 'Factura registrada', 'Del email a tu hoja'],
     ['chat', 0, .5, 1, 'WhatsApp nuevo', 'Respuesta redactada', 'La revisas tú primero', 'Respuesta enviada'],
-    ['cal', 1, 1, 0, 'Solicitud de reserva', 'Reserva confirmada', 'Jue 16:00 · calendario'],
-    ['mail', 1, 1, 1, 'Email nuevo', 'Presupuesto preparado', 'Nada sale sin ti', 'Presupuesto enviado'],
+    ['cam', 0, .5, 0, 'Foto de un tique', 'Tique leído y archivado', 'De la foto a tus registros'],
+    ['cal', 1, .5, 0, 'Solicitud de reserva', 'Reserva confirmada', 'Jue 16:00 · calendario'],
+    ['mail', 1, 1, 0, 'Email nuevo', 'Presupuesto preparado', 'Listo para que lo revises'],
+    ['sign', 1, .5, 1, 'Acuerdo cerrado', 'Contrato listo', 'Nada sale sin ti', 'Contrato enviado a firmar'],
     ['pay', 2, .5, 0, 'Pago recibido', 'Pago conciliado', 'Marcada como pagada'],
+    ['pay', 2, .5, 0, 'Factura vencida', 'Recordatorio de pago enviado', 'Amable, con tus palabras'],
     ['bell', 3, .5, 0, 'Cita mañana', 'Recordatorio enviado', 'A tu cliente'],
     ['mic', 3, 1, 0, 'Nota de voz', 'Tareas de tu nota de voz', '3 tareas en tu lista'],
-    ['form', 4, 1.5, 0, 'Formulario web', 'Contacto guardado', 'Seguimiento programado']
+    ['sign', 3, .5, 0, 'Firma recibida', 'Contrato firmado', 'Archivado en su carpeta'],
+    ['form', 4, .5, 0, 'Formulario web', 'Contacto guardado', 'Seguimiento programado'],
+    ['user', 4, 1, 0, 'Cliente nuevo', 'Alta de cliente en marcha', 'Automática · bienvenida enviada'],
+    ['post', 4, 1, 1, 'Día de contenido', 'Publicación redactada', 'Espera tu OK', 'Publicación programada']
   ];
   var T = en ? { work: 'Working…', ask: 'Needs your OK', yes: 'Approved ✓', done: 'Done ✓', pause: 'Pause animation', play: 'Play animation' }
              : { work: 'En marcha…', ask: 'Falta tu OK', yes: 'Aprobado ✓', done: 'Hecho ✓', pause: 'Pausar animación', play: 'Reanudar animación' };
@@ -46,10 +62,13 @@
     var p = done / EV.length; ring.style.setProperty('--p', p * 100); ring.classList.toggle('zero', done === 0);
     pct.textContent = Math.round(p * 100) + '%'; hrs.textContent = num(saved);
   }
-  function fillDay(d, animate) {
-    var box = days[d].querySelector('i:not(.f)'); if (box) { box.classList.add('f'); if (!animate) box.style.animation = 'none'; }
-    days.forEach(function (x, k) { x.classList.toggle('now', k === d); });
+  var per = [0, 0, 0, 0, 0], got = [0, 0, 0, 0, 0]; EV.forEach(function (e) { per[e[1]]++; });
+  function bar(d, animate) {
+    var f = days[d].querySelector('b'); f.style.width = (got[d] / per[d] * 100) + '%';
+    if (animate) { f.classList.remove('f'); f.offsetWidth; f.classList.add('f'); }
   }
+  function fillDay(d, animate) { got[d]++; bar(d, animate); days.forEach(function (x, k) { x.classList.toggle('now', k === d); }); }
+  function clearDays() { days.forEach(function (x, k) { x.classList.remove('now'); got[k] = 0; bar(k, false); }); }
   function row(e, state) {
     var r = document.createElement('div'); r.className = 'lv-row ' + state;
     r.innerHTML = '<span class="lv-ic">' + svg(e[0]) + '</span><div><b></b><small></small></div><span class="lv-st"></span>';
@@ -65,9 +84,9 @@
   function credit(e, animate) { done++; saved += e[2]; fillDay(e[1], animate); meter(); }
   function still(n) {            /* a calm, finished picture with the first n events done */
     feed.innerHTML = ''; done = 0; saved = 0;
-    days.forEach(function (d) { [].forEach.call(d.querySelectorAll('i'), function (i) { i.classList.remove('f'); i.style.animation = ''; }); });
+    clearDays();
     for (var k = 0; k < n; k++) { credit(EV[k], false); if (k >= n - 3) push(row(EV[k], 'ok')); }
-    if (!n) { days.forEach(function (x) { x.classList.remove('now'); }); meter(); }
+    if (!n) meter();
     chip.className = 'lv-chip'; okBox.classList.remove('hot'); okN.textContent = '0';
     lp.classList.toggle('fin', n === EV.length);
   }
@@ -100,7 +119,7 @@
   }
   function softReset() {         /* a new week: counters back to zero, the last rows stay on screen */
     lp.classList.remove('fin'); done = 0; saved = 0; meter();
-    days.forEach(function (d) { d.classList.remove('now'); [].forEach.call(d.querySelectorAll('i'), function (i) { i.classList.remove('f'); i.style.animation = ''; }); });
+    clearDays();
   }
   function stop() { timers.forEach(clearTimeout); timers = []; }
   var next = 3;                  /* first visit starts mid-week so the screen is never empty */
