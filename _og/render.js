@@ -115,6 +115,7 @@ const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
 function html(c) {
   const bg = BG[c.bg] || BG.papel;
+  if (c.layout === "post" && (c.design === "E" || c.design === "A")) return require("./post-card.js")(c, bg, ROOT);
   const dark = !!bg.dark;
   const ink = bg.ink || (dark ? "#ffffff" : "#006565"), body = bg.body || (dark ? "#d6ece6" : "#3e4949"), lab = bg.lab || (dark ? "#8ff6d0" : "#006565");
   // On dark backgrounds the teal letters turn white; the orange dot and mint line stay.
@@ -198,7 +199,7 @@ if(t){let s=80;while(t.offsetHeight>300&&s>48){s-=2;t.style.fontSize=s+"px";}}
     fs.writeFileSync(tmp, html(c));
     await page.goto("file://" + tmp);
     await page.evaluate(() => document.fonts.ready);
-    await page.waitForTimeout(150);
+    await page.waitForTimeout(250);
     const out = path.isAbsolute(c.out) ? c.out : path.join(ROOT, c.out);
     fs.mkdirSync(path.dirname(out), { recursive: true });
     await page.screenshot({ path: out });

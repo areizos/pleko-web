@@ -49,6 +49,11 @@ L = {
 # Square (90 degree) threads only: Alex's favourite. The burnt orange node is always on.
 OG_BGS = ["papel", "salvia", "noche", "menta-puntos", "arena", "teal", "menta", "marino", "papel-rejilla", "noche-rejilla", "puntos"]
 OG_STYLES = ["angular", "bottom", "corner", "top"]
+# Post card designs (Alex, 10 Dec 2026: "E with A"): E "Un hilo" (one thread underlines the title) is the
+# default; A "Cinta" (four parallel threads) rotates in every third post. Both live in _og/post-card.js.
+OG_DESIGNS = ["E", "A", "E"]
+# LinkedIn caches preview images by URL: bump this after redrawing the post cards (--og), then re-inspect.
+OG_V = 2
 OG_ALT = {"es": "Portada del texto «{t}», de Alexandros Reïzos en el blog de pleko", "en": "Cover for “{t}”, by Alexandros Reïzos on the pleko blog"}
 OG_PAGE_ALT = {"es": "Blog de pleko: Pensando en voz alta, con Alexandros Reïzos", "en": "The pleko blog: Thinking out loud, with Alexandros Reïzos"}
 
@@ -202,7 +207,8 @@ def main():
         i = slot[p["slug"]]
         p["og"] = f"/og/blog/{p['slug']}.png"
         cards.append({"out": p["og"].lstrip("/"), "layout": "post", "label": "Blog", "title": p["title"],
-                      "bg": OG_BGS[i % len(OG_BGS)], "style": OG_STYLES[i % len(OG_STYLES)], "seed": 11 + i})
+                      "bg": OG_BGS[i % len(OG_BGS)], "style": OG_STYLES[i % len(OG_STYLES)], "seed": 11 + i,
+                      "design": OG_DESIGNS[i % len(OG_DESIGNS)], "n": i + 1, "lang": p["lang"]})
     render_og(cards, force="--og" in sys.argv)
     home = {"es": "/", "en": "/en/"}
     about = {"es": "/sobre-mi/", "en": "/en/about/"}
@@ -219,7 +225,7 @@ def main():
                 {"@type": "BlogPosting", "headline": p["title"], "description": p["subtitle"], "datePublished": p["date"],
                  "inLanguage": lang, "keywords": ", ".join(tags_of(p)), "url": SITE + path, "mainEntityOfPage": SITE + path,
                  "author": {"@type": "Person", "name": cfg["by"], "url": SITE + home[lang]},
-                 "publisher": {"@id": "https://pleko.es/#pleko"}, "image": SITE + p["og"]}]}
+                 "publisher": {"@id": "https://pleko.es/#pleko"}, "image": SITE + p["og"] + f"?v={OG_V}"}]}
             main_html = f'''    <article class="post">
       <div class="wrap">
         <header class="post__head">
@@ -244,7 +250,7 @@ def main():
         <p class="subpage-note"><a href="{cfg["blog"]}">{cfg["back"]}</a></p>
       </div>
     </article>'''
-            write(path, page(lang, path, other_path, f'{p["title"]} | pleko', p["subtitle"], ld, main_html, og_type="article", og_image=p["og"], og_alt=OG_ALT[lang].format(t=p["title"])))
+            write(path, page(lang, path, other_path, f'{p["title"]} | pleko', p["subtitle"], ld, main_html, og_type="article", og_image=p["og"] + f"?v={OG_V}", og_alt=OG_ALT[lang].format(t=p["title"])))
         cards = "\n".join(f'''          <li{f' data-tags="{" ".join(tag_id(t) for t in tags_of(p))}"' if SHOW_TAGS else ""}>
             <a class="latest-post" href="{cfg["blog"]}{p["slug"]}/">
               <span class="section-label"><time datetime="{p["date"]}">{nice_date(p["date"], lang)}</time></span>
