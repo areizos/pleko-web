@@ -188,48 +188,6 @@
     });
   }
 
-  /* ---------- Gentle reveal as sections come into view -------------------
-     Headings, cards and steps rise a few pixels and fade in, once. Items in
-     the same row follow each other by 80 ms, left to right. Anything already
-     on screen when the page opens is left alone, so nothing flickers. */
-  var revealGroups = [
-    '.section-head', '.pains__intro', '.diagnostic__inner', '.about__inner > .section-label',
-    '.about__photo', '.about__intro-text > .h2', '.about__text', '.stats', '.name-note', '.ideas__inner',
-    '.contact__copy', '.faq__group', '.promises > .section-label', '.not-found__art',
-    '.services__more', '.pieces', '.callout', '.subpage-text', '.checklist', '.glossary__group'
-  ];
-  var revealRows = ['.pains__grid > li', '.cards > .card', '.tools > .tools__row', '.steps > .step', '.promises__grid > .promise'];
-
-  if (hasIO && !reduceMotion) {
-    var revealObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        e.target.classList.add('is-in');
-        revealObserver.unobserve(e.target);
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-
-    var prepare = function (el, delay) {
-      var r = el.getBoundingClientRect();
-      if (r.top < window.innerHeight && r.bottom > 0) return; // already visible
-      el.classList.add('reveal');
-      if (delay) el.style.setProperty('--reveal-delay', delay + 'ms');
-      revealObserver.observe(el);
-      pending.push({ el: el, show: function () { el.classList.add('is-in'); revealObserver.unobserve(el); } });
-    };
-
-    revealGroups.forEach(function (sel) {
-      document.querySelectorAll(sel).forEach(function (el) { prepare(el, 0); });
-    });
-    revealRows.forEach(function (sel) {
-      document.querySelectorAll(sel).forEach(function (el) {
-        var i = Array.prototype.indexOf.call(el.parentNode.children, el);
-        prepare(el, Math.min(i, 5) * 80);
-      });
-    });
-    root.classList.add('js-reveal');
-  }
-
   /* ---------- Numbers that count up once when seen ----------------------- */
   var counters = document.querySelectorAll('[data-count]');
   if (hasIO && !reduceMotion && counters.length) {

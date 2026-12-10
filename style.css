@@ -1726,60 +1726,6 @@ button:focus-visible .arrow {
   margin: 0 0 0.5rem;
 }
 
-/* ---------- Reveal on scroll (classes added by site.js) ------------------- */
-.js-reveal .reveal {
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-
-.js-reveal .reveal.is-in {
-  opacity: 1;
-  transform: none;
-}
-
-/* Once a card has appeared, hover should feel instant again */
-.js-reveal .card.reveal.is-in,
-.js-reveal .promise.reveal.is-in {
-  transition: opacity 0.6s ease, transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-}
-
-/* The thread draws itself: each step's coloured top line grows left to right,
-   one after the other, so the four read as one thread being woven */
-.js-reveal .step.reveal {
-  position: relative;
-  border-top-color: transparent;
-}
-
-.js-reveal .step.reveal::before {
-  content: "";
-  position: absolute;
-  top: -3px;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: var(--thread, var(--color-primary));
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.7s cubic-bezier(0.6, 0, 0.2, 1);
-  transition-delay: calc(var(--reveal-delay, 0ms) * 3);
-}
-
-.js-reveal .step.reveal.is-in::before {
-  transform: scaleX(1);
-}
-
-.js-reveal .name-note.reveal .name-note__thread {
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.8s cubic-bezier(0.6, 0, 0.2, 1) 0.35s;
-}
-
-.js-reveal .name-note.reveal.is-in .name-note__thread {
-  transform: scaleX(1);
-}
-
 /* ---------- Reduced motion: keep the polish, drop the movement ------------ */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -1964,10 +1910,6 @@ a[target="_blank"]:not(.btn):not(.floating__btn):not(.latest-post):not(.contact_
     position: static;
   }
 
-  .js-reveal .reveal {
-    opacity: 1 !important;
-    transform: none !important;
-  }
 
   a[target="_blank"]::after {
     content: none;
