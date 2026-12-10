@@ -78,3 +78,11 @@
 @keyframes lv-shine{0%{background-position:130% 0;opacity:1}100%{background-position:-60% 0;opacity:0}}
 .lv.paused:before,.lv.paused .lp-screen{animation-play-state:paused}
 @media (max-width:640px){.lv:before{inset:-4% 0 -3%;filter:blur(26px)}}
+/* v3: a touch of warm orange in the aura, bottom right and a fainter echo top left */
+.lv:after{content:"";position:absolute;z-index:-1;inset:-7% -6% -5%;pointer-events:none;filter:blur(30px);
+  background:radial-gradient(24% 30% at 97% 90%,rgba(204,85,0,.5),transparent 72%),radial-gradient(16% 22% at 2% 6%,rgba(204,85,0,.3),transparent 72%);
+  animation:lv-warm 11.6s ease-in-out -5.8s infinite}
+@keyframes lv-warm{0%,100%{opacity:.35;transform:scale(.97)}50%{opacity:1;transform:scale(1.03)}}
+.lv.paused:after{animation-play-state:paused}
+@media (max-width:640px){.lv:after{inset:-3% 0 -3%;filter:blur(22px)}}
+@media (prefers-reduced-motion:reduce){.lv:after{animation:none}}
