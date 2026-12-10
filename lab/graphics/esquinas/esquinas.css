@@ -1,5 +1,5 @@
 /* PREVIEW ONLY: tighter corners, paper edges, no scroll fades.
-   Loaded after style.css on /prueba-esquinas/ only. */
+   Loaded after style.css on /lab/graphics/esquinas/ only. */
 
 /* 1. Tighter corners */
 :root { --radius-md: 6px; --radius-lg: 8px; --radius-xl: 12px; }
