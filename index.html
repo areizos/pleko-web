@@ -125,6 +125,7 @@
     <link rel="stylesheet" href="style.css?v=64" />
 
     <link rel="stylesheet" href="/hero-laptop.css?v=3" />
+  <link rel="stylesheet" href="/hero-live.css?v=4" />
   <link rel="stylesheet" href="/card-popup/card-popup.css?v=4" />
     <script defer src="https://cloud.umami.is/script.js" data-website-id="1256b5eb-6801-4aba-b1ee-9b3b61d7affc"></script>
   <style>
@@ -211,7 +212,7 @@
         </div>
 
         <div class="hero__visual-wrap">
-          <div class="hero__laptop"><div class="lp" id="lp" role="img" aria-label="Un portátil muestra tu semana: facturas registradas, reservas confirmadas y seguimientos enviados, todo hecho sin copiar y pegar.">
+          <div class="hero__laptop"><div class="lp lv" id="lp" role="img" aria-label="Un portátil muestra tu semana en marcha: un email se convierte en una factura registrada, una respuesta de WhatsApp espera tu OK, una reserva entra en tu calendario. Las horas ahorradas van sumando.">
   <div class="lp-screen"><div class="lp-win">
     <div class="lp-bar"><i></i><i></i><i></i><span><img class="lp-fav" src="/favicon.svg?v=3" alt="" width="14" height="14" />tu-negocio · panel</span><em class="lp-live"><i></i>en directo</em></div>
     <div class="lp-body">
@@ -219,17 +220,13 @@
         <div class="lp-ring zero" id="lp-ring"><b id="lp-pct">0%</b></div>
         <p class="lp-k">Esta semana</p>
         <p class="lp-v"><b id="lp-h">0</b> h ahorradas</p>
-        <div class="lp-next"><span>Siguiente</span>Llamada con cliente · 10:30<b class="lp-caret"></b></div>
+        <div class="lv-ok" id="lv-ok"><span>Esperan tu OK</span><div><b id="lv-n">0</b><u id="lv-btn">Aprobar</u></div></div>
       </div>
       <div class="lp-main">
-        <div class="lp-head"><b>Tu semana</b><em>lun – vie</em></div>
-        <div class="lp-list">
-          <div class="lp-thread"><i class="lp-dot" id="lp-dot"></i></div>
-          <div class="lp-row" data-h="3"><span class="lp-ic">🧾</span><div><b>Facturas leídas y registradas</b><small>12 del email · en tu hoja</small></div><span class="lp-st">Pendiente</span></div>
-          <div class="lp-row" data-h="2"><span class="lp-ic">📅</span><div><b>Reservas confirmadas</b><small>8 reservas · calendario al día</small></div><span class="lp-st">Pendiente</span></div>
-          <div class="lp-row" data-h="2"><span class="lp-ic">✉️</span><div><b>Seguimientos enviados</b><small>5 clientes · revisados por ti</small></div><span class="lp-st">Pendiente</span></div>
-        </div>
-        <p class="lp-sync"><i>↻</i> Sincronizado con tu email y tu calendario</p><p class="lp-done">Todo hecho. Sin copiar y pegar.</p>
+        <div class="lp-head"><b>Tu semana</b><span class="lv-chip" id="lv-chip"></span></div>
+        <div class="lv-week" id="lv-week"><div class="lv-day"><span>Lun</span><em><b></b></em></div><div class="lv-day"><span>Mar</span><em><b></b></em></div><div class="lv-day"><span>Mié</span><em><b></b></em></div><div class="lv-day"><span>Jue</span><em><b></b></em></div><div class="lv-day"><span>Vie</span><em><b></b></em></div></div>
+        <div class="lv-feed" id="lv-feed"></div>
+        <div class="lv-foot"><p class="lv-run"><i></i>Todo en marcha · <b>al unísono</b></p><p class="lp-done">Semana hecha. Sin copiar y pegar.</p></div>
       </div>
     </div>
   </div></div>
@@ -507,7 +504,7 @@
   <script src="/site.js?v=15" defer></script>
   <script src="/corner-card.js?v=10" defer></script>
   <script src="/card-popup/card-popup.js?v=5" defer></script>
-  <script src="/hero-laptop.js?v=3" defer></script>
+  <script src="/hero-live.js?v=2" defer></script>
 <script src="/unisono.js?v=5" defer></script>
 </body>
 </html>
