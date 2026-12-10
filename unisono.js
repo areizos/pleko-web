@@ -288,7 +288,9 @@
   var v2top=0,v2len=0;
   function pageLine(){
     if(!src) return;
-    var sy=window.scrollY, sx=window.scrollX, a=src.getBoundingClientRect(), s=story.getBoundingClientRect(), p_=pin.getBoundingClientRect(), sp=spine.getBoundingClientRect();
+    var sy=window.scrollY, sx=window.scrollX, a=src.getBoundingClientRect(); if(!a.width&&!a.height&&src.parentElement) a=src.parentElement.getBoundingClientRect();
+    var hide=!a.width&&!a.height; L.v1.style.display=L.h.style.display=L.v2.style.display=hide?'none':''; if(hide) a={left:0,width:0,bottom:0};
+    var s=story.getBoundingClientRect(), p_=pin.getBoundingClientRect(), sp=spine.getBoundingClientRect();
     var dw=document.documentElement.clientWidth, gx=Math.min(dw-9, s.right+30), x0=a.left+a.width/2+sx, y0=a.bottom+sy, y1=y0+26, yEnd=s.top+sy;
     function box(el,x,y,w,h){el.style.left=x+'px';el.style.top=y+'px';el.style.width=w+'px';el.style.height=h+'px';}
     box(L.v1,x0-1,y0,2,26); box(L.h,Math.min(x0,gx)-1,y1-1,Math.abs(gx-x0)+2,2); box(L.v2,gx-1,y1,2,Math.max(0,yEnd-y1));
