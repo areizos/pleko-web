@@ -195,7 +195,7 @@
               <p class="lead">Responde 7 preguntas rápidas y verás al momento cuántas horas al año podrías recuperar. Después te escribo con 2 o 3 ideas concretas para tu caso, sin compromiso.</p>
             </div>
             <a href="https://tally.so/r/gDy5D1" data-tally-form="gDy5D1" class="btn btn--primary">Haz el test <span class="arrow" aria-hidden="true">→</span></a>
-            <!-- Quick hours calculator: hidden until site.js runs it. 46 working weeks; hourly cost slider starts at ~20 € (Spanish office average). -->
+            <!-- Quick hours calculator: hidden until site.js runs it. 46 working weeks; hourly value slider starts at 50 € (Alex, 2026-12-10). -->
             <div class="calc" hidden aria-label="Calculadora rápida de horas" role="group" data-locale="es-ES">
               <div class="calc__field">
                 <label for="calc-people">¿Cuántas personas sois, contándote a ti?</label>
@@ -214,14 +214,14 @@
               <div class="calc__field">
                 <label for="calc-rate">¿Cuánto cuesta una hora de trabajo? (€)</label>
                 <div class="calc__control">
-                  <input type="range" id="calc-rate" min="10" max="100" step="5" value="20" />
-                  <span class="calc__value" data-for="calc-rate">20</span>
+                  <input type="range" id="calc-rate" min="10" max="150" step="5" value="50" />
+                  <span class="calc__value" data-for="calc-rate">50</span>
                 </div>
               </div>
               <p class="calc__result" aria-live="polite">
                 <span class="calc__figure"><output class="calc__total" for="calc-hours calc-people">184</output> <span>horas al año</span></span>
-                <span class="calc__figure"><output class="calc__money" for="calc-hours calc-people calc-rate">3.680&nbsp;€</output> <span>al año en tiempo perdido</span></span>
-                <span class="calc__note">Estimación con 46 semanas laborables. Los 20&nbsp;€ por hora de partida son, aproximadamente, el coste medio de una hora de trabajo de oficina en España; ajústalo a tu caso. El test te dice qué parte se puede automatizar.</span>
+                <span class="calc__figure"><output class="calc__money" for="calc-hours calc-people calc-rate">9.200&nbsp;€</output> <span>al año en tiempo perdido</span></span>
+                <span class="calc__note">Estimación con 46 semanas laborables. Los 50&nbsp;€ por hora son solo un punto de partida: pon lo que vale una hora tuya. El test te dice qué parte se puede automatizar.</span>
               </p>
             </div>
           </div>
