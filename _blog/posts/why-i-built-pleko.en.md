@@ -31,13 +31,13 @@ The first was practical. The distance between understanding a problem and buildi
 
 The second was less obvious. I stopped needing a company to give me the container.
 
-That is the part people skip when they talk about AI and work. The tools did not just make me faster at tasks. They made a shape of work viable that had no natural employer: one person who diagnoses a process, builds the fix, makes it safe and teaches the team to run it. Inside a company, that work is always split across three departments and two approval chains, and it usually dies somewhere between them.
+That is the part people skip when they talk about AI and work. The tools did not just make me faster at tasks. They made a shape of work viable that had no natural employer. Inside a company, the work I describe below is split across three departments and two approval chains, and it usually dies somewhere between them.
 
 ## What pleko actually is
 
 It started to feel real when I chose the name. pleko comes from the Greek for to weave, to connect. That was the work: building the often invisible infrastructure between old technologies, new ones and the people who use them.
 
-It is not an agency, and it is not software. It is one person who understands the business and can build the thing, working directly with the people who will use it. No account manager, no being passed between people, no platform you have to move onto.
+It is not an agency, and it is not software. You work directly with the person who understands the business and builds the thing. No account manager, no being passed between people, no platform you have to move onto.
 
 The work has four moves, always in this order (the [services page](/en/services/) has the details).
 
@@ -51,7 +51,9 @@ The work has four moves, always in this order (the [services page](/en/services/
 
 A real example, with the details changed enough that the client stays anonymous. A large company with around thirty brands gets questions from customers and from its own sales team all day: by web form, by email, by message. The people who answer them are brand managers and the customer team. Every answer is written from scratch, in a hurry, between other work. Nobody had ever written it down as a process. It was just what everyone did.
 
-The interesting question was not "can AI answer these questions?" It was: which answers already exist and are approved, who signs off on a new one, what happens when nobody knows, and what the system should refuse to answer. We spent more time on those four questions than on the model.
+The interesting question was not "can AI answer these questions?" It was: which answers already exist and are approved, who signs off on a new one, what happens when nobody knows, and what the system should refuse to answer. We spent more time on those four questions than on the model. The last one mattered most: a system that knows what it should not answer, and hands those questions to a person, is one a team can trust with the rest.
+
+A smaller one, still in progress. A client runs holiday rentals on the coast. Every booking meant copying details from four different places into a scruffy spreadsheet, then opening five or six pages and apps through the day to check they still agreed with each other. I expected the fix to be a clever automation. It turned out to be simpler: put everything in one place. The information now arrives on one screen, and his part is moving from copying to reading and pressing approve. Once he's on it every day, I expect it to give him back at least two hours a day.
 
 That is what simplifying first means: simplify, then automate. Sometimes the problem is not the tool at all.
 
@@ -65,11 +67,11 @@ That is what simplifying first means: simplify, then automate. Sometimes the pro
 
 ## What is still hard
 
-Explaining the value before the work exists. I was surprised how many people could use this, from freelancers to small companies. Once something works, the time saved and errors avoided are clear. Explaining that beforehand, to someone who may not know this help exists, is still hard.
+Explaining the value before the work exists. I was surprised how many people could use this, from people who work for themselves to whole companies. Once something works, the time saved and errors avoided are clear. Explaining that beforehand, to someone who may not know this help exists, is still hard.
 
 Saying no. The projects that do not fit teach you the most about what you actually do, and turning them down is taking me longer than I expected. I still sometimes take something on because it is interesting rather than because it is a good fit. The difference is that I notice sooner.
 
-Being one person. Sales, delivery, invoicing, the website, the newsletter. The generalist's advantage is also the small business's problem: there is always another piece to hold.
+Being one person. Sales, delivery, invoicing, the website, the newsletter. The generalist's advantage is also the one-person business's problem: there is always another piece to hold.
 
 ## What I got instead of a job title
 

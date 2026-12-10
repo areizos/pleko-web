@@ -15,7 +15,7 @@ I'll start with something that happens to me too: hardly anyone knows what could
 
 Almost no business process is designed. It grows. One day someone starts logging orders in a spreadsheet. Then someone needs a WhatsApp heads-up. Then someone goes on holiday and a colleague invents their own way of doing it. A year later you have a process that works, more or less, but that nobody would choose if they were starting from scratch.
 
-The person who does it every day is usually the one who sees it least. It's ten minutes here, twenty there, a copy and paste nobody sees. On their own they look like nothing. Added up, they're whole days a year.
+The person who does it every day is usually the one who sees it least. It's ten minutes here, twenty there, a copy and paste nobody sees. On their own they look like nothing.
 
 A few signs that a process has got too complicated:
 
@@ -23,6 +23,16 @@ A few signs that a process has got too complicated:
 - **"Only so-and-so knows how to do that."** If someone is off sick and the process stops, it lives in their head, not in the business.
 - **There's a day of the week you dread.** Invoice Friday, report Monday.
 - **You hear about mistakes from the client.** A quote nobody followed up, an enquiry that never got a reply.
+
+## Put a number on it
+
+"Ten minutes here" never feels worth fixing, so do the sum once.
+
+Take one small task and count it honestly. Say it's 20 minutes every working day. Over a year of about 220 working days, that's roughly 73 hours: close to two full working weeks spent on one task you'd struggle to name if someone asked what you did this year.
+
+That's an illustration, not a statistic. Your numbers will be different, so use your own: minutes each time, times how often, times what an hour of your time is worth. If you bill by the hour, you already know that last figure.
+
+The time is the half that's easy to count. The other half is what the thread costs when it slips: the quote that went cold, the invoice with the wrong tax number, the enquiry answered a day late. Those don't show up in any total, and they're usually the reason the thread is worth pulling.
 
 ## Five questions before you automate anything
 
@@ -48,6 +58,26 @@ When I run those questions with different kinds of businesses, the same processe
 
 Notice the pattern: in all three, a person still decides what goes out. The automation removes the copying and the remembering, not the judgement.
 
+## Which thread to pull first
+
+Once you start looking, you'll find more than one. I pick the first with three tests.
+
+**It happens often.** Weekly at least. Something you do four times a year can stay manual.
+
+**The rules are clear.** If you could explain it to a new colleague in five minutes, it can be automated. If the explanation is full of "well, it depends on the client", simplify it first.
+
+**A mistake is cheap to catch.** Start where a person approves the result before it leaves: a draft, an entry, a reminder. Leave anything that sends money or talks to clients on its own for later, if ever.
+
+The best first thread is usually the boring one. That's the point: it's defined, it's frequent, and nobody will miss doing it.
+
+## When not to automate
+
+Some threads shouldn't be automated at all, and it saves money to say so early.
+
+If the task could simply stop, stop it. Plenty of reports are built every Monday for someone who no longer reads them. If it changes every time, a checklist will do more than a workflow. And if it's a moment where the client expects you (the first call, the difficult email, the thank you), the time it takes is the value.
+
+Sometimes the honest answer is a shared spreadsheet and a fixed day of the week. That counts as a fix.
+
 ## The other four, and the guide
 
 The other four threads are enquiries that wait hours for a reply, first drafts that start from a blank page, meetings that end in loose notes instead of tasks, and the Monday report built by hand from five different places.
@@ -58,6 +88,6 @@ I've put all seven into a short free guide: *The 7 loose threads holding your bu
 
 ## Try it this week
 
-Pick one process you repeat every week. Draw the steps on paper and answer the five questions. You don't need to fix anything yet: just seeing it drawn out changes how you look at it.
+Pick one process you repeat every week. Draw the steps on paper, answer the five questions and do the sum. You don't need to fix anything yet: just seeing it drawn out, with a number next to it, changes how you look at it.
 
 And if mapping it turns up an "it depends" and you're not sure where to go next, tell me about it. That's what the call below is for.

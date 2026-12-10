@@ -13,8 +13,6 @@ Two things are happening at once. AI is making people like me more capable than 
 
 ## The older you get, the more you are expected to be one thing
 
-The older you get, the more the world expects you to have become an expert in something.
-
 At the beginning of a career, curiosity looks like potential. Nobody asks a 26-year-old to explain the thread running through their CV, because there isn't supposed to be one yet. Then the questions change. What is your specialism? What are you senior in? What have you owned? Where do you see yourself in five years, and why doesn't your CV already show it?
 
 None of these is a hostile question. They are the ordinary vocabulary of hiring. But they all assume the same shape: that experience should narrow over time, that a career is a line rather than a set of overlapping circles, and that by a certain age you should be able to name the one thing you are.
@@ -45,6 +43,10 @@ And there is a reason it works well for a generalist. Knowing a little about a l
 
 There is a second half to this, and it is quieter. The connections I see between marketing, operations and technology used to be worth something only if I could get them built. Now I can build a rough version myself and find out whether the idea was any good.
 
+There is now a measurement of something close to this. In a field experiment at Procter & Gamble, 791 professionals worked on real product problems, alone or in pairs, with or without AI. One person with AI matched the quality of a two-person team without it. The detail that caught my eye was a different one. Without AI, people from R&D proposed technical solutions and people from the commercial side proposed commercial ones. With AI, that split disappeared: the ideas mixed both, whoever wrote them ([Harvard Business School](https://www.library.hbs.edu/working-knowledge/when-ai-joins-the-team-better-ideas-surface)).
+
+Crossing the line between departments is what a generalist has always done by hand. It is the first time I have seen it show up in data.
+
 Which is why "the comeback" is the right word and "superpower" is not. Nothing was added to me. Something that was always there became usable.
 
 ## The same technology, on both sides of the door
@@ -55,7 +57,7 @@ Most large companies don't read CVs first any more. Applications arrive in an ap
 
 The narrowing doesn't need a villain. It happens through standardisation: a parser reads what fits its template, a recruiter works down a ranked list because there are 400 applicants and a finite afternoon, and a job description is written in one discipline's words.
 
-The evidence that this happens before a person is involved is hard to argue with. According to Greenhouse's Future of Hiring Candidate Report 2026, four in five job seekers across the US, UK, Ireland, Australia and Germany were rejected in the past year without speaking to a single person at the company ([HRD](https://www.hcamag.com/us/news/general/ai-in-hiring-leaves-most-job-seekers-rejected-without-a-conversation/594136)). One 2026 survey of employers found that 65% said AI rejects applicants before a human reviews them ([MyPerfectResume](https://www.myperfectresume.com/career-center/careers/basics/ai-in-hiring-layoffs)).
+The evidence that this happens before a person is involved is hard to argue with. According to Greenhouse's Future of Hiring Candidate Report 2026, four in five job seekers across the US, UK, Ireland, Australia and Germany were rejected in the past year without speaking to a single person at the company ([HRD](https://www.hcamag.com/us/news/general/ai-in-hiring-leaves-most-job-seekers-rejected-without-a-conversation/594136)). In a 2026 survey of 1,000 HR staff in the US, 65% said their AI rejects applicants before a human reviews them ([MyPerfectResume](https://www.myperfectresume.com/career-center/careers/basics/ai-in-hiring-layoffs)).
 
 The direction is clear. The first reader of my CV is increasingly a system scoring it against a description of a role that was written for a specialist.
 
@@ -75,7 +77,7 @@ None of this means the people who built these systems wanted it. The intention w
 
 That is the real difference from a biased human. A person can be surprised by you. A person can read something odd in a CV and think, hang on, there's something here. A ranking cannot, and increasingly there is nobody sitting next to it to have that thought.
 
-Rules are starting to appear. New York has required annual bias audits of these tools since 2023 ([NY State Comptroller](https://www.osc.ny.gov/state-agencies/audits/2025/12/02/enforcement-local-law-144-automated-employment-decision-tools)), and the EU AI Act treats hiring software as high-risk. An audit is a floor, not a fix.
+Rules are starting to appear. New York has required annual bias audits of these tools since 2023 ([NY State Comptroller](https://www.osc.ny.gov/state-agencies/audits/2025/12/02/enforcement-local-law-144-automated-employment-decision-tools)), and the EU AI Act treats hiring software as high-risk. An audit is a floor, not a fix, and even the floor is uneven. When New York State's Comptroller checked how the city enforces its own law, the city's review of 32 companies had found one problem. The Comptroller's auditors looked at the same 32 and found at least 17.
 
 And the more applications are written with AI, the harder the filters squeeze. Which pushes out precisely the people whose value was never in the keywords.
 
@@ -87,7 +89,7 @@ I like the phrase "the generalist's comeback", but I don't mean that specialists
 
 The opposite may be true. The easier it becomes to produce a plausible first answer, the more important real expertise becomes when the consequences matter. Someone still needs to know when the model is wrong, when the shortcut is unsafe and when a problem is more complicated than it looks.
 
-AI can help a generalist reach further. It cannot remove the need for judgement, verification or depth. And it creates a new danger: knowing just enough to produce something convincing without knowing enough to see what is missing.
+AI can help a generalist reach further. It cannot remove the need for judgement, verification or depth. And it creates a new danger: knowing just enough to produce something convincing without knowing enough to see what is missing. In one study I covered in [the last post](/en/blog/does-ai-change-who-gets-to-succeed/), consultants using AI on a task just beyond what it could do well were 19 percentage points less likely to get the right answer than those working without it. A generalist lives near that edge all the time.
 
 Part of the work is knowing when you are not the right person, and saying so.
 
@@ -97,7 +99,7 @@ I still have too many interests, and I can still disappear down a rabbit hole.
 
 But I am beginning to think the problem was not being a generalist. The problem was repeatedly trying to fit a generalist's way of thinking into roles built around a narrower kind of progression.
 
-AI doesn't fix that on its own. It gives people like me more ways to turn breadth into visible work: something to build, test, show and improve. If you are a generalist reading this, I don't think the answer is to wait for the gate to open. The evidence you need is a thing that works, not a better word for what you are.
+AI doesn't fix that on its own. It gives people like me more ways to turn breadth into visible work: something to build, test, show and improve. If you are a generalist reading this, I don't think the answer is to wait for the gate to open. The evidence you need is a thing that works, not a better word for what you are. Build one small thing that solves a real problem for a real person. Describe yourself by the problems you have solved instead of the titles you have held. And where you can, go round the gate: a person who has seen your work can be surprised by you, and a ranking cannot.
 
 That is roughly where I ended up. Not with a better CV, but with a different container for the work. I stopped trying to get through the door and built pleko instead. How that happened, and why this shape fits what I am actually good at, is [the next post](/en/blog/why-i-built-pleko/).
 

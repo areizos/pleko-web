@@ -3,7 +3,7 @@ lang: en
 slug: ai-isnt-just-for-the-people-at-the-top
 pair: la-ia-no-es-solo-para-los-de-arriba
 title: AI isn't just for the people at the top
-subtitle: Why I think this is the biggest opportunity we've had in years, and why it's yours too
+subtitle: Why I think this is the biggest opportunity we've had in years, and why most of it is still unclaimed
 date: 2026-10-13
 tags: Opinion, AI and work
 ---
@@ -21,22 +21,35 @@ I'm not going to tell you that fear is baseless. The big players are going to ma
 
 ## The other half: this is for you too
 
-For the first time, a technology this powerful is within anyone's reach. You don't need a team of developers or a big budget. Any professional or company can now do things that, until very recently, seemed reserved for a select few.
+For the first time, a technology this powerful is within anyone's reach. I mean three specific things by that.
 
-A simple example: the time we lose to repetitive tasks. Two studies suggest it's far more than we think:
+**The cost.** Tools that used to need a software budget now cost little or nothing to try.
 
-- In a Smartsheet survey¹, over 40% of workers spend at least a quarter of their week on manual, repetitive tasks, and nearly 6 in 10 believe they could save **6 or more hours a week** by automating them.
-- Asana's Anatomy of Work Index², covering more than 13,000 workers in seven countries, found we spend **60% of our time** on "work about work": chasing status updates, switching between apps, redoing what someone else already did.
+**The skill.** I'm not a programmer. A few years ago, if I saw that something could be automated, I had to convince someone with engineering time to build it. Now I can describe what I want in plain language and build a working version myself.
 
-Even if it were only five hours a week, that's about **230 hours a year**: almost six full working weeks, per person. And today you can win back much of that time with tools that cost little or nothing.
+**The size.** It used to take a company to justify building a tool. Now it's worth doing for one person and one task.
 
-And that's just the beginning. The really exciting part is what you do with that time, and with all the doors that open.
+What is not automatically within reach is knowing which problem is worth solving, and checking that the answer is right. That part is still yours, and I'll come back to it often here.
+
+## Start with the time you already lose
+
+A simple example: repetitive tasks. The copying from one place to another, the chasing, the report you rebuild every Monday.
+
+Do a cautious sum. Say those tasks take five hours of your week. Over a working year, that's about **230 hours**: almost six full working weeks, per person. That's an illustration, not a statistic, so put your own number in.
+
+The exciting part is what you do with that time, and with the doors that open once the routine is off your plate.
+
+## Most people haven't started
+
+Here is the number that makes me optimistic. In 2025, 20% of companies in the EU with ten or more employees used any AI technology at all, up from 13.5% the year before ([Eurostat](https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251211-2)). So four out of five had not begun. And that survey doesn't count people who work for themselves at all, where one saved afternoon matters most.
+
+It also doesn't seem to be a race where the strongest pull further ahead. In the studies I've read, when people in the same job get an AI assistant, the ones who were furthest behind tend to gain the most. I go through that research, and where it stops being true, in [my second post](/en/blog/does-ai-change-who-gets-to-succeed/).
 
 ## What makes the difference is who jumps in
 
-This wave won't wait for anyone. But it isn't reserved for anyone either. The difference won't be who you are or where you work, but your willingness to learn and experiment. And the sooner you start, the bigger your head start.
+Nobody is handing out deadlines. But there is a head start, and it isn't reserved for anyone. The difference won't be who you are or where you work. It will be your willingness to learn and experiment, starting with something small: one task you repeat every week.
 
-That's why [pleko](/en/) exists (in Ancient Greek, it means "to weave"). And that's why I'm starting this space.
+That's why [pleko](/en/) exists. And that's why I'm starting this space.
 
 ## What's coming
 
@@ -50,10 +63,3 @@ Here I'll write about:
 No hype, and no trying to sell you anything. Just what I'm learning, explained as clearly as I can.
 
 This is only the beginning. And it's not just for the people at the top.
-
----
-
-**Sources**
-
-1. Smartsheet, ["Automation in the Workplace"](https://www.smartsheet.com/content-center/product-news/automation/workers-waste-quarter-work-week-manual-repetitive-tasks), 2017.
-2. Asana, ["Anatomy of Work Index 2021"](https://www.nasdaq.com/press-release/asana-anatomy-of-work-index-2021:-work-about-work-is-dominating-in-a-distributed), Sapio Research survey of 13,123 workers, 2021.
