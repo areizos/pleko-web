@@ -31,13 +31,13 @@ La primera fue práctica. La distancia entre entender un problema y construir al
 
 La segunda fue menos evidente. Dejé de necesitar que una empresa me diera el recipiente.
 
-Eso es lo que suele pasarse por alto cuando se habla de IA y trabajo. Las herramientas no solo me hicieron más rápido en tareas sueltas. Hicieron viable una forma de trabajar que no tiene un empleador natural: una persona que diagnostica el proceso, construye la solución, la deja segura y enseña al equipo a llevarla. Dentro de una empresa, ese trabajo siempre está repartido entre tres departamentos y dos cadenas de aprobación, y normalmente muere en algún punto entre ellos.
+Eso es lo que suele pasarse por alto cuando se habla de IA y trabajo. Las herramientas no solo me hicieron más rápido en tareas sueltas. Hicieron viable una forma de trabajar que no tiene un empleador natural. Dentro de una empresa, el trabajo que describo más abajo está repartido entre tres departamentos y dos cadenas de aprobación, y normalmente muere en algún punto entre ellos.
 
 ## Qué es pleko en realidad
 
 Empezó a parecer real cuando elegí el nombre. pleko viene del griego: tejer, conectar. Ese era el trabajo: construir la infraestructura, muchas veces invisible, entre las tecnologías antiguas, las nuevas y las personas que las usan.
 
-No es una agencia y no es software. Es una persona que entiende el negocio y sabe construir la cosa, trabajando directamente con quien la va a usar. Sin intermediarios, sin que te pasen de una persona a otra, sin plataforma a la que tengas que mudarte.
+No es una agencia y no es software. Trabajas directamente con la persona que entiende el negocio y construye la cosa. Sin intermediarios, sin que te pasen de una persona a otra, sin plataforma a la que tengas que mudarte.
 
 El trabajo tiene cuatro pasos, siempre en este orden (en la [página de servicios](/servicios/) está el detalle).
 
@@ -51,7 +51,9 @@ El trabajo tiene cuatro pasos, siempre en este orden (en la [página de servicio
 
 Un ejemplo real, con los detalles cambiados lo suficiente para que el cliente siga siendo anónimo. Una gran empresa con unas treinta marcas recibe todo el día preguntas de clientes y de su propio equipo comercial: por formulario web, por correo, por mensaje. Quien responde es el equipo de marca y el de atención al cliente. Cada respuesta se escribe desde cero, con prisa, entre otras tareas. Nadie lo había puesto nunca por escrito como proceso. Era simplemente lo que hacía todo el mundo.
 
-La pregunta interesante no era «¿puede la IA responder estas preguntas?». Era: qué respuestas ya existen y están aprobadas, quién firma una nueva, qué pasa cuando nadie sabe la respuesta y qué debería negarse a contestar el sistema. Pasamos más tiempo en esas cuatro preguntas que en el modelo.
+La pregunta interesante no era «¿puede la IA responder estas preguntas?». Era: qué respuestas ya existen y están aprobadas, quién firma una nueva, qué pasa cuando nadie sabe la respuesta y qué debería negarse a contestar el sistema. Pasamos más tiempo en esas cuatro preguntas que en el modelo. La última fue la que más importó: un sistema que sabe lo que no debe contestar, y le pasa esas preguntas a una persona, es un sistema al que un equipo puede confiarle el resto.
+
+Otro más pequeño, todavía en marcha. Un cliente gestiona alquileres vacacionales en la costa. Cada reserva significaba copiar datos de cuatro sitios distintos a un Excel hecho de cualquier manera, y luego abrir cinco o seis páginas y aplicaciones a lo largo del día para comprobar que seguían cuadrando entre sí. Yo esperaba que la solución fuera una automatización ingeniosa. Resultó ser algo más simple: ponerlo todo en un solo sitio. Ahora la información llega a una sola pantalla, y su parte está pasando de copiar a leer y pulsar «aprobar». Cuando lo use todos los días, calculo que le devolverá al menos dos horas diarias.
 
 Eso es lo que significa «primero simplificar»: primero se simplifica, luego se automatiza. A veces el problema ni siquiera está en la herramienta.
 
@@ -65,11 +67,11 @@ Eso es lo que significa «primero simplificar»: primero se simplifica, luego se
 
 ## Lo que sigue siendo difícil
 
-Explicar el valor antes de que el trabajo exista. Me sorprendió cuánta gente podría necesitar esto, desde autónomos hasta empresas pequeñas. Una vez que algo funciona, el tiempo ahorrado y los errores evitados se ven. Explicarlo antes, a alguien que quizá no sabe que existe esta ayuda, sigue siendo difícil.
+Explicar el valor antes de que el trabajo exista. Me sorprendió cuánta gente podría necesitar esto, desde quien trabaja por su cuenta hasta empresas enteras. Una vez que algo funciona, el tiempo ahorrado y los errores evitados se ven. Explicarlo antes, a alguien que quizá no sabe que existe esta ayuda, sigue siendo difícil.
 
 Decir que no. Los proyectos que no encajan son los que más te enseñan sobre lo que de verdad haces, y me está costando más de lo que esperaba rechazarlos. Todavía acepto a veces algo porque es interesante y no porque encaje. La diferencia es que ahora me doy cuenta antes.
 
-Ser una sola persona. Ventas, entrega, facturas, la web, la newsletter. La ventaja del generalista es también el problema del negocio pequeño: siempre hay otra pieza que sostener.
+Ser una sola persona. Ventas, entrega, facturas, la web, la newsletter. La ventaja del generalista es también el problema del negocio de una sola persona: siempre hay otra pieza que sostener.
 
 ## Lo que conseguí en lugar de un puesto
 
