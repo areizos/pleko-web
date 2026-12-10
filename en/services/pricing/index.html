@@ -195,7 +195,7 @@
               <p class="lead">Answer 7 quick questions and see right away how many hours a year you could get back. Then I'll write to you with 2 or 3 concrete ideas for your case, no strings attached.</p>
             </div>
             <a href="https://tally.so/r/QKgAok" data-tally-form="QKgAok" class="btn btn--primary">Take the test <span class="arrow" aria-hidden="true">→</span></a>
-            <!-- Quick hours calculator: hidden until site.js runs it. 46 working weeks; hourly cost slider starts at ~20 € (Spanish office average). -->
+            <!-- Quick hours calculator: hidden until site.js runs it. 46 working weeks; hourly value slider starts at 50 € (Alex, 2026-12-10). -->
             <div class="calc" hidden aria-label="Quick hours calculator" role="group" data-locale="en-GB">
               <div class="calc__field">
                 <label for="calc-people">How many people are you, counting yourself?</label>
@@ -214,14 +214,14 @@
               <div class="calc__field">
                 <label for="calc-rate">What does an hour of work cost? (€)</label>
                 <div class="calc__control">
-                  <input type="range" id="calc-rate" min="10" max="100" step="5" value="20" />
-                  <span class="calc__value" data-for="calc-rate">20</span>
+                  <input type="range" id="calc-rate" min="10" max="150" step="5" value="50" />
+                  <span class="calc__value" data-for="calc-rate">50</span>
                 </div>
               </div>
               <p class="calc__result" aria-live="polite">
                 <span class="calc__figure"><output class="calc__total" for="calc-hours calc-people">184</output> <span>hours a year</span></span>
-                <span class="calc__figure"><output class="calc__money" for="calc-hours calc-people calc-rate">€3,680</output> <span>a year in lost time</span></span>
-                <span class="calc__note">Estimate based on 46 working weeks. The starting €20 an hour is roughly the average cost of an hour of office work in Spain; adjust it to your case. The test tells you how much of it can be automated.</span>
+                <span class="calc__figure"><output class="calc__money" for="calc-hours calc-people calc-rate">€9,200</output> <span>a year in lost time</span></span>
+                <span class="calc__note">Estimate based on 46 working weeks. €50 an hour is only a starting point: set what an hour of yours is worth. The test tells you how much of it can be automated.</span>
               </p>
             </div>
           </div>
