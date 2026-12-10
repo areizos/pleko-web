@@ -100,6 +100,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pleko.es/seguridad/" />
   </url>
   <url>
+    <loc>https://pleko.es/chatbots-para-tu-negocio/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pleko.es/chatbots-para-tu-negocio/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pleko.es/en/chatbots-for-your-business/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pleko.es/chatbots-para-tu-negocio/" />
+  </url>
+  <url>
+    <loc>https://pleko.es/en/chatbots-for-your-business/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pleko.es/chatbots-para-tu-negocio/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pleko.es/en/chatbots-for-your-business/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pleko.es/chatbots-para-tu-negocio/" />
+  </url>
+  <url>
     <loc>https://pleko.es/ia-con-cabeza/</loc>
     <lastmod>2026-10-18</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://pleko.es/ia-con-cabeza/" />
