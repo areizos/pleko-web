@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fcf9f8" />
+  <title>Security in AI and automation: how I design it | pleko</title>
+  <meta name="description" content="Security isn't something I add at the end: it's where I start. My values and how I design every AI and automation project." />
+  <link rel="canonical" href="https://pleko.es/en/security/" />
+
+  <!-- Open Graph: controls how this page looks when shared on LinkedIn, Slack, etc. -->
+  <meta property="og:title" content="Security in AI and automation: how I design it | pleko" />
+  <meta property="og:description" content="Security isn't something I add at the end: it's where I start. My values and how I design every AI and automation project." />
+  <meta property="og:image" content="https://pleko.es/og/home-en.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="pleko: I automate and simplify your repetitive work. Automation and AI for people and businesses." />
+  <meta property="og:url" content="https://pleko.es/en/security/" />
+  <meta property="og:site_name" content="pleko.es" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Favicons: the pleko "p" mark (teal p with a burnt orange dot on a cream tile) -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png?v=3" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
+
+  <!-- Language versions of this page, so search engines pair them up. -->
+  <link rel="alternate" hreflang="es" href="https://pleko.es/seguridad/" />
+  <link rel="alternate" hreflang="en" href="https://pleko.es/en/security/" />
+  <link rel="alternate" hreflang="x-default" href="https://pleko.es/seguridad/" />
+
+  <!-- Fonts (Inter + Literata) are served from pleko.es itself: see /fonts/ and the
+       @font-face rules at the top of style.css. The two used above the fold load first. -->
+  <link rel="preload" href="/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link rel="stylesheet" href="/style.css?v=63" />
+  <!-- Structured data: breadcrumb for search engines. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "pleko",
+            "item": "https://pleko.es/en/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Security",
+            "item": "https://pleko.es/en/security/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="1256b5eb-6801-4aba-b1ee-9b3b61d7affc"></script>
+</head>
+<body>
+  <a class="skip-link" href="#top">Skip to content</a>
+
+  <!-- ============ MENU BAR ============
+       Sticks to the top of the window while scrolling (position: sticky in style.css). -->
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a href="/en/" class="brand" aria-label="pleko, home">
+        <img src="/pleko-logo.svg?v=2" alt="pleko" class="brand__logo" width="314" height="116" />
+      </a>
+      <nav class="menu" aria-label="Menu">
+        <a href="/en/services/">Services</a>
+        <a href="/en/#how-i-work">How I work</a>
+        <a href="/en/about/">About</a>
+        <a href="/en/faq/">FAQ</a>
+        <details class="menu-more">
+          <summary>Resources</summary>
+          <div class="menu-more__panel">
+            <a href="/en/blog/">Blog</a>
+            <a href="/en/ai-glossary/">AI glossary</a>
+            <a href="/en/ai-with-judgement/">AI with judgement</a>
+          </div>
+        </details>
+      </nav>
+      <a href="/en/#book" class="btn btn--primary header-cta" tabindex="-1" aria-hidden="true">Book a call</a>
+      <div class="lang-toggle" aria-label="Language">
+        <a href="/seguridad/">ES</a>
+        <a href="/en/security/" aria-current="page">EN</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <section class="subpage-hero">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-label">How I work · Security</p>
+          <h1 class="h2">Security isn't a feature I add at the end. It's where I start.</h1>
+          <p class="lead">AI can now read your email, update your records and talk to your customers. That's exactly why I design every build around one question: what is it allowed to do, and who is watching?</p>
+        </div>
+      </div>
+    </section>
+    <section class="subpage-block">
+      <div class="wrap">
+        <div class="section-head section-head--sub">
+          <h2 class="h3-display">Why this matters more with AI</h2>
+          <p class="lead">Software used to follow fixed steps. AI follows instructions, and it reads a lot of text it can't fully trust: emails, web pages, documents, chat messages. That changes the picture.</p>
+        </div>
+        <ul class="promises__grid">
+          <li class="promise">
+            <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5" /><path d="M5 20c1-4 4-6 7-6s6 2 7 6" /></svg></div>
+            <h3>AI acts, not just answers.</h3>
+            <p>A tool that can send, book or update something needs limits on what it can touch.</p>
+          </li>
+          <li class="promise">
+            <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg></div>
+            <h3>It reads text from outside.</h3>
+            <p>A hidden line in an email or web page can try to steer it. This is called prompt injection, and it sits at the top of the <a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener">OWASP list of risks for AI applications</a>.</p>
+          </li>
+          <li class="promise">
+            <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h8l4 4v12H7z" /><path d="M15 4v4h4" /><path d="M10 13h6M10 17h6" /></svg></div>
+            <h3>Easy to start, easy to forget.</h3>
+            <p>A quick automation can quietly end up with more access than anyone planned.</p>
+          </li>
+        </ul>
+        <p class="lead" style="margin-top:1.75rem">None of this is a reason to avoid AI. It's a reason to build it with care from day one.</p>
+      </div>
+    </section>
+    <section class="subpage-block subpage-block--alt">
+      <div class="wrap">
+        <div class="section-head section-head--sub">
+          <h2 class="h3-display">What I stand for</h2>
+        </div>
+        <div class="cards cards--four">
+          <div class="card">
+            <h3>Least access.</h3>
+            <p>Each piece gets only what it needs. Nothing more.</p>
+          </div>
+          <div class="card">
+            <h3>A person decides.</h3>
+            <p>AI is my sparring partner. Anything important gets a human yes before it happens.</p>
+          </div>
+          <div class="card">
+            <h3>Nothing silent.</h3>
+            <p>If something goes wrong, you hear about it, and there's a record of what happened.</p>
+          </div>
+          <div class="card">
+            <h3>Straight talk.</h3>
+            <p>I tell you what I've done, what I haven't, and what I can't promise.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="subpage-block">
+      <div class="wrap">
+        <div class="section-head section-head--sub">
+          <h2 class="h3-display">How I design a build</h2>
+        </div>
+        <div class="cards">
+          <div class="card">
+            <h3>Only the right people can use it.</h3>
+            <p>A bot or assistant checks who is asking before any AI runs. If you're not on the list, it simply doesn't answer.</p>
+          </div>
+          <div class="card">
+            <h3>Keys kept safe.</h3>
+            <p>Passwords and keys live in a secure place, never in a chat, an email or a shared document.</p>
+          </div>
+          <div class="card">
+            <h3>A person approves what matters.</h3>
+            <p>Anything that reaches a customer, moves money or changes important data waits for a human OK.</p>
+          </div>
+          <div class="card">
+            <h3>Failures make noise.</h3>
+            <p>Every flow sends an alert when something breaks, so problems don't sit unnoticed.</p>
+          </div>
+          <div class="card">
+            <h3>Limits on cost and use.</h3>
+            <p>Caps on how often and how much a flow can run, so a mistake stays small.</p>
+          </div>
+          <div class="card">
+            <h3>A security check before real data.</h3>
+            <p>Before any real customer data goes in, I go through a checklist: who can reach it, how it's protected, what's public, what's logged. And the data agreement is signed first.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="subpage-block subpage-block--alt">
+      <div class="wrap">
+        <div class="section-head section-head--sub">
+          <h2 class="h3-display">What I don't promise</h2>
+          <p class="lead">No system is 100% safe, and I won't tell you otherwise. I also don't promise a build that never needs looking at: things change, tools update, and good setups get a check now and then. What I can promise is that I design with care, explain my choices in plain words, and tell you straight when something needs attention.</p>
+        </div>
+      </div>
+    </section>
+    <section class="subpage-block">
+      <div class="wrap">
+        <div class="section-head section-head--sub">
+          <h2 class="h3-display">Curious how this would look for you?</h2>
+          <p class="lead">The details depend on your tools and your data, so that's what I like to talk through on a call. If you want the jargon decoded first, <a href="/en/ai-with-judgement/">start with the security vocabulary</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BOOK A CALL ============ -->
+    <section id="book" class="contact">
+      <div class="wrap contact__inner">
+        <div class="contact__copy">
+          <p class="section-label">Let's talk</p>
+          <h2 class="contact__heading">Got a workflow worth taming?</h2>
+          <p class="contact__subtext">Book a free 20&#8209;minute call. Tell me what's holding you back and I'll tell you honestly whether pleko is a fit.</p>
+          <div class="contact__links">
+            <!-- Opens the Cal.com booking calendar in a pop-up (script at the bottom of the page) -->
+            <button type="button" class="btn btn--mint" data-cal-link="pleko/free-call" data-cal-config='{"layout":"month_view"}'>Pick a day and time</button>
+            <a href="mailto:hello@pleko.es?subject=Enquiry%20from%20pleko.es">hello@pleko.es</a>
+            <a href="https://wa.me/34656310631?text=Hi%20Alex%2C%20I%20found%20you%20on%20pleko.es.%20" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <span>&copy; <span id="year"></span> pleko</span>
+      <nav class="footer-links" aria-label="Links">
+        <a href="/en/faq/">FAQ</a>
+        <a href="/en/services/pricing/">Services and pricing</a>
+        <a href="https://www.linkedin.com/in/areizos/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="/en/blog/">Blog</a>
+        <a href="/en/privacy/">Privacy</a>
+        <a href="/en/legal-notice/">Legal notice</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // Small touch of JS: keep the copyright year correct without editing it by hand.
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+  <!--
+    Cal.com embed — this is Cal.com's own standard snippet (copied as-is from
+    their embed instructions, not something hand-written), it just loads
+    their booking widget script. Any element with data-cal-link (the
+    booking button in the contact section) opens the calendar in a pop-up,
+    themed with pleko's teal.
+  -->
+  <script type="text/javascript">
+    (function (C, A, L) {
+      let p = function (a, ar) { a.q.push(ar); };
+      let d = C.document;
+      C.Cal = C.Cal || function () {
+        let cal = C.Cal;
+        let ar = arguments;
+        if (!cal.loaded) {
+          cal.ns = {};
+          cal.q = cal.q || [];
+          d.head.appendChild(d.createElement("script")).src = A;
+          cal.loaded = true;
+        }
+        if (ar[0] === L) {
+          const api = function () { p(api, arguments); };
+          const namespace = ar[1];
+          api.q = api.q || [];
+          if (typeof namespace === "string") {
+            cal.ns[namespace] = cal.ns[namespace] || api;
+            p(cal.ns[namespace], ar);
+            p(cal, ["initNamespace", namespace]);
+          } else p(cal, ar);
+          return;
+        }
+        p(cal, ar);
+      };
+    })(window, "https://app.cal.com/embed/embed.js", "init");
+
+    // Started by site.js once the page has loaded, or as soon as someone
+    // heads for the booking button, so it doesn't slow the first paint.
+    window.plekoLoadCal = function () {
+      window.plekoLoadCal = function () {}; // only once
+      Cal("init", { origin: "https://cal.com" });
+      Cal("ui", {
+        styles: { branding: { brandColor: "#006565" } },
+        hideEventTypeDetails: false,
+        layout: "month_view",
+      });
+    };
+  </script>
+    <script src="/site.js?v=15" defer></script>
+  <script src="/corner-card.js?v=10" defer></script>
+</body>
+</html>
