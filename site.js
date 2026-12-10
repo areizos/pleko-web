@@ -3,8 +3,8 @@
    ---------------------------------------------------------------------
    Plain JavaScript, no libraries. Each block is independent, so if one
    part can't run the rest of the page still works. Anyone who has asked
-   their device to reduce motion gets no reveals, counters or drawing
-   lines: everything is simply shown as it is.
+   their device to reduce motion gets no animated lines: everything is
+   simply shown as it is.
    ========================================================================= */
 (function () {
   'use strict';
@@ -76,18 +76,6 @@
     floating.classList.toggle('show-wa', y > screen * 0.8 && !contactInView);
 
     if (Math.abs(y - lastY) > 4) lastY = y;
-    sweepPassed();
-  }
-
-  // Safety net for big jumps (a menu link, a link to /#reserva): anything the
-  // page has already scrolled past is shown at once instead of waiting.
-  var pending = [];
-  function sweepPassed() {
-    if (!pending.length) return;
-    pending = pending.filter(function (item) {
-      if (item.el.getBoundingClientRect().top < 0) { item.show(); return false; }
-      return true;
-    });
   }
 
   function requestScroll() {
@@ -185,37 +173,6 @@
     Object.keys(byId).forEach(function (id) {
       var section = document.getElementById(id);
       if (section) sectionObserver.observe(section);
-    });
-  }
-
-  /* ---------- Numbers that count up once when seen ----------------------- */
-  var counters = document.querySelectorAll('[data-count]');
-  if (hasIO && !reduceMotion && counters.length) {
-    var countUp = function (el) {
-      if (el.getAttribute('data-counted')) return;
-      el.setAttribute('data-counted', '1');
-      countObserver.unobserve(el);
-      var target = parseInt(el.getAttribute('data-count'), 10);
-      var start = null;
-      var duration = Math.min(400 + target * 60, 1400);
-      var step = function (t) {
-        if (start === null) start = t;
-        var p = Math.min((t - start) / duration, 1);
-        var eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = String(Math.round(target * eased));
-        if (p < 1) window.requestAnimationFrame(step);
-      };
-      window.requestAnimationFrame(step);
-    };
-    var countObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) countUp(e.target); });
-    }, { threshold: 0.6 });
-    counters.forEach(function (el) {
-      var r = el.getBoundingClientRect();
-      if (r.top < window.innerHeight && r.bottom > 0) return;
-      el.textContent = '0';
-      countObserver.observe(el);
-      pending.push({ el: el, show: function () { countUp(el); } });
     });
   }
 
