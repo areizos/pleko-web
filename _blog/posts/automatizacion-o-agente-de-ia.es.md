@@ -68,6 +68,8 @@ Escribe los pasos de la tarea que más te pesa. Si puedes escribirlos todos, no 
 
 Si te atascas en un paso porque «depende», ahí es donde quizá encaje un agente. Solo en ese paso.
 
+Si nunca has dibujado un proceso, en [el texto anterior](/blog/los-7-hilos-que-frenan-a-tu-negocio/) están las cinco preguntas que uso.
+
 La mayor parte de lo que me piden resulta ser del primer tipo. Eso sí, me quedo con el nombre «pleko agent». Le he cogido cariño. Ahora solo sé lo que es.
 
 *Si no tienes claro cuál de los dos tienes delante, escríbeme. Lo miramos juntos.*

@@ -91,3 +91,5 @@ Los he reunido los siete en una guía corta y gratuita: *Los 7 hilos que frenan 
 Elige un proceso que repitas cada semana. Dibuja los pasos en un papel, responde las cinco preguntas y haz la cuenta. No hace falta resolver nada todavía: solo con verlo dibujado, con una cifra al lado, ya cambia cómo lo miras.
 
 Y si al dibujarlo te sale un «depende» y no sabes por dónde seguir, cuéntamelo. Para eso está la llamada de aquí abajo.
+
+Siguiente: [¿automatización o agente de IA? Cuál necesitas](/blog/automatizacion-o-agente-de-ia/).

@@ -91,3 +91,5 @@ I've put all seven into a short free guide: *The 7 loose threads holding your bu
 Pick one process you repeat every week. Draw the steps on paper, answer the five questions and do the sum. You don't need to fix anything yet: just seeing it drawn out, with a number next to it, changes how you look at it.
 
 And if mapping it turns up an "it depends" and you're not sure where to go next, tell me about it. That's what the call below is for.
+
+Next: [automation or AI agent, and which one you need](/en/blog/automation-or-ai-agent/).
