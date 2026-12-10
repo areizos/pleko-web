@@ -11,11 +11,11 @@
 .lv-chip.in{opacity:1;transform:none}
 .lv-chip.go{opacity:0;transform:translateY(22px) scale(.94);transition:opacity .4s ease,transform .5s ease-in}
 .lv-week{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:10px}
-.lv-day{display:flex;align-items:center;gap:3px;background:#f6faf8;border:1px solid #e3ece9;border-radius:8px;padding:5px 7px;font-size:10px;font-weight:600;letter-spacing:.04em;color:#6b7d7a;transition:border-color .5s,color .5s,background .5s}
-.lv-day span{margin-right:auto}
-.lv-day i{width:7px;height:7px;border-radius:2px;background:#dfe9e6;transition:background 1.2s ease,box-shadow 1.2s ease}
-.lv-day i.f{background:#006565;animation:lv-fill 1.2s ease}
-@keyframes lv-fill{0%{background:#8ff6d0;box-shadow:0 0 0 4px rgba(143,246,208,.7);transform:scale(1.5)}100%{background:#006565;box-shadow:0 0 0 0 rgba(143,246,208,0);transform:none}}
+.lv-day{display:flex;align-items:center;gap:6px;background:#f6faf8;border:1px solid #e3ece9;border-radius:8px;padding:5px 7px;font-size:10px;font-weight:600;letter-spacing:.04em;color:#6b7d7a;transition:border-color .5s,color .5s,background .5s}
+.lv-day em{flex:1;min-width:10px;height:5px;border-radius:3px;background:#dfe9e6;overflow:hidden}
+.lv-day b{display:block;width:0;height:100%;border-radius:3px;background:#006565;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.lv-day b.f{animation:lv-fill 1.6s ease}
+@keyframes lv-fill{0%{background:#8ff6d0}100%{background:#006565}}
 .lv-day.now{border-color:#006565;color:#0b3d3d;background:#fff}
 .lv-feed{height:164px;margin:-3px;padding:3px;overflow:hidden;display:flex;flex-direction:column;gap:10px}
 .lv-row{position:relative;flex:0 0 46px;box-sizing:border-box;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #dfe9e6;border-radius:10px;padding:0 11px;transition:border-color .5s,box-shadow .5s,opacity .6s}
@@ -60,9 +60,21 @@
   .lv .lp-side .lp-k{margin:0}
   .lv-ok{display:none}
   .lv .lp-main{padding:12px 12px 14px}
-  .lv-week{gap:4px}.lv-day{padding:4px 5px;font-size:9.5px}.lv-day i{width:6px;height:6px}
+  .lv-week{gap:4px}.lv-day{padding:4px 5px;font-size:9.5px;gap:4px}
   .lv-row{gap:8px;padding:0 9px}.lv-row b{font-size:12.5px}.lv-st{font-size:10px;padding:3px 7px}
   .lv-chip{font-size:10.5px}
   .lv .lp-done{display:none}
 }
-@media (prefers-reduced-motion:reduce){.lv-run i,.lv-row.new,.lv-day i.f{animation:none}.lv-chip{display:none}}
+@media (prefers-reduced-motion:reduce){.lv-run i,.lv-row.new,.lv-row.new:after,.lv-day b.f,.lv:before,.lv .lp-screen{animation:none}.lv-day b{transition:none}.lv-chip{display:none}}
+/* v2: the "magic": a soft aura that breathes behind the laptop, and a shimmer of light on each new row */
+.lv{isolation:isolate}
+.lv:before{content:"";position:absolute;z-index:-1;inset:-9% -7% -4%;border-radius:40%;pointer-events:none;filter:blur(34px);
+  background:radial-gradient(45% 55% at 28% 35%,rgba(143,246,208,.9),transparent 70%),radial-gradient(50% 60% at 74% 62%,rgba(0,101,101,.5),transparent 72%),radial-gradient(40% 45% at 60% 20%,rgba(143,246,208,.6),transparent 70%);
+  animation:lv-aura 11.6s ease-in-out infinite}
+@keyframes lv-aura{0%,100%{opacity:.45;transform:scale(.96) rotate(0deg)}50%{opacity:.95;transform:scale(1.04) rotate(4deg)}}
+.lv .lp-screen{animation:lv-screen 5.8s ease-in-out infinite}
+@keyframes lv-screen{0%,100%{box-shadow:0 24px 50px -24px rgba(0,60,60,.45),0 0 0 0 rgba(143,246,208,0)}50%{box-shadow:0 24px 50px -24px rgba(0,60,60,.45),0 0 34px 2px rgba(143,246,208,.55)}}
+.lv-row.new:after{content:"";position:absolute;inset:0;border-radius:10px;pointer-events:none;background:linear-gradient(105deg,transparent 42%,rgba(143,246,208,.6) 50%,transparent 58%) no-repeat;background-size:260% 100%;animation:lv-shine 1.5s ease-out .15s both}
+@keyframes lv-shine{0%{background-position:130% 0;opacity:1}100%{background-position:-60% 0;opacity:0}}
+.lv.paused:before,.lv.paused .lp-screen{animation-play-state:paused}
+@media (max-width:640px){.lv:before{inset:-4% 0 -3%;filter:blur(26px)}}
