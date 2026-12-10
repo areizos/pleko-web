@@ -86,6 +86,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pleko.es/acompanamiento-ia/" />
   </url>
   <url>
+    <loc>https://pleko.es/seguridad/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pleko.es/seguridad/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pleko.es/en/security/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pleko.es/seguridad/" />
+  </url>
+  <url>
+    <loc>https://pleko.es/en/security/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pleko.es/seguridad/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://pleko.es/en/security/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pleko.es/seguridad/" />
+  </url>
+  <url>
     <loc>https://pleko.es/ia-con-cabeza/</loc>
     <lastmod>2026-10-18</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://pleko.es/ia-con-cabeza/" />
