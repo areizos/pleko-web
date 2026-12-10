@@ -13,8 +13,6 @@ Están pasando dos cosas a la vez. La IA está haciendo que gente como yo sea m�
 
 ## Cuanto mayor te haces, más se espera que seas una sola cosa
 
-Cuanto mayor te haces, más espera el mundo que seas experto en algo.
-
 Al principio de una carrera, la curiosidad parece potencial. Nadie le pide a alguien de 26 años que explique el hilo que recorre su currículum, porque se supone que todavía no hay ninguno. Luego cambian las preguntas. ¿Cuál es tu especialidad? ¿En qué eres sénior? ¿Qué has liderado? ¿Dónde te ves en cinco años, y por qué tu currículum no lo muestra ya?
 
 Ninguna de esas preguntas es hostil. Son el vocabulario normal de cualquier proceso de selección. Pero todas asumen la misma forma: que la experiencia debe estrecharse con el tiempo, que una carrera es una línea y no un conjunto de círculos que se solapan, y que a cierta edad deberías poder nombrar la única cosa que eres.
@@ -45,6 +43,10 @@ Y hay una razón por la que funciona bien para un generalista. Saber un poco de 
 
 Hay una segunda mitad, y es más silenciosa. Las conexiones que veo entre marketing, operaciones y tecnología solo valían algo si conseguía que alguien las construyera. Ahora puedo construir yo mismo una versión tosca y averiguar si la idea era buena.
 
+Ya existe una medición de algo muy parecido. En un experimento de campo en Procter & Gamble, 791 profesionales trabajaron en problemas reales de producto, solos o en parejas, con IA o sin ella. Una persona con IA igualó la calidad de un equipo de dos sin ella. Pero el detalle que me llamó la atención fue otro. Sin IA, la gente de I+D proponía soluciones técnicas y la del lado comercial, soluciones comerciales. Con IA, esa división desapareció: las ideas mezclaban las dos cosas, las escribiera quien las escribiera ([Harvard Business School](https://www.library.hbs.edu/working-knowledge/when-ai-joins-the-team-better-ideas-surface)).
+
+Cruzar la línea entre departamentos es lo que un generalista ha hecho siempre a mano. Es la primera vez que lo veo aparecer en unos datos.
+
 Por eso el título habla de una vuelta y no de un superpoder. No se me añadió nada. Algo que siempre estuvo ahí se volvió utilizable.
 
 ## La misma tecnología, a los dos lados de la puerta
@@ -55,7 +57,7 @@ La mayoría de las grandes empresas ya no leen los currículums primero. Las can
 
 El estrechamiento no necesita un villano. Ocurre por estandarización: el sistema lee lo que encaja en su plantilla, el reclutador baja por una lista ordenada porque hay 400 candidaturas y una tarde finita, y la oferta de empleo está escrita con las palabras de una sola disciplina.
 
-Las pruebas de que esto ocurre antes de que intervenga una persona son difíciles de discutir. Según el Future of Hiring Candidate Report 2026 de Greenhouse, cuatro de cada cinco personas que buscaban empleo en Estados Unidos, Reino Unido, Irlanda, Australia y Alemania fueron rechazadas en el último año sin hablar con nadie de la empresa ([HRD](https://www.hcamag.com/us/news/general/ai-in-hiring-leaves-most-job-seekers-rejected-without-a-conversation/594136)). Una encuesta a empresas de 2026 encontró que el 65 % dice que la IA rechaza candidaturas antes de que las revise una persona ([MyPerfectResume](https://www.myperfectresume.com/career-center/careers/basics/ai-in-hiring-layoffs)).
+Las pruebas de que esto ocurre antes de que intervenga una persona son difíciles de discutir. Según el Future of Hiring Candidate Report 2026 de Greenhouse, cuatro de cada cinco personas que buscaban empleo en Estados Unidos, Reino Unido, Irlanda, Australia y Alemania fueron rechazadas en el último año sin hablar con nadie de la empresa ([HRD](https://www.hcamag.com/us/news/general/ai-in-hiring-leaves-most-job-seekers-rejected-without-a-conversation/594136)). En una encuesta de 2026 a 1.000 profesionales de recursos humanos en Estados Unidos, el 65 % dijo que su IA rechaza candidaturas antes de que las revise una persona ([MyPerfectResume](https://www.myperfectresume.com/career-center/careers/basics/ai-in-hiring-layoffs)).
 
 La dirección está clara. El primer lector de mi currículum es cada vez más un sistema que lo puntúa contra la descripción de un puesto escrito para un especialista.
 
@@ -75,7 +77,7 @@ Nada de esto significa que quienes construyeron estos sistemas lo quisieran. La 
 
 Ahí está la diferencia real con una persona con prejuicios. Una persona se puede sorprender contigo. Puede leer algo raro en un currículum y pensar: espera, aquí hay algo. Un ranking no puede, y cada vez hay menos gente sentada a su lado para tener ese pensamiento.
 
-Están empezando a aparecer normas. Nueva York exige desde 2023 auditorías anuales de sesgo de estas herramientas ([Contraloría del Estado de Nueva York](https://www.osc.ny.gov/state-agencies/audits/2025/12/02/enforcement-local-law-144-automated-employment-decision-tools)), y el Reglamento Europeo de IA considera el software de selección de alto riesgo. Una auditoría es un suelo, no una solución.
+Están empezando a aparecer normas. Nueva York exige desde 2023 auditorías anuales de sesgo de estas herramientas ([Contraloría del Estado de Nueva York](https://www.osc.ny.gov/state-agencies/audits/2025/12/02/enforcement-local-law-144-automated-employment-decision-tools)), y el Reglamento Europeo de IA considera el software de selección de alto riesgo. Una auditoría es un suelo, no una solución, y ni siquiera el suelo está nivelado. Cuando la Contraloría del Estado de Nueva York comprobó cómo aplica la ciudad su propia ley, la revisión municipal de 32 empresas había encontrado un problema. Los auditores de la Contraloría miraron las mismas 32 y encontraron al menos 17.
 
 Y cuanto más se escriben las candidaturas con IA, más aprietan los filtros. Lo que deja fuera justo a las personas cuyo valor nunca estuvo en las palabras clave.
 
@@ -87,7 +89,7 @@ Me gusta la expresión «la vuelta del generalista», pero no quiero decir que l
 
 Puede ser justo lo contrario. Cuanto más fácil es producir una primera respuesta plausible, más importa el conocimiento real cuando las consecuencias importan. Alguien tiene que saber cuándo el modelo se equivoca, cuándo el atajo es peligroso y cuándo un problema es más complicado de lo que parece.
 
-La IA ayuda a un generalista a llegar más lejos. No elimina la necesidad de criterio, de verificación ni de profundidad. Y crea un peligro nuevo: saber lo justo para producir algo convincente sin saber lo suficiente para ver qué falta.
+La IA ayuda a un generalista a llegar más lejos. No elimina la necesidad de criterio, de verificación ni de profundidad. Y crea un peligro nuevo: saber lo justo para producir algo convincente sin saber lo suficiente para ver qué falta. En un estudio que conté en [el texto anterior](/blog/cambia-la-ia-quien-tiene-exito/), los consultores que usaron IA en una tarea que quedaba justo fuera de lo que esta sabía hacer bien tuvieron 19 puntos porcentuales menos de probabilidad de acertar que quienes trabajaron sin ella. Un generalista vive siempre cerca de ese borde.
 
 Parte del trabajo es saber cuándo no eres la persona adecuada, y decirlo.
 
@@ -97,7 +99,7 @@ Sigo teniendo demasiados intereses, y sigo pudiendo desaparecer en una madriguer
 
 Pero empiezo a pensar que el problema no era ser generalista. El problema era intentar una y otra vez meter una forma generalista de pensar en puestos construidos alrededor de una progresión más estrecha.
 
-La IA no arregla eso por sí sola. Da a gente como yo más maneras de convertir la amplitud en trabajo visible: algo que construir, probar, enseñar y mejorar. Si eres generalista y estás leyendo esto, no creo que la respuesta sea esperar a que se abra la puerta. La prueba que necesitas es algo que funciona, no una palabra mejor para definir lo que eres.
+La IA no arregla eso por sí sola. Da a gente como yo más maneras de convertir la amplitud en trabajo visible: algo que construir, probar, enseñar y mejorar. Si eres generalista y estás leyendo esto, no creo que la respuesta sea esperar a que se abra la puerta. La prueba que necesitas es algo que funciona, no una palabra mejor para definir lo que eres. Construye una cosa pequeña que resuelva un problema real a una persona real. Descríbete por los problemas que has resuelto y no por los cargos que has tenido. Y, cuando puedas, rodea la puerta: a una persona que ha visto tu trabajo la puedes sorprender, y a un ranking no.
 
 Ahí es más o menos donde acabé. No con un currículum mejor, sino con otro recipiente para el trabajo. Dejé de intentar pasar por la puerta y monté pleko. Cómo pasó, y por qué esta forma encaja con lo que de verdad se me da bien, es [el siguiente texto](/blog/por-que-monte-pleko/).
 

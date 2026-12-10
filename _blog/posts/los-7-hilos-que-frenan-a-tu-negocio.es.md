@@ -15,7 +15,7 @@ Empiezo con algo que me pasa a mí también: casi nadie sabe qué se puede autom
 
 Casi ningún proceso de un negocio se diseña. Va creciendo. Un día alguien empieza a apuntar los pedidos en un Excel. Luego hace falta avisar por WhatsApp. Luego alguien se va de vacaciones y otra persona se inventa su propia manera de hacerlo. Al cabo de un año tienes un proceso que funciona, más o menos, pero que nadie elegiría si empezara de cero.
 
-Quien lo hace cada día suele ser quien menos lo ve. Son diez minutos aquí, veinte allá, un copia y pega que nadie ve. Por separado no parecen nada. Sumados, son días enteros al año.
+Quien lo hace cada día suele ser quien menos lo ve. Son diez minutos aquí, veinte allá, un copia y pega que nadie ve. Por separado no parecen nada.
 
 Algunas señales de que un proceso se ha complicado:
 
@@ -23,6 +23,16 @@ Algunas señales de que un proceso se ha complicado:
 - **«Eso solo lo sabe hacer tal persona».** Si alguien se pone enfermo y el proceso se para, el proceso vive en su cabeza, no en el negocio.
 - **Hay un día de la semana que temes.** El viernes de las facturas, el lunes del informe.
 - **Te enteras de los fallos por el cliente.** Un presupuesto al que nadie volvió a escribir, una consulta que se quedó sin respuesta.
+
+## Ponle una cifra
+
+«Diez minutos aquí» nunca parece que merezca arreglarse, así que haz la cuenta una vez.
+
+Coge una tarea pequeña y cuéntala con honestidad. Pongamos que son 20 minutos cada día laborable. En un año de unos 220 días de trabajo, salen unas 73 horas: casi dos semanas completas dedicadas a una tarea que te costaría nombrar si alguien te preguntara qué has hecho este año.
+
+Es una ilustración, no una estadística. Tus números serán otros, así que usa los tuyos: minutos cada vez, por las veces que lo haces, por lo que vale una hora de tu tiempo. Si facturas por horas, esa última cifra ya la conoces.
+
+El tiempo es la mitad fácil de contar. La otra mitad es lo que cuesta el hilo cuando se suelta: el presupuesto que se enfrió, la factura con el NIF equivocado, la consulta contestada un día tarde. Eso no sale en ninguna suma, y suele ser la razón por la que merece la pena tirar de ese hilo.
 
 ## Cinco preguntas antes de automatizar nada
 
@@ -48,6 +58,26 @@ Cuando hago estas preguntas con negocios de todo tipo, siempre salen los mismos 
 
 Fíjate en el patrón: en los tres, una persona sigue decidiendo qué sale. La automatización quita el copiar y el acordarse, no el criterio.
 
+## De qué hilo tirar primero
+
+En cuanto empiezas a mirar, encuentras más de uno. Yo elijo el primero con tres pruebas.
+
+**Pasa a menudo.** Como mínimo cada semana. Algo que haces cuatro veces al año puede seguir siendo manual.
+
+**Las reglas están claras.** Si se lo podrías explicar a alguien nuevo en cinco minutos, se puede automatizar. Si la explicación está llena de «bueno, depende del cliente», primero simplifícalo.
+
+**Un error se pilla a tiempo y sale barato.** Empieza donde una persona aprueba el resultado antes de que salga: un borrador, un apunte, un recordatorio. Lo que envía dinero o habla con clientes por su cuenta déjalo para más adelante, o para nunca.
+
+El mejor primer hilo suele ser el aburrido. De eso se trata: está definido, es frecuente y nadie va a echar de menos hacerlo.
+
+## Cuándo no automatizar
+
+Hay hilos que no conviene automatizar, y decirlo pronto ahorra dinero.
+
+Si la tarea podría simplemente dejar de hacerse, deja de hacerla. Hay muchos informes que se montan cada lunes para alguien que ya no los lee. Si cambia cada vez, una lista de comprobación hará más que un flujo. Y si es un momento en el que el cliente te espera a ti (la primera llamada, el correo difícil, el gracias), el tiempo que te lleva es justo lo que vale.
+
+A veces la respuesta honesta es una hoja compartida y un día fijo a la semana. Eso también cuenta como solución.
+
 ## Los otros cuatro, y la guía
 
 Los otros cuatro hilos son las consultas que tardan horas en contestarse, los primeros borradores que empiezan con la página en blanco, las reuniones que acaban en notas sueltas en lugar de tareas, y el informe del lunes que se monta a mano con datos de cinco sitios.
@@ -58,6 +88,6 @@ Los he reunido los siete en una guía corta y gratuita: *Los 7 hilos que frenan 
 
 ## Pruébalo esta semana
 
-Elige un proceso que repitas cada semana. Dibuja los pasos en un papel y responde las cinco preguntas. No hace falta resolver nada todavía: solo con verlo dibujado ya cambia cómo lo miras.
+Elige un proceso que repitas cada semana. Dibuja los pasos en un papel, responde las cinco preguntas y haz la cuenta. No hace falta resolver nada todavía: solo con verlo dibujado, con una cifra al lado, ya cambia cómo lo miras.
 
 Y si al dibujarlo te sale un «depende» y no sabes por dónde seguir, cuéntamelo. Para eso está la llamada de aquí abajo.
