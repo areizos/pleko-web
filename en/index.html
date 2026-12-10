@@ -125,6 +125,7 @@
   <link rel="stylesheet" href="../style.css?v=64" />
 
   <link rel="stylesheet" href="/hero-laptop.css?v=3" />
+  <link rel="stylesheet" href="/hero-live.css?v=4" />
   <link rel="stylesheet" href="/card-popup/card-popup.css?v=4" />
     <script defer src="https://cloud.umami.is/script.js" data-website-id="1256b5eb-6801-4aba-b1ee-9b3b61d7affc"></script>
   <style>
@@ -211,7 +212,7 @@
         </div>
 
         <div class="hero__visual-wrap">
-          <div class="hero__laptop"><div class="lp" id="lp" role="img" aria-label="A laptop shows your week: invoices logged, bookings confirmed and follow-ups sent, all done without copying and pasting.">
+          <div class="hero__laptop"><div class="lp lv" id="lp" role="img" aria-label="A laptop shows your week running: an email becomes a logged invoice, a WhatsApp reply waits for your OK, a booking lands in your calendar. The hours saved add up.">
   <div class="lp-screen"><div class="lp-win">
     <div class="lp-bar"><i></i><i></i><i></i><span><img class="lp-fav" src="/favicon.svg?v=3" alt="" width="14" height="14" />your-business · dashboard</span><em class="lp-live"><i></i>live</em></div>
     <div class="lp-body">
@@ -219,17 +220,13 @@
         <div class="lp-ring zero" id="lp-ring"><b id="lp-pct">0%</b></div>
         <p class="lp-k">This week</p>
         <p class="lp-v"><b id="lp-h">0</b> h saved</p>
-        <div class="lp-next"><span>Next</span>Client call · 10:30<b class="lp-caret"></b></div>
+        <div class="lv-ok" id="lv-ok"><span>Waiting for your OK</span><div><b id="lv-n">0</b><u id="lv-btn">Approve</u></div></div>
       </div>
       <div class="lp-main">
-        <div class="lp-head"><b>Your week</b><em>Mon – Fri</em></div>
-        <div class="lp-list">
-          <div class="lp-thread"><i class="lp-dot" id="lp-dot"></i></div>
-          <div class="lp-row" data-h="3"><span class="lp-ic">🧾</span><div><b>Invoices read and logged</b><small>12 from email · in your sheet</small></div><span class="lp-st">To do</span></div>
-          <div class="lp-row" data-h="2"><span class="lp-ic">📅</span><div><b>Bookings confirmed</b><small>8 bookings · calendar up to date</small></div><span class="lp-st">To do</span></div>
-          <div class="lp-row" data-h="2"><span class="lp-ic">✉️</span><div><b>Follow-ups sent</b><small>5 clients · checked by you</small></div><span class="lp-st">To do</span></div>
-        </div>
-        <p class="lp-sync"><i>↻</i> Synced with your email and calendar</p><p class="lp-done">All done. No copy and paste.</p>
+        <div class="lp-head"><b>Your week</b><span class="lv-chip" id="lv-chip"></span></div>
+        <div class="lv-week" id="lv-week"><div class="lv-day"><span>Mon</span><em><b></b></em></div><div class="lv-day"><span>Tue</span><em><b></b></em></div><div class="lv-day"><span>Wed</span><em><b></b></em></div><div class="lv-day"><span>Thu</span><em><b></b></em></div><div class="lv-day"><span>Fri</span><em><b></b></em></div></div>
+        <div class="lv-feed" id="lv-feed"></div>
+        <div class="lv-foot"><p class="lv-run"><i></i>All flows running · <b>in unison</b></p><p class="lp-done">Week done. No copy and paste.</p></div>
       </div>
     </div>
   </div></div>
@@ -507,7 +504,7 @@
   <script src="/site.js?v=15" defer></script>
   <script src="/corner-card.js?v=10" defer></script>
   <script src="/card-popup/card-popup.js?v=5" defer></script>
-  <script src="/hero-laptop.js?v=3" defer></script>
+  <script src="/hero-live.js?v=2" defer></script>
 <script src="/unisono.js?v=5" defer></script>
 </body>
 </html>

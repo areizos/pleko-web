@@ -86,3 +86,9 @@
 .lv.paused:after{animation-play-state:paused}
 @media (max-width:640px){.lv:after{inset:-3% 0 -3%;filter:blur(22px)}}
 @media (prefers-reduced-motion:reduce){.lv:after{animation:none}}
+/* v4: phone tidy-up (Spanish is longer): done rows show just the tick, no wrapping in the top rows */
+.lv .lp-live{white-space:nowrap}
+@media (max-width:640px){
+  .lv .lp-side .lp-k{display:none}.lv .lp-v{white-space:nowrap}
+  .lv-row.ok .lv-st{font-size:0;padding:4px 8px}.lv-row.ok .lv-st:before{content:"\2713";font-size:11px}
+}
