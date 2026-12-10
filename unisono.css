@@ -1,9 +1,9 @@
 /* pleko "in unison" stack section (light-DOM part; the stage itself is styled inside unisono.js) */
 .uni{position:relative}
-.uni.is-scroll{height:calc(var(--uni-pin,700px) + 1200px)}
+.uni.is-scroll{height:calc(var(--uni-pin,700px) + 1700px)}
 .uni-pin{position:relative;display:grid;align-items:center}
 .uni.is-scroll .uni-pin{position:sticky;top:0;height:var(--uni-pin,700px)}
-.uni-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:3rem;align-items:center;width:100%}
+.uni-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,620px);gap:3rem;align-items:center;width:100%}
 .uni-copy .section-head{margin-bottom:1.25rem}
 .uni-pill{display:inline-flex;align-items:center;gap:12px;background:#fff;border:1px solid #e3e8e7;border-radius:10px;padding:10px 12px 10px 14px;box-shadow:0 6px 18px rgba(11,61,61,.06);font-size:14px;font-weight:500;max-width:100%}
 .uni-badge{font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:6px 8px;border-radius:6px;background:#f0eded;color:#5c6767;transition:background-color .4s,color .4s;flex:none}

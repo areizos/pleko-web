@@ -115,7 +115,7 @@
   var k=1,cx=0,cy=0,scrollMode=false;
   function layout(){
     var w=stage.clientWidth, small=w<430, labelW=small?142:176, leader=small?14:38;
-    k=Math.max(0.5,Math.min(1,(w-labelW-leader-14)/283));
+    k=Math.max(0.5,Math.min(1.18,(w-labelW-leader-14)/283));
     if(scrollMode){var oneCol=copy.getBoundingClientRect().bottom<=stage.getBoundingClientRect().top+4, avail=pinH()-(oneCol?copy.offsetHeight+40:0)-110; k=Math.max(0.42,Math.min(k,avail/((150+4*GAP_LOOSE*SIN+50))));}
     var h=Math.round((150+4*GAP_LOOSE*SIN+50)*k);
     stage.style.height=h+'px'; cx=6+141.5*k; cy=h/2;
@@ -196,9 +196,9 @@
   function render(dt){
     clock+=dt;
     if(scrollMode) p=readScroll(); else if(auto>=0){auto+=dt; p=clamp((auto-1.6)/2.6);}
-    var q=clamp(p/0.72), gapL=GAP_LOOSE-18*sm(q), cL=1-0.7*sm(q);
-    if(!snapped&&p>=0.72){snapped=true;tau=0;gap0=curGap;c0=curC;tilt0=curTilt.slice();b=1;pop.classList.remove('fire');void pop.offsetWidth;pop.classList.add('fire');}
-    else if(snapped&&p<0.5){snapped=false;}
+    var q=clamp(p/0.46), gapL=GAP_LOOSE-18*sm(q), cL=1-0.7*sm(q);
+    if(!snapped&&p>=0.46){snapped=true;tau=0;gap0=curGap;c0=curC;tilt0=curTilt.slice();b=1;pop.classList.remove('fire');void pop.offsetWidth;pop.classList.add('fire');}
+    else if(snapped&&p<0.32){snapped=false;}
     if(snapped) tau+=dt; else b=Math.max(0,b-dt/0.5);
     var spring=Math.exp(-7*tau)*Math.cos(13*tau);
     var gap=(GAP_TIGHT+(gap0-GAP_TIGHT)*spring)*b+gapL*(1-b), c=(c0*spring)*b+cL*(1-b);
