@@ -128,7 +128,7 @@
   function pinH(){return Math.min(window.innerHeight,820);}
   function setMode(){
     story.style.setProperty('--uni-pin',pinH()+'px');
-    scrollMode=!reduce;
+    scrollMode=!reduce&&!story.hasAttribute('data-auto');
     story.classList.toggle('is-scroll',scrollMode);
     if(hint) hint.style.display=scrollMode?'':'none';
   }
