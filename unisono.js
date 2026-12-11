@@ -272,7 +272,7 @@
   if(reduce){ p=1;snapped=true;tau=50;b=1;e=1;gap0=GAP_TIGHT;c0=0; render(0); }
   else{
     render(0);
-    if('IntersectionObserver' in window){ new IntersectionObserver(function(en){visible=en[0].isIntersecting; if(visible&&!scrollMode&&auto<0)auto=0; prev=0; loop();},{threshold:0.25}).observe(stage); }
+    if('IntersectionObserver' in window){ new IntersectionObserver(function(en){visible=en[0].isIntersecting; if(!scrollMode&&!visible){auto=0;snapped=false;tau=0;b=0;e=0;D=0;render(0);} if(visible&&!scrollMode&&auto<0)auto=0; prev=0; loop();},{threshold:0.25}).observe(stage); }
     else if(!scrollMode) auto=0;
     loop();
   }

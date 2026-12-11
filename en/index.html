@@ -155,6 +155,9 @@
     .process .pk-split { margin-bottom: 2.5rem; }
   </style>
 <link rel="stylesheet" href="/unisono.css?v=2"/>
+<style>/* Hero = layers stack, How I work = laptop (swapped 11 Dec 2026) */
+.hero .uni-cols{grid-template-columns:1fr;gap:.5rem}.hero .uni-copy{display:none}
+@media (min-width:900px){.pk-split:has(.pk-laptop){grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}.hero .uni-stage{order:1}.hero .uni-copy .uni-pause{margin-top:0}.hero .uni-pill{font-size:13px}.pk-laptop .hero__laptop{max-width:640px;margin:0 auto}</style>
 </head>
 <body>
   <a class="skip-link" href="#top">Skip to content</a>
@@ -212,27 +215,11 @@
         </div>
 
         <div class="hero__visual-wrap">
-          <div class="hero__laptop"><div class="lp lv" id="lp" role="img" aria-label="A laptop shows your week running: an email becomes a logged invoice, a WhatsApp reply waits for your OK, a booking lands in your calendar. The hours saved add up.">
-  <div class="lp-screen"><div class="lp-win">
-    <div class="lp-bar"><i></i><i></i><i></i><span><img class="lp-fav" src="/favicon.svg?v=3" alt="" width="14" height="14" />your-business · dashboard</span><em class="lp-live"><i></i>live</em></div>
-    <div class="lp-body">
-      <div class="lp-side"><p class="lp-clock">09<i>:</i><span id="lp-min">41</span></p>
-        <div class="lp-ring zero" id="lp-ring"><b id="lp-pct">0%</b></div>
-        <p class="lp-k">This week</p>
-        <p class="lp-v"><b id="lp-h">0</b> h saved</p>
-        <div class="lv-ok" id="lv-ok"><span>Waiting for your OK</span><div><b id="lv-n">0</b><u id="lv-btn">Approve</u></div></div>
-      </div>
-      <div class="lp-main">
-        <div class="lp-head"><b>Your week</b><span class="lv-chip" id="lv-chip"></span></div>
-        <div class="lv-week" id="lv-week"><div class="lv-day"><span>Mon</span><em><b></b></em></div><div class="lv-day"><span>Tue</span><em><b></b></em></div><div class="lv-day"><span>Wed</span><em><b></b></em></div><div class="lv-day"><span>Thu</span><em><b></b></em></div><div class="lv-day"><span>Fri</span><em><b></b></em></div></div>
-        <div class="lv-feed" id="lv-feed"></div>
-        <div class="lv-foot"><p class="lv-run"><i></i>All flows running · <b>in unison</b></p><p class="lp-done">Week done. No copy and paste.</p></div>
-      </div>
-    </div>
-  </div></div>
-  <div class="lp-base"></div>
-  <button type="button" class="lp-pause" id="lp-pause" aria-label="Pause animation" aria-pressed="false"></button>
-</div></div>
+<div class="uni" data-unisono data-auto="1" data-from="#none" data-labels="The spreadsheet|The calendar|The quotes|The WhatsApps|Your Monday" data-solo="solo" data-unison="in unison" data-s1="Each tool plays its own tune." data-s2="Now they play as one." data-alt="Five layers: the spreadsheet, the calendar, the quotes, the WhatsApps and your Monday. Apart, each is a little maze. Together, one thread connects them all.">
+<div class="uni-pin"><div class="uni-cols">
+<div class="uni-stage"></div>
+<div class="uni-copy"><div class="uni-pill"><span class="uni-status">Each tool plays its own tune.</span><span class="uni-badge">solo</span></div><button type="button" class="uni-pause" data-pause="Pause" data-play="Play">Pause</button></div>
+</div></div></div>
         </div>
       </div>
     </section>
@@ -305,20 +292,32 @@
     <!-- ============ 03 HOW I WORK + 04 WHY WORK WITH ME ============ -->
     <section id="how-i-work" class="process">
       <div class="wrap">
-        <div class="uni" data-unisono data-labels="The spreadsheet|The calendar|The quotes|The WhatsApps|Your Monday" data-solo="solo" data-unison="in unison" data-s1="Each tool plays its own tune." data-s2="Now they play as one." data-alt="Five layers: the spreadsheet, the calendar, the quotes, the WhatsApps and your Monday. Apart, each is a little maze. Together, one thread connects them all.">
-          <div class="uni-pin"><div class="uni-cols">
-            <div class="uni-copy">
-              <div class="section-head">
-                <p class="section-label">03 — How I work</p>
-                <h2 class="h2">From the first call to workflows that work, and keep working.</h2>
-              </div>
-              <div class="uni-pill"><span class="uni-status">Each tool plays its own tune.</span><span class="uni-badge">solo</span></div>
-              <p class="uni-hint">Keep scrolling to bring them together ↓</p>
-              <button type="button" class="uni-pause" data-pause="Pause" data-play="Play">Pause</button>
-            </div>
-            <div class="uni-stage"></div>
-          </div></div>
-        </div>
+        <div class="pk-split">
+<div class="section-head"><p class="section-label">03 — How I work</p><h2 class="h2">From the first call to workflows that work, and keep working.</h2></div>
+<div class="pk-art pk-laptop">
+          <div class="hero__laptop"><div class="lp lv" id="lp" role="img" aria-label="A laptop shows your week running: an email becomes a logged invoice, a WhatsApp reply waits for your OK, a booking lands in your calendar. The hours saved add up.">
+  <div class="lp-screen"><div class="lp-win">
+    <div class="lp-bar"><i></i><i></i><i></i><span><img class="lp-fav" src="/favicon.svg?v=3" alt="" width="14" height="14" />your-business · dashboard</span><em class="lp-live"><i></i>live</em></div>
+    <div class="lp-body">
+      <div class="lp-side"><p class="lp-clock">09<i>:</i><span id="lp-min">41</span></p>
+        <div class="lp-ring zero" id="lp-ring"><b id="lp-pct">0%</b></div>
+        <p class="lp-k">This week</p>
+        <p class="lp-v"><b id="lp-h">0</b> h saved</p>
+        <div class="lv-ok" id="lv-ok"><span>Waiting for your OK</span><div><b id="lv-n">0</b><u id="lv-btn">Approve</u></div></div>
+      </div>
+      <div class="lp-main">
+        <div class="lp-head"><b>Your week</b><span class="lv-chip" id="lv-chip"></span></div>
+        <div class="lv-week" id="lv-week"><div class="lv-day"><span>Mon</span><em><b></b></em></div><div class="lv-day"><span>Tue</span><em><b></b></em></div><div class="lv-day"><span>Wed</span><em><b></b></em></div><div class="lv-day"><span>Thu</span><em><b></b></em></div><div class="lv-day"><span>Fri</span><em><b></b></em></div></div>
+        <div class="lv-feed" id="lv-feed"></div>
+        <div class="lv-foot"><p class="lv-run"><i></i>All flows running · <b>in unison</b></p><p class="lp-done">Week done. No copy and paste.</p></div>
+      </div>
+    </div>
+  </div></div>
+  <div class="lp-base"></div>
+  <button type="button" class="lp-pause" id="lp-pause" aria-label="Pause animation" aria-pressed="false"></button>
+</div></div>
+</div>
+</div>
         <ol class="steps">
           <li class="step step--1">
             <span class="chip">01</span>
@@ -499,6 +498,6 @@
   <script src="/corner-card.js?v=10" defer></script>
   <script src="/card-popup/card-popup.js?v=5" defer></script>
   <script src="/hero-live.js?v=2" defer></script>
-<script src="/unisono.js?v=5" defer></script>
+<script src="/unisono.js?v=7" defer></script>
 </body>
 </html>
