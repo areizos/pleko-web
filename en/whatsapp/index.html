@@ -13,10 +13,10 @@
   <!-- Open Graph: the link card people see when this is shared. No prices on preview cards. -->
   <meta property="og:title" content="Chat with pleko's AI assistant on WhatsApp" />
   <meta property="og:description" content="Ask what I do, how I work and how to book a free call. Opens WhatsApp." />
-  <meta property="og:image" content="https://pleko.es/og/home-en.png" />
+  <meta property="og:image" content="https://pleko.es/og/whatsapp-en.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="pleko: I automate and simplify your repetitive work." />
+  <meta property="og:image:alt" content="pleko's AI assistant on WhatsApp: a chat bubble with the pleko p." />
   <meta property="og:url" content="https://pleko.es/en/whatsapp/" />
   <meta property="og:site_name" content="pleko.es" />
   <meta property="og:locale" content="en_GB" />
@@ -40,16 +40,18 @@
     .wa-btn:hover{background:#004d4d}
     .wa-note{font-size:.85rem;color:#5c6767;margin:18px 0 0!important}
   </style>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="1256b5eb-6801-4aba-b1ee-9b3b61d7affc"></script>
 </head>
 <body>
   <main class="wa-page">
     <div class="wa-card">
       <img class="wa-logo" src="/pleko-logo.svg" alt="pleko" />
-      <img class="wa-avatar" src="/whatsapp-avatar.svg" alt="pleko's AI assistant" width="132" height="132" />
+      <img class="wa-avatar" src="/whatsapp-avatar.png" alt="pleko's AI assistant" width="132" height="132" />
       <h1>Say hello to pleko's AI assistant.</h1>
       <p>Ask what I do, how I work, or how to book a free call. It answers fast, and always tells you what to do next. It never gets tired of questions, unlike me at 7 pm.</p>
-      <a class="wa-btn" href="https://wa.me/34747008490" target="_blank" rel="noopener">Chat on WhatsApp</a>
+      <a class="wa-btn" data-umami-event="click-whatsapp" data-umami-event-location="whatsapp-page" href="https://wa.me/34747008490" target="_blank" rel="noopener">Chat on WhatsApp</a>
       <p class="wa-note">It's an AI assistant, not a person. Please don't share sensitive personal data in the chat.</p>
+      <p class="wa-note"><a href="/whatsapp/" data-umami-event="toggle-language">Español</a></p>
     </div>
   </main>
 </body>
