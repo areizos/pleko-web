@@ -1,5 +1,5 @@
 /* Site graphics in the laptop-hero style (teal, mint, small orange accents). Each .gx loops its [data-s] steps (gfx.js). */
-.gx{--t:#006565;--m:#8ff6d0;--o:#CC5500;--ink:#0b3d3d;--mut:#6b7d7a;font-family:Inter,system-ui,sans-serif;color:var(--ink);max-width:24rem;margin:0 auto;position:relative}
+.gx{--t:#006565;--m:#8ff6d0;--o:#CC5500;--ink:#0b3d3d;--mut:#6b7d7a;font-family:"Source Sans 3",system-ui,sans-serif;color:var(--ink);max-width:24rem;margin:0 auto;position:relative}
 .gx [data-s]{opacity:0;transform:translateY(6px);transition:opacity .6s,transform .6s}
 .gx [data-s].show{opacity:1;transform:none}
 .gx-pulse{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--o);animation:gx-pulse 6s ease-in-out infinite;vertical-align:1px}
