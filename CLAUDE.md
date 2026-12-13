@@ -53,3 +53,4 @@ Static bilingual site (Spanish at `/`, English at `/en/`) on GitHub Pages.
 
 - Since 13 Dec 2026 the body font is **Source Sans 3** (`--font-sans`), self-hosted in `/fonts/source-sans-3-*.woff2`, drawn at `size-adjust: 106%` so the ruler's sizes stay as they are. Headlines stay Literata. Inter is retired (Alex: "cheap", too generic); its files remain only for the business-card pop-up, which copies the printed card.
 - Never write `Inter` in new CSS or graphics. Use `var(--font-sans)`, or `"Source Sans 3",system-ui,sans-serif` where variables are not available. New pages preload `/fonts/source-sans-3-latin.woff2`. Compare page: `/lab/graphics/fuente/`.
+- The top menu (links, the Recursos button and its drop-down) is set in Literata upright, weight 500, since 13 Dec 2026. Never italic there: italic belongs to the logo and the voice.
