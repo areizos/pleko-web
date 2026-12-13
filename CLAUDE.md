@@ -34,3 +34,10 @@ Static bilingual site (Spanish at `/`, English at `/en/`) on GitHub Pages.
 - One orange accent per element, never more. Every feature icon (`.card__icon`, `.pain__icon`) carries exactly one `<circle class="dot" r="1.6">`, placed at a stroke end or where the drawing's point is. The logo, each section label and each promise number have their one.
 - In moving graphics, orange marks what is live or running.
 - **The aura** (`.aura` in `style.css`): a soft orange glow behind one icon dot, breathing on a 6 s cycle, to say "look here first". Maximum ONE per screen. Markup: `<circle class="aura" cx cy r="1.6"/>` right before that icon's `.dot`, same `cx`/`cy`. Live on the first homepage service card (ES + EN). Ask Alex before adding it anywhere else. Options compared at `/lab/graphics/aura/` (C chosen).
+
+## The calm rhythm (motion)
+
+- Since 13 Dec 2026 anything that moves by itself loops on a 6 s beat (`--beat`) or a whole multiple (12 s): the aura, hero layers (`hero-live.css`, `unisono.js`), laptop ring and live dot, `gx-pulse` live dots, `pf-drift`. No faster ambient loops.
+- Reactions use two speeds only: 0.2 s (`--quick`, hovers) and 0.4 s (`--enter`, things that appear).
+- Exempt: text cursors and typing dots (they copy real devices), one-off draw or hint animations, and the arrow nudge while pointed at.
+- Every animation must stop under `prefers-reduced-motion`; big graphics keep their pause button.

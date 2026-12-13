@@ -7,7 +7,7 @@
 .pf-bar b{margin-left:auto;font-size:9.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#6b7d7a}
 .pf-before .pf-bar b{color:var(--o)}
 .pf-pile{position:relative;height:170px}
-.pf-note{position:absolute;left:8%;width:78%;display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #dfe9e6;border-radius:8px;padding:6px 7px;font-size:10.5px;color:#0b3d3d;box-shadow:0 4px 10px -6px rgba(0,60,60,.35);animation:pf-drift 7s ease-in-out infinite}
+.pf-note{position:absolute;left:8%;width:78%;display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #dfe9e6;border-radius:8px;padding:6px 7px;font-size:10.5px;color:#0b3d3d;box-shadow:0 4px 10px -6px rgba(0,60,60,.35);animation:pf-drift 6s ease-in-out infinite}
 .pf-note span:not(.pf-ic){flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pf-note em{font-style:normal;font-size:9px;font-weight:700;color:#fff;background:var(--o);border-radius:99px;padding:1px 5px}
 .pf-note:nth-child(1){top:10px;--r:-6deg;transform:rotate(-6deg)}

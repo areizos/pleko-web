@@ -205,7 +205,7 @@
     curGap=gap;curC=c;
     var target=snapped&&tau>0.1?1:0; e+=Math.max(-dt/0.45,Math.min(dt/0.55,target-e)); var es=sm(e);
     var speed=0;
-    if(e>=1){speed=26+270*Math.pow(Math.sin(Math.PI*(tau+1.2)/5.8),2);D+=speed*dt;} else if(e<=0) D=0;
+    if(e>=1){speed=26+270*Math.pow(Math.sin(Math.PI*(tau+1.2)/6),2);D+=speed*dt;} else if(e<=0) D=0;
     var sb=tau*70;
 
     for(var i=0;i<N;i++){
@@ -222,7 +222,7 @@
       labels[i].style.transform='translateY(-50%) rotate('+ang.toFixed(2)+'deg)';
       labels[i].style.top=(cy-(i-2)*gap*SIN*k+OFF[i][1]*c*0.3*k)+'px';
     }
-    var ph=((tau+1.2)%5.8)/5.8, br=e>=1?Math.pow(Math.sin(Math.PI*ph),2):0;
+    var ph=((tau+1.2)%6)/6, br=e>=1?Math.pow(Math.sin(Math.PI*ph),2):0;
     spine.style.transform='scaleY('+es+')'; spine.style.backgroundPosition='0 '+(ph*(spine.offsetHeight+140)-70)+'px';
     dot.style.transform='scale('+(1+0.45*br)+')'; go.style.transform='scale('+(1+0.05*br)+')';
     pageG.setAttribute('opacity',es); for(var bi=0;bi<boardG.length;bi++) boardG[bi].setAttribute('opacity',sm((e-0.25-bi*0.06)/0.6));
