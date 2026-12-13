@@ -20,14 +20,14 @@ const BG = {
   "menta-puntos": { css: `background:radial-gradient(circle, rgba(0,101,101,.16) 1.6px, transparent 2px) 0 0/28px 28px, #e1f5ee;`, threads: ["#006565", "#2f8f86", "#4fb898", "#0b3d3d"] },
   "papel-rejilla": { css: `background:linear-gradient(rgba(0,101,101,.07) 1px, transparent 1px) 0 0/40px 40px, linear-gradient(90deg, rgba(0,101,101,.07) 1px, transparent 1px) 0 0/40px 40px, #f6f3f2 url(${f("paper.png")});` },
   teal: { css: `background:linear-gradient(135deg, #007070 0%, #006565 50%, #005656 100%);`, dark: true, threads: ["#8ff6d0", "#dcefe9", "#4fb898", "#8ff6d0"] },
-  "noche-rejilla": { css: `background:linear-gradient(rgba(143,246,208,.06) 1px, transparent 1px) 0 0/40px 40px, linear-gradient(90deg, rgba(143,246,208,.06) 1px, transparent 1px) 0 0/40px 40px, #0b3d3d;`, dark: true, threads: ["#8ff6d0", "#4fb898", "#2f8f86", "#8ff6d0"] },
+  "noche-rejilla": { css: `background:linear-gradient(rgba(143,246,208,.06) 1px, transparent 1px) 0 0/40px 40px, linear-gradient(90deg, rgba(143,246,208,.06) 1px, transparent 1px) 0 0/40px 40px, #006565;`, dark: true, threads: ["#8ff6d0", "#4fb898", "#2f8f86", "#8ff6d0"] },
   // Wider palette for cards only (not the website), 18 Nov 2026. Each keeps the burnt orange node.
   arena: { css: `background:#efe7dc url(${f("paper.png")});`, threads: ["#006565", "#8a6a4a", "#2f8f86", "#0b3d3d"] },
   oliva: { css: `background:#e8eadc url(${f("paper.png")});`, ink: "#3d4a26", lab: "#3d4a26", body: "#4a5040", threads: ["#5f6f3a", "#8a9a5b", "#3d4a26", "#006565"] },
   marino: { css: `background:radial-gradient(120% 140% at 85% 30%, #1d2f52 0%, #16243f 60%, #101a30 100%);`, dark: true, lab: "#a9c5e8", body: "#d3dcec", threads: ["#a9c5e8", "#8ff6d0", "#6f8fbf", "#a9c5e8"] },
   pizarra: { css: `background:radial-gradient(120% 140% at 85% 30%, #33383b 0%, #272b2e 60%, #1e2123 100%);`, dark: true, lab: "#e9dcc9", body: "#d9d6d0", threads: ["#e9dcc9", "#8ff6d0", "#9aa3a6", "#e9dcc9"] },
   ciruela: { css: `background:radial-gradient(120% 140% at 85% 30%, #4a2a43 0%, #3b2235 60%, #2d1a29 100%);`, dark: true, lab: "#f0cfe0", body: "#ead8e2", threads: ["#f0cfe0", "#c99ab6", "#8ff6d0", "#f0cfe0"] },
-  noche: { css: `background:radial-gradient(120% 140% at 85% 30%, #0f4d4d 0%, #0b3d3d 55%, #082e2e 100%);`, dark: true, threads: ["#8ff6d0", "#4fb898", "#2f8f86", "#8ff6d0"] },
+  noche: { css: `background:radial-gradient(120% 140% at 85% 30%, #087272 0%, #006565 55%, #005959 100%);`, dark: true, threads: ["#8ff6d0", "#4fb898", "#2f8f86", "#8ff6d0"] },
 };
 
 function rng(seed) { let s = seed * 9301 + 49297; return () => ((s = (s * 9301 + 49297) % 233280) / 233280); }
@@ -145,15 +145,15 @@ function html(c) {
       <div class="foot">${who}${logo}</div>`;
   }
   return `<!doctype html><html><head><meta charset="utf-8"><style>
-@font-face{font-family:Inter;font-weight:400 700;src:url(${f("fonts/inter-latin.woff2")})}
+@font-face{font-family:"Source Sans 3";font-weight:200 900;size-adjust:106%;src:url(${f("fonts/source-sans-3-latin.woff2")})}
 @font-face{font-family:Literata;font-weight:400 700;src:url(${f("fonts/literata-latin.woff2")})}
 @font-face{font-family:Literata;font-weight:400 700;src:url(${f("fonts/literata-greek.woff2")});unicode-range:U+0370-03FF}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1200px;height:630px;overflow:hidden}
-body{${bg.css}font-family:Inter,sans-serif;color:${body};position:relative}
+body{${bg.css}font-family:"Source Sans 3",sans-serif;color:${body};position:relative}
 .threads{position:absolute;inset:0}
 .card{position:absolute;inset:0;padding:64px 80px;display:flex;flex-direction:column}
-.label{font:600 22px/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:${lab};display:flex;align-items:center;gap:12px}
+.label{font:600 22px/1 "Source Sans 3";letter-spacing:.14em;text-transform:uppercase;color:${lab};display:flex;align-items:center;gap:12px}
 .dot{width:12px;height:12px;border-radius:50%;background:#cc5500;display:inline-block}
 h1{font-family:Literata,serif;font-weight:600;color:${ink};letter-spacing:-.01em}
 .t-post{font-size:80px;line-height:1.08;margin-top:44px;max-width:720px;text-wrap:balance}
@@ -163,18 +163,18 @@ h1{font-family:Literata,serif;font-weight:600;color:${ink};letter-spacing:-.01em
 .lead{font-size:30px;line-height:1.4;margin-top:24px;max-width:720px}
 .t-home + .lead{font-size:27px;max-width:700px}
 .lead.narrow{max-width:600px;font-size:28px}
-.url{margin-top:auto;font:600 24px Inter;color:${lab};display:flex;align-items:center;gap:12px}
+.url{margin-top:auto;font:600 24px "Source Sans 3";color:${lab};display:flex;align-items:center;gap:12px}
 .logo{height:62px}
 .top .logo{height:88px}
 .foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .who{display:flex;align-items:center;gap:18px}
 .who img{width:84px;height:84px;border-radius:50%;filter:grayscale(1)}
-.who b{display:block;font:600 26px Inter;color:${ink}}
-.who i{display:block;font:400 22px Inter;font-style:normal;color:${body};margin-top:4px}
-.name{font:600 26px Inter;color:${ink}}
+.who b{display:block;font:600 26px "Source Sans 3";color:${ink}}
+.who i{display:block;font:400 22px "Source Sans 3";font-style:normal;color:${body};margin-top:4px}
+.name{font:600 26px "Source Sans 3";color:${ink}}
 .photo{position:absolute;right:80px;top:115px;width:400px;height:400px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:6px solid ${lab};filter:grayscale(1)}
 .rows{list-style:none;margin-top:30px;max-width:820px}
-.rows li{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:16px 0;border-top:2px solid ${dark ? "rgba(143,246,208,.35)" : "#bdc9c8"};font:500 30px Inter;color:${dark ? "#fff" : "#1b1c1c"}}
+.rows li{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:16px 0;border-top:2px solid ${dark ? "rgba(143,246,208,.35)" : "#bdc9c8"};font:500 30px "Source Sans 3";color:${dark ? "#fff" : "#1b1c1c"}}
 .rows b{font-weight:700;color:${ink};white-space:nowrap}
 
 </style></head><body class="${c.layout === "blog" ? "blog-only" : ""}">

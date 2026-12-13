@@ -7,7 +7,7 @@ const fs = require("fs");
 const path = require("path");
 const ORANGE = "#cc5500";
 // Flat colour of each background, used to fill the hollow ring nodes.
-const FLAT = { papel: "#f6f3f2", salvia: "#dcefe9", noche: "#0c4141", "menta-puntos": "#e1f5ee", arena: "#efe7dc", teal: "#006565", menta: "#e1f5ee", marino: "#18284a", "papel-rejilla": "#f6f3f2", "noche-rejilla": "#0b3d3d", puntos: "#fcf9f8", lino: "#eef7f3", cuadricula: "#fcf9f8", brillo: "#ffffff" };
+const FLAT = { papel: "#f6f3f2", salvia: "#dcefe9", noche: "#006565", "menta-puntos": "#e1f5ee", arena: "#efe7dc", teal: "#006565", menta: "#e1f5ee", marino: "#18284a", "papel-rejilla": "#f6f3f2", "noche-rejilla": "#006565", puntos: "#fcf9f8", lino: "#eef7f3", cuadricula: "#fcf9f8", brillo: "#ffffff" };
 const LIGHT = ["#006565", "#2f8f86", "#4fb898", "#0b3d3d"];
 const DARK = ["#8ff6d0", "#4fb898", "#2f8f86", "#dcefe9"];
 
@@ -64,7 +64,7 @@ module.exports = function postCard(c, bg, ROOT) {
   const dark = !!bg.dark;
   const ink = bg.ink || (dark ? "#ffffff" : "#006565"), body = bg.body || (dark ? "#d6ece6" : "#3e4949"), lab = bg.lab || (dark ? "#8ff6d0" : "#006565");
   const cols = c.bg === "marino" ? ["#a9c5e8", "#8ff6d0", "#6f8fbf", "#d3dcec"] : dark ? DARK : LIGHT;
-  const bgc = FLAT[c.bg] || (dark ? "#0b3d3d" : "#f6f3f2");
+  const bgc = FLAT[c.bg] || (dark ? "#006565" : "#f6f3f2");
   const hair = dark ? "rgba(143,246,208,.28)" : "rgba(0,101,101,.22)";
   const svgLogo = fs.readFileSync(path.join(ROOT, "pleko-logo.svg"), "utf8");
   const logoSrc = dark ? "data:image/svg+xml;base64," + Buffer.from(svgLogo.replace(/#1f5f5f/gi, "#ffffff")).toString("base64") : f("pleko-logo.svg");
@@ -85,15 +85,15 @@ document.getElementById("art").innerHTML='<defs><linearGradient id="g" gradientU
   +'<circle cx="'+x0+'" cy="'+y+'" r="7" fill="${bgc}" stroke="${g0}" stroke-width="3"/>'
   +'<circle cx="'+xT+'" cy="'+Math.round((y+yT)/2)+'" r="8.5" fill="${ORANGE}"/>';`;
   return `<!doctype html><html><head><meta charset="utf-8"><style>
-@font-face{font-family:Inter;font-weight:400 700;src:url(${f("fonts/inter-latin.woff2")})}
+@font-face{font-family:"Source Sans 3";font-weight:200 900;size-adjust:106%;src:url(${f("fonts/source-sans-3-latin.woff2")})}
 @font-face{font-family:Literata;font-weight:400 700;src:url(${f("fonts/literata-latin.woff2")})}
 @font-face{font-family:Literata;font-weight:400 700;src:url(${f("fonts/literata-greek.woff2")});unicode-range:U+0370-03FF}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1200px;height:630px;overflow:hidden}
-body{${bg.css}font-family:Inter,sans-serif;color:${body};position:relative}
+body{${bg.css}font-family:"Source Sans 3",sans-serif;color:${body};position:relative}
 #art{position:absolute;inset:0}
 .card{position:absolute;inset:0;padding:62px 80px;display:flex;flex-direction:column}
-.label{font:600 19px/1 Inter;letter-spacing:.18em;text-transform:uppercase;color:${lab};display:flex;align-items:center;gap:12px}
+.label{font:600 19px/1 "Source Sans 3";letter-spacing:.18em;text-transform:uppercase;color:${lab};display:flex;align-items:center;gap:12px}
 .label .thin{font-weight:500;opacity:.78}
 .sep{width:26px;height:2px;background:${hair};display:inline-block}
 .dot{width:11px;height:11px;border-radius:50%;background:${ORANGE};display:inline-block}
@@ -103,8 +103,8 @@ h1{font-family:Literata,serif;font-weight:600;color:${ink};letter-spacing:-.015e
 .foot.rule{border-top:2px solid ${hair};padding-top:26px}
 .who{display:flex;align-items:center;gap:16px}
 .who img{width:68px;height:68px;border-radius:50%;filter:grayscale(1)}
-.who b{display:block;font:600 23px Inter;color:${ink}}
-.who i{display:block;font:400 19px Inter;font-style:normal;color:${body};margin-top:4px}
+.who b{display:block;font:600 23px "Source Sans 3";color:${ink}}
+.who i{display:block;font:400 19px "Source Sans 3";font-style:normal;color:${body};margin-top:4px}
 </style></head><body>
 <svg id="art" viewBox="0 0 1200 630" width="1200" height="630">${E ? "" : ribbon(c.seed, cols, bgc)}</svg>
 <div class="card"><p class="label"><span class="dot"></span>${esc(c.label || "Blog")}${nlab}</p>

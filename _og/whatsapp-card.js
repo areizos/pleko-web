@@ -5,13 +5,13 @@ const cards=[{out:"og/whatsapp-es.jpg",label:"WhatsApp · Asistente de IA",title
 {out:"og/whatsapp-en.jpg",label:"WhatsApp · AI assistant",title:"Say hello to pleko’s AI assistant.",lead:"Ask what I do, how I work and how to book a free call."}];
 const html=c=>`<html><head><style>
 @font-face{font-family:Literata;src:url(${f("fonts/literata-latin.woff2")});font-weight:200 900}
-@font-face{font-family:Inter;src:url(${f("fonts/inter-latin.woff2")});font-weight:100 900}
-body{margin:0;width:1200px;height:630px;background:radial-gradient(circle,rgba(0,101,101,.13) 1.6px,transparent 2px) 0 0/28px 28px,#fcf9f8 url(${f("paper.png")});position:relative;overflow:hidden;font-family:Inter,sans-serif}
+@font-face{font-family:"Source Sans 3";src:url(${f("fonts/source-sans-3-latin.woff2")});font-weight:200 900;size-adjust:106%}
+body{margin:0;width:1200px;height:630px;background:radial-gradient(circle,rgba(0,101,101,.13) 1.6px,transparent 2px) 0 0/28px 28px,#fcf9f8 url(${f("paper.png")});position:relative;overflow:hidden;font-family:"Source Sans 3",sans-serif}
 .t{position:absolute;left:80px;top:140px;width:610px}
-.l{font:600 20px Inter;letter-spacing:.12em;text-transform:uppercase;color:#5c6767;display:flex;align-items:center;gap:12px}
+.l{font:600 20px "Source Sans 3";letter-spacing:.12em;text-transform:uppercase;color:#5c6767;display:flex;align-items:center;gap:12px}
 .l i{width:12px;height:12px;border-radius:50%;background:#cc5500}
 h1{font:600 60px/1.1 Literata,serif;color:#006565;margin:22px 0 22px;letter-spacing:-.01em}
-p{font:400 27px/1.4 Inter;color:#3e4949;margin:0}
+p{font:400 27px/1.4 "Source Sans 3";color:#3e4949;margin:0}
 .logo{position:absolute;left:80px;bottom:56px;height:44px}
 .av{position:absolute;right:120px;top:135px;width:360px;height:360px;border-radius:50%;box-shadow:0 6px 10px rgba(11,61,61,.18),0 34px 60px rgba(11,61,61,.24)}
 svg{position:absolute;inset:0}
