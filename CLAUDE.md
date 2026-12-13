@@ -16,3 +16,9 @@ Static bilingual site (Spanish at `/`, English at `/en/`) on GitHub Pages.
 - **Cache-busting:** bump `site.js?v=N` on every page when `site.js` changes.
 - **Business-card pop-up:** `/card-popup/` (css, js, qr.svg) is loaded only on `/` and `/en/`. It opens when the URL has `utm_source=business_card` (printed QR → `/v/bc/` → homepage with those UTMs), spins the card and unwinds the ring text. Shown once per browser for 30 days (localStorage `pleko-card-seen`; test with `?tarjeta=ya`, reset with `?tarjeta=reset`). The `/hola/` and `/en/hello/` pages are an older hidden fallback and can be deleted. If the QR image in `/card-popup/qr.svg` changes, re-scan it before printing.
 - **WhatsApp link pages:** `/whatsapp/` and `/en/whatsapp/` are hidden on purpose (noindex, not in `sitemap.xml`, not linked from the site). One button to the AI assistant's number (`wa.me/34747008490`), Umami `click-whatsapp` with location `whatsapp-page`. Shared via `/v/wa-assistant/` and `/v/en/wa-assistant/`. Preview cards: `node _og/whatsapp-card.js` (no prices). Avatar: `/whatsapp-avatar.png`.
+
+## The pleko ruler (sizes)
+
+- Since 13 Dec 2026 every size in `style.css` comes from one ladder: text 12/14/16/18/20/28/44 px, space 4/8/12/16/24/32/48 px, corners 6/12/16/24 px plus pills, line spacing 1.1/1.25/1.5/1.6. Tokens `--text-1..7`, `--space-1..7`, `--radius-sm..xl` sit in `:root`.
+- New CSS must use those steps (no in-between values). Only the page headline and the fluid section gap are exempt; graphics stylesheets keep their own inner sizes.
+- After editing `style.css`, run `python3 _ruler/snap.py --check` (`python3 _ruler/snap.py` fixes it) and bump `style.css?v=N` on every page. Reference page: `/lab/graphics/regla/`.
