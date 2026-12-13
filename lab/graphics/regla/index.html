@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="robots" content="noindex, nofollow"/><title>pleko lab · the ruler</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3"/>
+<link rel="stylesheet" href="/style.css?v=66"/>
+<style>
+body{padding:2rem 1.5rem 5rem}
+.r{max-width:60rem;margin:0 auto}
+.r h1{font-family:var(--font-display);font-size:2.75rem;line-height:1.1;margin:0 0 1rem}
+.r h2{font-family:var(--font-display);font-size:1.75rem;line-height:1.25;margin:3rem 0 .5rem}
+.r p{margin:0 0 1rem;max-width:42rem;color:var(--color-text-muted)}
+.r .note{font-size:.875rem;color:var(--color-label)}
+.row{display:grid;grid-template-columns:5.5rem 1fr;gap:1rem;align-items:baseline;padding:.75rem 0;border-bottom:1px solid var(--color-border)}
+.row small{font-family:var(--font-mono);font-size:.75rem;color:var(--color-label);letter-spacing:.05em}
+.row span{color:var(--color-text);line-height:1.25}
+.row em{display:block;font-style:normal;font-size:.875rem;color:var(--color-label);line-height:1.5}
+.d{font-family:var(--font-display);font-weight:600}
+.bars{display:flex;align-items:flex-end;gap:1.5rem;flex-wrap:wrap;margin:1rem 0}
+.bars div{text-align:center;font-family:var(--font-mono);font-size:.75rem;color:var(--color-label)}
+.bars i{display:block;height:3rem;background:var(--color-primary);border-radius:2px;margin:0 auto .5rem}
+.corners{display:flex;gap:1.5rem;flex-wrap:wrap;margin:1rem 0}
+.corners div{width:6rem;height:4.5rem;border:1.5px solid var(--color-primary);background:var(--color-accent-soft);display:grid;place-items:center;font-family:var(--font-mono);font-size:.75rem;color:var(--color-dark)}
+.tbl{border-collapse:collapse;margin:1rem 0;font-size:.875rem}
+.tbl td,.tbl th{text-align:left;padding:.5rem 1.5rem .5rem 0;border-bottom:1px solid var(--color-border)}
+.tbl td:nth-child(n+2){font-variant-numeric:tabular-nums}
+.links{display:flex;flex-wrap:wrap;gap:.75rem;margin:1rem 0}
+</style></head><body><div class="r">
+<p class="section-label">pleko lab · brand step 1 of 7</p>
+<h1>The pleko ruler</h1>
+<p>One short ladder of sizes, used everywhere. Today the site picks sizes by eye, page by page. With the ruler, every text size, gap and corner comes from the same few steps, so pages feel related without anyone noticing why.</p>
+<div class="links">
+<a class="btn btn--primary" href="/lab/graphics/regla/es/">Homepage (ES)</a>
+<a class="btn btn--primary" href="/lab/graphics/regla/en/">Homepage (EN)</a>
+<a class="btn btn--primary" href="/lab/graphics/regla/servicios/">Servicios (ES)</a>
+<a class="btn btn--primary" href="/lab/graphics/regla/en/services/">Services (EN)</a>
+</div>
+<p class="note">Each preview has a Before / With ruler switch at the bottom of the screen. The live site is untouched.</p>
+
+<h2>Text: 7 steps</h2>
+<p>The main headline of each page is the one allowed exception: it grows with the screen, up to 72.</p>
+<div class="row"><small>12</small><span style="font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;font-family:var(--font-mono)">Label<em style="text-transform:none;letter-spacing:0;font-family:var(--font-sans)">Section labels, tags, tiny notes</em></span></div>
+<div class="row"><small>14</small><span style="font-size:.875rem">Small text<em>Card text, menus, captions, footer</em></span></div>
+<div class="row"><small>16</small><span style="font-size:1rem">Body text<em>Paragraphs, buttons, lists</em></span></div>
+<div class="row"><small>18</small><span style="font-size:1.125rem">Lead text<em>Intro paragraphs, blog body</em></span></div>
+<div class="row"><small>20</small><span class="d" style="font-size:1.25rem">Small heading<em style="font-family:var(--font-sans);font-weight:400">Card titles, step titles</em></span></div>
+<div class="row"><small>28</small><span class="d" style="font-size:1.75rem">Section heading, phones<em style="font-family:var(--font-sans);font-weight:400">Also big numbers</em></span></div>
+<div class="row"><small>44</small><span class="d" style="font-size:2.75rem;line-height:1.1">Section heading<em style="font-family:var(--font-sans);font-weight:400;line-height:1.5">On wide screens. Grows from 28 to 44</em></span></div>
+
+<h2>Space: 7 steps</h2>
+<p>Every gap and every padding is one of these. Sections keep their own larger gap that grows with the screen (56 to 96).</p>
+<div class="bars">
+<div><i style="width:4px"></i>4</div><div><i style="width:8px"></i>8</div><div><i style="width:12px"></i>12</div><div><i style="width:16px"></i>16</div><div><i style="width:24px"></i>24</div><div><i style="width:32px"></i>32</div><div><i style="width:48px"></i>48</div>
+</div>
+
+<h2>Corners: 4 steps, plus the pill</h2>
+<div class="corners">
+<div style="border-radius:6px">6</div><div style="border-radius:12px">12</div><div style="border-radius:16px">16</div><div style="border-radius:24px">24</div><div style="border-radius:999px">pill</div>
+</div>
+
+<h2>Line spacing: 4 steps</h2>
+<p>1.1 for the big headline, 1.25 for headings, 1.5 for short text, 1.6 for reading text.</p>
+
+<h2>What it replaces</h2>
+<table class="tbl">
+<tr><th></th><th>Today</th><th>With ruler</th></tr>
+<tr><td>Text sizes</td><td>36</td><td>7 + headline</td></tr>
+<tr><td>Gaps and paddings</td><td>33</td><td>7 + section gap</td></tr>
+<tr><td>Line spacings</td><td>14</td><td>4</td></tr>
+<tr><td>Corner roundings</td><td>9</td><td>4 + pill</td></tr>
+<tr><td>Label letter spacings</td><td>5</td><td>2</td></tr>
+</table>
+<p class="note">Counted in the main stylesheet. Graphics (hero layers, laptop, service drawings) keep their own inner sizes.</p>
+</div></body></html>
