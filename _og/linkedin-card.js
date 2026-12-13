@@ -11,8 +11,8 @@ const dark=look==="dark";
 const html=`<html><head><style>
 @font-face{font-family:Literata;src:url(${f("fonts/literata-latin.woff2")});font-weight:200 900}
 @font-face{font-family:Literata;font-style:italic;src:url(${f("fonts/literata-italic-latin.woff2")});font-weight:200 900}
-@font-face{font-family:Inter;src:url(${f("fonts/inter-latin.woff2")});font-weight:100 900}
-body{margin:0;width:1200px;height:1200px;box-sizing:border-box;padding:96px;display:flex;flex-direction:column;font-family:Inter,sans-serif;
+@font-face{font-family:"Source Sans 3";src:url(${f("fonts/source-sans-3-latin.woff2")});font-weight:200 900;size-adjust:106%}
+body{margin:0;width:1200px;height:1200px;box-sizing:border-box;padding:96px;display:flex;flex-direction:column;font-family:"Source Sans 3",sans-serif;
 background:${dark?BG:`#fcf9f8 url(${f("paper.png")})`};color:${dark?"#fff":"#1b1c1c"}}
 .l{font:500 30px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:${dark?"#8ff6d0":"#5c6767"};display:flex;align-items:center;gap:16px}
 .l i{width:14px;height:14px;border-radius:50%;background:#cc5500}

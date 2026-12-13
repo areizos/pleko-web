@@ -53,7 +53,7 @@ OG_STYLES = ["angular", "bottom", "corner", "top"]
 # default; A "Cinta" (four parallel threads) rotates in every third post. Both live in _og/post-card.js.
 OG_DESIGNS = ["E", "A", "E"]
 # LinkedIn caches preview images by URL: bump this after redrawing the post cards (--og), then re-inspect.
-OG_V = 2
+OG_V = 3
 OG_ALT = {"es": "Portada del texto «{t}», de Alexandros Reïzos en el blog de pleko", "en": "Cover for “{t}”, by Alexandros Reïzos on the pleko blog"}
 OG_PAGE_ALT = {"es": "Blog de pleko: Pensando en voz alta, con Alexandros Reïzos", "en": "The pleko blog: Thinking out loud, with Alexandros Reïzos"}
 
@@ -294,7 +294,7 @@ def main():
     </section>'''
         ld = {"@context": "https://schema.org", "@graph": [crumbs(lang, [("pleko", home[lang]), (cfg["label"], cfg["blog"])]),
               {"@type": "Blog", "name": cfg["index_title"], "url": SITE + cfg["blog"], "inLanguage": lang, "publisher": {"@id": "https://pleko.es/#pleko"}}]}
-        write(cfg["blog"], page(lang, cfg["blog"], other["blog"], cfg["index_title"], cfg["index_desc"], ld, main_html, og_image=f"/og/blog-{lang}.png", og_alt=OG_PAGE_ALT[lang]))
+        write(cfg["blog"], page(lang, cfg["blog"], other["blog"], cfg["index_title"], cfg["index_desc"], ld, main_html, og_image=f"/og/blog-{lang}.png?v={OG_V}", og_alt=OG_PAGE_ALT[lang]))
         if mine:  # homepage and bio "Ideas" cards show the newest post
             p = mine[0]
             card = f'''
