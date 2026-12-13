@@ -54,3 +54,8 @@ Static bilingual site (Spanish at `/`, English at `/en/`) on GitHub Pages.
 - Since 13 Dec 2026 the body font is **Source Sans 3** (`--font-sans`), self-hosted in `/fonts/source-sans-3-*.woff2`, drawn at `size-adjust: 106%` so the ruler's sizes stay as they are. Headlines stay Literata. Inter is retired (Alex: "cheap", too generic); its files remain only for the business-card pop-up, which copies the printed card.
 - Never write `Inter` in new CSS or graphics. Use `var(--font-sans)`, or `"Source Sans 3",system-ui,sans-serif` where variables are not available. New pages preload `/fonts/source-sans-3-latin.woff2`. Compare page: `/lab/graphics/fuente/`.
 - The top menu (links, the Recursos button and its drop-down) is set in Literata upright, weight 500, since 13 Dec 2026. Never italic there: italic belongs to the logo and the voice.
+
+## The Greek layer
+
+- Since 13 Dec 2026 the only Greek touches are the "πλέκω" card on the About page and a very pale, very large "πλέκω" watermark on the 404 page. The watermark is drawn by CSS only (`.not-found::before` in `style.css`), never typed into the page, so search engines and screen readers do not see it.
+- Alex rejected a kappa end mark on blog posts (13 Dec): Greek letters inside or next to reading text are distracting, and a lone "κ" is not the name. Never sign with a κ. Never add Greek letters to page text, titles or meta tags for decoration. The logo mark is the p with the dot, nothing else gets that dot.

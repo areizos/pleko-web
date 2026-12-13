@@ -1864,6 +1864,26 @@ button:focus-visible .arrow {
   padding: clamp(4rem, 10vw, 8rem) 0;
 }
 
+/* The Greek layer (13 Dec 2026): the word the name comes from, very large and very pale, behind the
+   "page not found" message. Drawn here in CSS on purpose, so it is not text in the page. Only on this page. */
+.not-found { position: relative; overflow: hidden; }
+.not-found::before {
+  content: "\03C0\03BB\03AD\03BA\03C9";
+  content: "\03C0\03BB\03AD\03BA\03C9" / "";
+  position: absolute;
+  right: -0.05em;
+  bottom: -0.18em;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(7rem, 26vw, 20rem);
+  line-height: 1;
+  color: var(--color-accent-soft);
+  pointer-events: none;
+  user-select: none;
+}
+.not-found__inner { position: relative; }
+
 .not-found__inner {
   display: flex;
   flex-direction: column;
