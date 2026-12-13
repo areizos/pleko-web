@@ -2860,6 +2860,24 @@ a[target="_blank"]:not(.btn):not(.floating__btn):not(.latest-post):not(.contact_
   .byline__who:hover .byline__name { color: var(--color-primary); }
 }
 .post__body { max-width: 38rem; }
+/* The Greek layer (13 Dec 2026): a small kappa, the letter from the logo, closes every post.
+   Drawn here in CSS on purpose, so it is not text in the page: search engines and screen readers never see it.
+   Its one orange dot is the background circle. Max one Greek touch per page. */
+.post__body::after {
+  content: "\03BA";
+  content: "\03BA" / "";
+  display: block;
+  width: fit-content;
+  margin: var(--space-6) auto 0;
+  padding: 0 0.3em 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: var(--text-6);
+  line-height: 1.1;
+  color: var(--color-primary);
+  background: radial-gradient(circle, var(--color-signal) 0 2.5px, transparent 3px) right 0 top 0.15em / 6px 6px no-repeat;
+}
 .post__body p,
 .post__body li { font-family: var(--font-display); font-weight: 400; font-size: 1.125rem; line-height: 1.6; color: var(--color-text); }
 .post__body p { margin: 0 0 1em; }
