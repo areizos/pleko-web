@@ -27,3 +27,9 @@ Static bilingual site (Spanish at `/`, English at `/en/`) on GitHub Pages.
 
 - Since 13 Dec 2026 each page's main headline (h1) has exactly one italic phrase, the human bit: `<em class="voice">…</em>`. Never two. Section headings (h2) stay upright; at most one may carry a short `.voice` phrase per page. No fully italic headings (`.h2--italic` is retired, do not use it on new pages).
 - It never changes the words, only which ones lean. New pages need Alex's OK on which phrase leans, in ES and EN.
+
+## Orange (the spark)
+
+- Burnt orange `#cc5500` (`--color-signal`) is always small: a dot or a short stroke. Never a fill, button, background or body text.
+- One orange accent per element, never more. Every feature icon (`.card__icon`, `.pain__icon`) carries exactly one `<circle class="dot" r="1.6">`, placed at a stroke end or where the drawing's point is. The logo, each section label and each promise number have their one.
+- In moving graphics, orange marks what is live or running.
