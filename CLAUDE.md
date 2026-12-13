@@ -57,5 +57,5 @@ Static bilingual site (Spanish at `/`, English at `/en/`) on GitHub Pages.
 
 ## The Greek layer
 
-- Since 13 Dec 2026 a small italic kappa (the letter in the logo) with one orange dot closes every blog post. It is drawn by CSS only (`.post__body::after` in `style.css`), never typed into the page, so search engines and screen readers do not see it. Do not add Greek letters to page text, titles or meta tags for decoration.
-- At most one Greek touch per page. Other ideas (footer signature, 404 watermark) are at `/lab/graphics/griego/`; ask Alex before using them.
+- Since 13 Dec 2026 the only Greek touches are the "πλέκω" card on the About page and a very pale, very large "πλέκω" watermark on the 404 page. The watermark is drawn by CSS only (`.not-found::before` in `style.css`), never typed into the page, so search engines and screen readers do not see it.
+- Alex rejected a kappa end mark on blog posts (13 Dec): Greek letters inside or next to reading text are distracting, and a lone "κ" is not the name. Never sign with a κ. Never add Greek letters to page text, titles or meta tags for decoration. The logo mark is the p with the dot, nothing else gets that dot.
