@@ -22,3 +22,8 @@ Static bilingual site (Spanish at `/`, English at `/en/`) on GitHub Pages.
 - Since 13 Dec 2026 every size in `style.css` comes from one ladder: text 12/14/16/18/20/28/44 px, space 4/8/12/16/24/32/48 px, corners 6/12/16/24 px plus pills, line spacing 1.1/1.25/1.5/1.6. Tokens `--text-1..7`, `--space-1..7`, `--radius-sm..xl` sit in `:root`.
 - New CSS must use those steps (no in-between values). Only the page headline and the fluid section gap are exempt; graphics stylesheets keep their own inner sizes.
 - After editing `style.css`, run `python3 _ruler/snap.py --check` (`python3 _ruler/snap.py` fixes it) and bump `style.css?v=N` on every page. Reference page: `/lab/graphics/regla/`.
+
+## The voice (italic in headlines)
+
+- Since 13 Dec 2026 each page's main headline (h1) has exactly one italic phrase, the human bit: `<em class="voice">…</em>`. Never two. Section headings (h2) stay upright; at most one may carry a short `.voice` phrase per page. No fully italic headings (`.h2--italic` is retired, do not use it on new pages).
+- It never changes the words, only which ones lean. New pages need Alex's OK on which phrase leans, in ES and EN.
