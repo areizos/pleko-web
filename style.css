@@ -231,6 +231,13 @@ section {
   font-style: italic;
 }
 
+/* The voice: one italic phrase per page headline (brand rule, 13 Dec 2026).
+   Exactly one per headline, never two. Section headings stay upright. */
+.voice {
+  font-style: italic;
+  font-weight: inherit;
+}
+
 .lead {
   font-size: 1.125rem;
   line-height: 1.6;
