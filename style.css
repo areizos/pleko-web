@@ -805,6 +805,36 @@ section {
   stroke: none;
 }
 
+/* The aura (brand rule, 13 Dec 2026): a soft orange glow behind ONE icon dot
+   per screen, to say "look here first". Breathes on one slow 6 s cycle.
+   Markup: <circle class="aura" cx cy r="1.6"/> right before the icon's .dot,
+   same cx/cy. People who switch off motion get a still glow. */
+.card__icon svg,
+.pain__icon svg {
+  overflow: visible;
+}
+
+.aura {
+  fill: var(--color-signal);
+  stroke: none;
+  pointer-events: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  filter: blur(1.2px);
+  opacity: 0.5;
+  transform: scale(2.8);
+  animation: aura-breathe 6s ease-in-out infinite;
+}
+
+@keyframes aura-breathe {
+  0%, 100% { opacity: 0.5; transform: scale(2.8); }
+  50% { opacity: 0.22; transform: scale(5); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aura { animation: none; opacity: 0.35; transform: scale(3.6); }
+}
+
 /* Numbered promises (style D): Literata italic number + orange dot */
 .promise__num {
   display: inline-flex;
