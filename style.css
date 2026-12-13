@@ -840,6 +840,63 @@ section {
   .aura { animation: none; opacity: 0.35; transform: scale(3.6); }
 }
 
+/* Frames (13 Dec 2026): one family for every photo and real build screenshot.
+   .frame = paper mat (photos). .frame--window = teal outline + browser bar (screenshots).
+   Caption: small mono label with ONE orange dot. */
+.frame { margin: 0; }
+.frame__im {
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3);
+}
+.frame__im img { display: block; width: 100%; height: auto; border-radius: var(--radius-sm); }
+.frame--window .frame__im {
+  padding: 0;
+  overflow: hidden;
+  background: #fff;
+  border: 1.5px solid var(--color-primary);
+  box-shadow: 0 12px 32px -16px rgba(0, 101, 101, 0.35);
+}
+.frame--window .frame__im img { border-radius: 0; }
+.frame__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-accent-soft);
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--text-1);
+  color: var(--color-label);
+}
+.frame__bar::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-outline-variant);
+  box-shadow: 12px 0 0 var(--color-outline-variant), 24px 0 0 var(--color-outline-variant);
+  margin-right: var(--space-6);
+}
+.frame__cap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-1);
+  letter-spacing: 0.05em;
+  color: var(--color-label);
+}
+.frame__cap::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-signal);
+}
+
 /* Numbered promises (style D): Literata italic number + orange dot */
 .promise__num {
   display: inline-flex;
