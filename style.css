@@ -2638,8 +2638,34 @@ a[target="_blank"]:not(.btn):not(.floating__btn):not(.latest-post):not(.contact_
 }
 .credentials__list li:hover::before { background: var(--color-signal); }
 .credentials__list strong { color: var(--color-text); font-weight: 600; }
-.credentials__verify { color: var(--color-primary); white-space: nowrap; }
-.credentials__verify:hover { text-decoration: underline; }
+/* Certificate titles are links that do not look like links: no underline, no colour change.
+   A small label pops up on hover or keyboard focus (text comes from data-tip). */
+.credentials__link { position: relative; color: inherit; text-decoration: none; cursor: pointer; }
+.credentials__link:hover, .credentials__link:focus { text-decoration: none; }
+.credentials__link:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; border-radius: 0.125rem; }
+.credentials__link::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + var(--space-2));
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: var(--text-1);
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition: opacity var(--quick) ease, transform var(--quick) ease;
+  z-index: 5;
+}
+.credentials__link:hover::after, .credentials__link:focus-visible::after { opacity: 1; transform: none; }
+@media (hover: none) { .credentials__link::after { display: none; } }
+@media (prefers-reduced-motion: reduce) { .credentials__link::after { transition: none; transform: none; } }
 
 /* 05: the pieces now sit inside the "IA con cabeza" section */
 .pieces-block {
