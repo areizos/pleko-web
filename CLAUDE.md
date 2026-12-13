@@ -41,3 +41,10 @@ Static bilingual site (Spanish at `/`, English at `/en/`) on GitHub Pages.
 - Reactions use two speeds only: 0.2 s (`--quick`, hovers) and 0.4 s (`--enter`, things that appear).
 - Exempt: text cursors and typing dots (they copy real devices), one-off draw or hint animations, and the arrow nudge while pointed at.
 - Every animation must stop under `prefers-reduced-motion`; big graphics keep their pause button.
+
+## The gap kit (dark logo, frames, LinkedIn)
+
+- Since 13 Dec 2026. **Dark backgrounds = the brand teal `#006565` itself** for anything new (social posts, slides, dark blocks). Do not use the night tone `#0b3d3d` on large areas: Alex reads it as forest green.
+- **Logo on dark:** `/pleko-logo-dark.svg` (off-white letters, thread fades to mint, orange dot kept). Never recolour the logo any other way.
+- **Frames** (in `style.css`): photos use `<figure class="frame"><div class="frame__im"><img></div><figcaption class="frame__cap">…</figcaption></figure>` (paper mat). Real build screenshots add `frame--window` and a `<div class="frame__bar">name</div>` before the image. The caption's orange dot comes from CSS.
+- **LinkedIn post picture** (1200 × 1200, paper or dark): `node _og/linkedin-card.js "<label>" "<upright line>" "<italic line>" paper|dark <out.png>`. One italic phrase only. Reference: `/lab/graphics/kit/`.
