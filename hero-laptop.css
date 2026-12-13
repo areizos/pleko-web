@@ -1,5 +1,5 @@
 /* Homepage hero: laptop "Your week" dashboard (replaces the drawn iMac, 9 Dec 2026). */
-.lp{--t:#006565;--m:#8ff6d0;--o:#CC5500;max-width:640px;margin:0 auto;font-family:Inter,system-ui,sans-serif}
+.lp{--t:#006565;--m:#8ff6d0;--o:#CC5500;max-width:640px;margin:0 auto;font-family:"Source Sans 3",system-ui,sans-serif}
 .lp-screen{background:#123c3c;border-radius:18px 18px 6px 6px;padding:12px 12px 16px;box-shadow:0 24px 50px -24px rgba(0,60,60,.45)}
 .lp-win{background:#fcf9f8;border-radius:8px;overflow:hidden}
 .lp-bar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#e9f2ef;border-bottom:1px solid #d6e6e1}
@@ -42,7 +42,7 @@
 .lp-live{margin-left:auto;display:flex;align-items:center;gap:5px;font-style:normal;font-size:10.5px;font-weight:600;color:var(--o);letter-spacing:.04em}
 .lp-live i{width:7px;height:7px;border-radius:50%;background:var(--o);animation:lp-pulse 6s ease-in-out infinite}
 @keyframes lp-pulse{0%,100%{box-shadow:0 0 0 0 rgba(204,85,0,.35)}50%{box-shadow:0 0 0 5px rgba(204,85,0,0)}}
-.lp-clock{margin:0 0 4px;font:600 13px/1 Inter,system-ui,sans-serif;color:#0b3d3d;letter-spacing:.04em}
+.lp-clock{margin:0 0 4px;font:600 13px/1 "Source Sans 3",system-ui,sans-serif;color:#0b3d3d;letter-spacing:.04em}
 .lp-clock i{font-style:normal;animation:lp-blink 2s steps(1) infinite}
 @keyframes lp-blink{50%{opacity:.15}}
 .lp-caret{display:inline-block;width:1.5px;height:11px;margin-left:3px;vertical-align:-1px;background:var(--o);animation:lp-blink 1.2s steps(1) infinite}

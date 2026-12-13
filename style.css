@@ -10,12 +10,12 @@
       in the same order they appear in index.html.
    ========================================================================= */
 
-/* Fallback fonts sized to match Inter and Literata, so text doesn't jump
+/* Fallback fonts sized to match Source Sans 3 and Literata, so text doesn't jump
    when the real fonts arrive (values from Capsize metrics). */
 @font-face {
-  font-family: "Inter Fallback";
+  font-family: "Source Sans 3 Fallback";
   src: local("Arial"), local("ArialMT"), local("Helvetica");
-  size-adjust: 107.12%;
+  size-adjust: 98.4%;
   ascent-override: 90.44%;
   descent-override: 22.52%;
   line-gap-override: 0%;
@@ -32,6 +32,29 @@
 
 /* The real fonts, served from pleko.es (copied from Google Fonts, latin + greek subsets).
    Each file is a variable font, so one file covers every weight we use. */
+/* Body font since 13 Dec 2026: Source Sans 3 (replaced Inter, which Alex found generic).
+   size-adjust 106% because it draws small; this keeps the ruler's sizes untouched. */
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  size-adjust: 106%;
+  src: url("fonts/source-sans-3-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  size-adjust: 106%;
+  src: url("fonts/source-sans-3-greek.woff2") format("woff2");
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+
+/* Inter stays available only for the business-card pop-up, which copies the printed card. */
 @font-face {
   font-family: "Inter";
   font-style: normal;
@@ -107,7 +130,7 @@
   --color-signal: #cc5500;             /* burnt orange — tiny details only (section dots), never buttons */
 
   /* Type */
-  --font-sans: "Inter", "Inter Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Source Sans 3", "Source Sans 3 Fallback", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Literata", "Literata Fallback", Georgia, serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 

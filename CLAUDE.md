@@ -48,3 +48,8 @@ Static bilingual site (Spanish at `/`, English at `/en/`) on GitHub Pages.
 - **Logo on dark:** `/pleko-logo-dark.svg` (off-white letters, thread fades to mint, orange dot kept). Never recolour the logo any other way.
 - **Frames** (in `style.css`): photos use `<figure class="frame"><div class="frame__im"><img></div><figcaption class="frame__cap">…</figcaption></figure>` (paper mat). Real build screenshots add `frame--window` and a `<div class="frame__bar">name</div>` before the image. The caption's orange dot comes from CSS.
 - **LinkedIn post picture** (1200 × 1200, paper or dark): `node _og/linkedin-card.js "<label>" "<upright line>" "<italic line>" paper|dark <out.png>`. One italic phrase only. Reference: `/lab/graphics/kit/`.
+
+## Fonts
+
+- Since 13 Dec 2026 the body font is **Source Sans 3** (`--font-sans`), self-hosted in `/fonts/source-sans-3-*.woff2`, drawn at `size-adjust: 106%` so the ruler's sizes stay as they are. Headlines stay Literata. Inter is retired (Alex: "cheap", too generic); its files remain only for the business-card pop-up, which copies the printed card.
+- Never write `Inter` in new CSS or graphics. Use `var(--font-sans)`, or `"Source Sans 3",system-ui,sans-serif` where variables are not available. New pages preload `/fonts/source-sans-3-latin.woff2`. Compare page: `/lab/graphics/fuente/`.
