@@ -157,7 +157,9 @@
 <link rel="stylesheet" href="/unisono.css?v=3"/>
 <style>/* Hero = layers stack, How I work = laptop (swapped 11 Dec 2026) */
 .hero .uni-cols{grid-template-columns:1fr;gap:.5rem}.hero .uni-copy{display:none}
-@media (min-width:900px){.pk-split:has(.pk-laptop){grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}.hero .uni-stage{order:1}.hero .uni-copy .uni-pause{margin-top:0}.hero .uni-pill{font-size:13px}.pk-laptop .hero__laptop{max-width:640px;margin:0 auto}</style>
+@media (min-width:900px){.pk-split:has(.pk-laptop){grid-template-columns:minmax(0,1fr) minmax(20rem,44%)}}.hero .uni-stage{order:1}.hero .uni-copy .uni-pause{margin-top:0}.hero .uni-pill{font-size:13px}.pk-laptop .hero__laptop{max-width:640px;margin:0 auto}</style>
+<style>/* Mobile/tablet (<1100px): the hero animation sits right under the headline, before the first text (14 Dec 2026) */
+@media (max-width:1099px){.hero__inner{gap:var(--space-5)}.hero__copy{display:contents}.hero__title{order:1;max-width:46rem}.hero__visual-wrap{order:2}.hero__tagline,.hero__cta,.hero__cta-note,.hero__trust{order:3;max-width:46rem}.hero__tagline{margin-top:var(--space-2)}}</style>
 </head>
 <body>
   <a class="skip-link" href="#top">Saltar al contenido</a>
