@@ -2,33 +2,46 @@
 <html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta name="robots" content="noindex, nofollow"/><title>pleko lab · graphics</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3"/>
+<link rel="preload" href="/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin/>
 <style>
-body{margin:0;padding:2rem 1rem 5rem;background:#fcf9f8;font-family:Inter,system-ui,sans-serif;color:#0b3d3d}
+/* Follows the 13 Dec brand rules: Source Sans 3 body (never Inter), Literata headline with one italic phrase,
+   pleko ruler only (text 12/14/16/20/28, space 4-48, corners 12 + pill), one small orange accent. */
+@font-face{font-family:"Source Sans 3";font-weight:400 700;font-display:swap;size-adjust:106%;src:url("/fonts/source-sans-3-latin.woff2") format("woff2")}
+@font-face{font-family:"Literata";font-weight:400 700;font-display:swap;src:url("/fonts/literata-latin.woff2") format("woff2")}
+@font-face{font-family:"Literata";font-style:italic;font-weight:400 700;font-display:swap;src:url("/fonts/literata-italic-latin.woff2") format("woff2")}
+body{margin:0;padding:2rem 1rem 3rem;background:#fcf9f8;font-family:"Source Sans 3",system-ui,sans-serif;color:#0b3d3d}
 .wrap{max-width:1200px;margin:0 auto}
-h1{font-size:28px;margin:0 0 .4rem}
-.intro{font-size:14px;color:#5c6767;margin:0 0 1.5rem;max-width:70ch;line-height:1.55}
-nav{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 2.5rem}
-nav a{font-size:13px;color:#006565;background:#e1f5ee;padding:4px 10px;border-radius:99px;text-decoration:none}
-h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#006565;margin:3rem 0 1rem;padding-top:1rem;border-top:2px solid #006565}
-.item{margin:0 0 2.5rem}
-.item h3{font-size:20px;margin:0 0 .2rem}
-.item p{font-size:14px;color:#33433f;margin:0 0 .6rem}
+h1{font:500 1.75rem/1.25 Literata,Georgia,serif;margin:0 0 .5rem}
+h1 em{font-style:italic;color:#006565}
+.intro{font-size:1rem;line-height:1.5;color:#5c6767;margin:0 0 1.5rem;max-width:70ch}
+code{font-size:.875rem;background:#e1f5ee;padding:0 .25rem;border-radius:6px}
+nav{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 3rem}
+nav a{font-size:.875rem;color:#006565;background:#e1f5ee;padding:.25rem .75rem;border-radius:999px;text-decoration:none}
+h2{font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#006565;margin:3rem 0 1rem;padding-top:1rem;border-top:2px solid #006565;display:flex;align-items:center;gap:.5rem}
+h2 .dot{width:8px;height:8px;border-radius:50%;background:#CC5500}
+.item{margin:0 0 3rem}
+.item h3{font-size:1.25rem;font-weight:600;margin:0 0 .25rem}
+.item p{font-size:1rem;line-height:1.5;color:#33433f;margin:0 0 .75rem}
 .item p a{color:#006565}
 iframe{width:100%;height:760px;border:1px solid #dfe7e5;border-radius:12px;background:#fff}
 @media(max-width:700px){iframe{height:620px}}
 </style></head><body><div class="wrap">
-<h1>pleko lab · graphics</h1>
-<p class="intro">Private test page (not indexed, not linked). Every unpublished visual lives here from now on: new ones go under <code>/lab/graphics/&lt;name&gt;/</code> and get a section on this page.</p>
+<h1>pleko lab · <em>graphics</em></h1>
+<p class="intro">Private test page (not indexed, not linked). Every unpublished visual lives here: new ones go under <code>/lab/graphics/&lt;name&gt;/</code> and get a section on this page. Tests are kept as they were made, so older ones still show the old font and sizes.</p>
 <nav>
-<a href="#kit">The gap kit</a>
-<a href="#griego">The Greek layer</a>
-<a href="#fuente">Body font</a>
-<a href="#aura">The orange aura</a>
-<a href="#regla">The pleko ruler</a>
-<a href="#intercambio">Swapped hero (ES + EN)</a>
-<a href="#iconos">Icon styles</a>
 <a href="#graficos-4">Playful graphics, v2</a>
 <a href="#capas">Paper layers</a>
+<a href="#intercambio">Swapped hero: layers in the hero, laptop in “How I work”</a>
+<a href="#regla">The pleko ruler (brand step 1 of 7)</a>
+<a href="#fuente">Body font: Source Sans 3</a>
+<a href="#aura">The orange aura (brand step 3 of 7)</a>
+<a href="#kit">The gap kit</a>
+<a href="#griego">The Greek layer</a>
+<a href="#iconos">Icon styles</a>
+<a href="#1a1">1-to-1 sessions graphic</a>
+<a href="#hero">Laptop hero</a>
+<a href="#graficos-2">Service graphics, batch 1</a>
+<a href="#graficos-3">Service graphics, batch 2</a>
 <a href="#unisono">Homepage with “unison” section (EN)</a>
 <a href="#hero-2">Live hero variant (EN)</a>
 <a href="#esquinas">Homepage with rounded corners</a>
@@ -37,19 +50,25 @@ iframe{width:100%;height:760px;border:1px solid #dfe7e5;border-radius:12px;backg
 <a href="#caos">How to show chaos</a>
 <a href="#letra">Handwriting styles</a>
 <a href="#graficos">First graphics round</a>
-<a href="#hero">Laptop hero</a>
 <a href="#proceso">“How I work” graphic</a>
-<a href="#graficos-2">Service graphics, batch 1</a>
-<a href="#graficos-3">Service graphics, batch 2</a>
-<a href="#1a1">1-to-1 sessions graphic</a>
 </nav>
-<h2>Waiting for your pick</h2>
-<section class="item" id="griego"><h3>The Greek layer</h3><p>C (404 watermark) is live since 13 Dec 2026. A (κ end mark) was rejected by Alex; B footer signature not used. <a href="/lab/graphics/griego/" target="_blank" rel="noopener">Open full page <span aria-hidden="true">↗</span></a></p><iframe src="/lab/graphics/griego/" loading="lazy" title="The Greek layer"></iframe></section>
-<section class="item" id="iconos"><h3>Icon styles</h3><p>Picked 10 Dec: A (Hilo) for icons + D (numbers) for Cuatro promesas, now live. <a href="/lab/graphics/iconos/" target="_blank" rel="noopener">Open full page <span aria-hidden="true">↗</span></a></p><iframe src="/lab/graphics/iconos/" loading="lazy" title="Icon styles"></iframe></section>
+<h2><span class="dot" aria-hidden="true"></span>Waiting for your pick</h2>
 <section class="item" id="graficos-4"><h3>Playful graphics, v2</h3><p>Receipt, sticky-note rain, tangled thread to clean line, “Copiar. Pegar. Listo.”, cold coffee counter. <a href="/lab/graphics/graficos-4/" target="_blank" rel="noopener">Open full page <span aria-hidden="true">↗</span></a></p><iframe src="/lab/graphics/graficos-4/" loading="lazy" title="Playful graphics, v2"></iframe></section>
 <section class="item" id="capas"><h3>Paper layers</h3><p>Exploded stack in pleko colours (web, domain, email, logins “tuyo”). <a href="/lab/graphics/capas/" target="_blank" rel="noopener">Open full page <span aria-hidden="true">↗</span></a></p><iframe src="/lab/graphics/capas/" loading="lazy" title="Paper layers"></iframe></section>
-<h2>Older explorations</h2>
-<section class="item" id="unisono"><h3>Homepage with “unison” section (EN)</h3><p>Hero + layers section where every tool plays as one. <a href="/lab/graphics/unisono/" target="_blank" rel="noopener">Open full page <span aria-hidden="true">↗</span></a></p><iframe src="/lab/graphics/unisono/" loading="lazy" title="Homepage with “unison” section (EN)"></iframe></section>
+<h2>Decided and live on the site</h2>
+<section class="item" id="intercambio"><h3>Swapped hero: layers in the hero, laptop in “How I work”</h3><p>Now live on the homepage (ES + EN). The layers stack plays on load in the hero; the “Tu semana” laptop moves to “Cómo trabajo”. <a href="/lab/graphics/intercambio/" target="_blank" rel="noopener">Open ES <span aria-hidden="true">↗</span></a> · <a href="/lab/graphics/intercambio/en/" target="_blank" rel="noopener">Open EN <span aria-hidden="true">↗</span></a></p><iframe src="/lab/graphics/intercambio/" loading="lazy" title="Swapped hero"></iframe></section>
+<section class="item" id="regla"><h3>The pleko ruler (brand step 1 of 7)</h3><p>Now live on the whole site: one ladder of text sizes, gaps and corners. <a href="/lab/graphics/regla/" target="_blank" rel="noopener">Open full page <span aria-hidden="true">↗</span></a></p><iframe src="/lab/graphics/regla/" loading="lazy" title="The pleko ruler"></iframe></section>
+<section class="item" id="fuente"><h3>Body font: Source Sans 3</h3><p>Live since 13 Dec 2026, replaced Inter. Flip between the two on real pages. <a href="/lab/graphics/fuente/" target="_blank" rel="noopener">Open full page <span aria-hidden="true">↗</span></a></p><iframe src="/lab/graphics/fuente/" loading="lazy" title="Body font"></iframe></section>
+<section class="item" id="aura"><h3>The orange aura (brand step 3 of 7)</h3><p>Alex picked C (breathing glow) on 13 Dec. Live on the first homepage service card. One per screen. <a href="/lab/graphics/aura/" target="_blank" rel="noopener">Open full page <span aria-hidden="true">↗</span></a></p><iframe src="/lab/graphics/aura/" loading="lazy" title="The orange aura"></iframe></section>
+<section class="item" id="kit"><h3>The gap kit</h3><p>Picked 13 Dec: off-white dark logo, paper mat for photos + window for screenshots, LinkedIn templates in paper and brand teal. <a href="/lab/graphics/kit/" target="_blank" rel="noopener">Open full page <span aria-hidden="true">↗</span></a></p><iframe src="/lab/graphics/kit/" loading="lazy" title="The gap kit"></iframe></section>
+<section class="item" id="griego"><h3>The Greek layer</h3><p>Decided 13 Dec: C (pale πλέκω watermark on the 404 page) is live. A (κ end mark) rejected; B (footer signature) not used. Greek only on the About card and the 404 page. <a href="/lab/graphics/griego/" target="_blank" rel="noopener">Open full page <span aria-hidden="true">↗</span></a></p><iframe src="/lab/graphics/griego/" loading="lazy" title="The Greek layer"></iframe></section>
+<section class="item" id="iconos"><h3>Icon styles</h3><p>Picked 10 Dec: A (Hilo) for icons + D (numbers) for Cuatro promesas, now live. <a href="/lab/graphics/iconos/" target="_blank" rel="noopener">Open full page <span aria-hidden="true">↗</span></a></p><iframe src="/lab/graphics/iconos/" loading="lazy" title="Icon styles"></iframe></section>
+<section class="item" id="1a1"><h3>1-to-1 sessions graphic</h3><p>Now next to the title on the 1-to-1 sessions page (ES + EN). <a href="/lab/graphics/1a1/" target="_blank" rel="noopener">Open full page <span aria-hidden="true">↗</span></a></p><iframe src="/lab/graphics/1a1/" loading="lazy" title="1-to-1 sessions graphic"></iframe></section>
+<section class="item" id="hero"><h3>Laptop hero</h3><p>Since 11 Dec it sits in “Cómo trabajo” on the homepage; the layers stack is the hero now. <a href="/lab/graphics/hero/" target="_blank" rel="noopener">Open full page <span aria-hidden="true">↗</span></a></p><iframe src="/lab/graphics/hero/" loading="lazy" title="Laptop hero"></iframe></section>
+<section class="item" id="graficos-2"><h3>Service graphics, batch 1</h3><p>Now next to the H1 on the service pages. <a href="/lab/graphics/graficos-2/" target="_blank" rel="noopener">Open full page <span aria-hidden="true">↗</span></a></p><iframe src="/lab/graphics/graficos-2/" loading="lazy" title="Service graphics, batch 1"></iframe></section>
+<section class="item" id="graficos-3"><h3>Service graphics, batch 2</h3><p>Now next to the H1 on sector and other pages. <a href="/lab/graphics/graficos-3/" target="_blank" rel="noopener">Open full page <span aria-hidden="true">↗</span></a></p><iframe src="/lab/graphics/graficos-3/" loading="lazy" title="Service graphics, batch 2"></iframe></section>
+<h2>Older explorations (not used)</h2>
+<section class="item" id="unisono"><h3>Homepage with “unison” section (EN)</h3><p>Early version of the layers idea; it became the live hero (see “Swapped hero”). <a href="/lab/graphics/unisono/" target="_blank" rel="noopener">Open full page <span aria-hidden="true">↗</span></a></p><iframe src="/lab/graphics/unisono/" loading="lazy" title="Homepage with “unison” section (EN)"></iframe></section>
 <section class="item" id="hero-2"><h3>Live hero variant (EN)</h3><p>Homepage hero with live elements. <a href="/lab/graphics/hero-2/" target="_blank" rel="noopener">Open full page <span aria-hidden="true">↗</span></a></p><iframe src="/lab/graphics/hero-2/" loading="lazy" title="Live hero variant (EN)"></iframe></section>
 <section class="item" id="esquinas"><h3>Homepage with rounded corners</h3><p>Full homepage copy with a corner style test. <a href="/lab/graphics/esquinas/" target="_blank" rel="noopener">Open full page <span aria-hidden="true">↗</span></a></p><iframe src="/lab/graphics/esquinas/" loading="lazy" title="Homepage with rounded corners"></iframe></section>
 <section class="item" id="ovillo"><h3>Text yarn ball</h3><p>Homepage with the hero words tangled in a yarn ball. <a href="/lab/graphics/ovillo/" target="_blank" rel="noopener">Open full page <span aria-hidden="true">↗</span></a></p><iframe src="/lab/graphics/ovillo/" loading="lazy" title="Text yarn ball"></iframe></section>
@@ -57,15 +76,5 @@ iframe{width:100%;height:760px;border:1px solid #dfe7e5;border-radius:12px;backg
 <section class="item" id="caos"><h3>How to show chaos</h3><p>Several “before” options, same calm “after”. <a href="/lab/graphics/caos/" target="_blank" rel="noopener">Open full page <span aria-hidden="true">↗</span></a></p><iframe src="/lab/graphics/caos/" loading="lazy" title="How to show chaos"></iframe></section>
 <section class="item" id="letra"><h3>Handwriting styles</h3><p>Five handwriting fonts. <a href="/lab/graphics/letra/" target="_blank" rel="noopener">Open full page <span aria-hidden="true">↗</span></a></p><iframe src="/lab/graphics/letra/" loading="lazy" title="Handwriting styles"></iframe></section>
 <section class="item" id="graficos"><h3>First graphics round</h3><p>Three places, three options each. <a href="/lab/graphics/graficos/" target="_blank" rel="noopener">Open full page <span aria-hidden="true">↗</span></a></p><iframe src="/lab/graphics/graficos/" loading="lazy" title="First graphics round"></iframe></section>
-<h2>Already live on the site (kept for reference)</h2>
-<section class="item" id="fuente"><h3>Body font: Source Sans 3</h3><p>Live since 13 Dec 2026, replaced Inter. Flip between the two on real pages. <a href="/lab/graphics/fuente/" target="_blank" rel="noopener">Open full page <span aria-hidden="true">↗</span></a></p><iframe src="/lab/graphics/fuente/" loading="lazy" title="Body font"></iframe></section>
-<section class="item" id="kit"><h3>The gap kit</h3><p>Picked 13 Dec: off-white dark logo, paper mat for photos + window for screenshots, LinkedIn templates in paper and brand teal. <a href="/lab/graphics/kit/" target="_blank" rel="noopener">Open full page <span aria-hidden="true">↗</span></a></p><iframe src="/lab/graphics/kit/" loading="lazy" title="The gap kit"></iframe></section>
-<section class="item" id="aura"><h3>The orange aura (brand step 3 of 7)</h3><p>Alex picked C (breathing glow) on 13 Dec. Live on the first homepage service card. One per screen. <a href="/lab/graphics/aura/" target="_blank" rel="noopener">Open full page <span aria-hidden="true">↗</span></a></p><iframe src="/lab/graphics/aura/" loading="lazy" title="The orange aura"></iframe></section>
-<section class="item" id="regla"><h3>The pleko ruler (brand step 1 of 7)</h3><p>Now live on the whole site: one ladder of text sizes, gaps and corners. <a href="/lab/graphics/regla/" target="_blank" rel="noopener">Open full page <span aria-hidden="true">↗</span></a></p><iframe src="/lab/graphics/regla/" loading="lazy" title="The pleko ruler"></iframe></section>
-<section class="item" id="intercambio"><h3>Swapped hero: layers in the hero, laptop in “How I work”</h3><p>Now live on the homepage (ES + EN). The layers stack plays on load in the hero; the “Tu semana” laptop moves to “Cómo trabajo”. <a href="/lab/graphics/intercambio/" target="_blank" rel="noopener">Open ES <span aria-hidden="true">↗</span></a> · <a href="/lab/graphics/intercambio/en/" target="_blank" rel="noopener">Open EN <span aria-hidden="true">↗</span></a></p><iframe src="/lab/graphics/intercambio/" loading="lazy" title="Swapped hero"></iframe></section>
-<section class="item" id="1a1"><h3>1-to-1 sessions graphic</h3><p>Now next to the title on the 1-to-1 sessions page (ES + EN). <a href="/lab/graphics/1a1/" target="_blank" rel="noopener">Open full page <span aria-hidden="true">↗</span></a></p><iframe src="/lab/graphics/1a1/" loading="lazy" title="1-to-1 sessions graphic"></iframe></section>
-<section class="item" id="hero"><h3>Laptop hero</h3><p>Now the homepage hero. <a href="/lab/graphics/hero/" target="_blank" rel="noopener">Open full page <span aria-hidden="true">↗</span></a></p><iframe src="/lab/graphics/hero/" loading="lazy" title="Laptop hero"></iframe></section>
-<section class="item" id="proceso"><h3>“How I work” graphic</h3><p>Now on the homepage. <a href="/lab/graphics/proceso/" target="_blank" rel="noopener">Open full page <span aria-hidden="true">↗</span></a></p><iframe src="/lab/graphics/proceso/" loading="lazy" title="“How I work” graphic"></iframe></section>
-<section class="item" id="graficos-2"><h3>Service graphics, batch 1</h3><p>Now next to the H1 on the service pages. <a href="/lab/graphics/graficos-2/" target="_blank" rel="noopener">Open full page <span aria-hidden="true">↗</span></a></p><iframe src="/lab/graphics/graficos-2/" loading="lazy" title="Service graphics, batch 1"></iframe></section>
-<section class="item" id="graficos-3"><h3>Service graphics, batch 2</h3><p>Now next to the H1 on sector and other pages. <a href="/lab/graphics/graficos-3/" target="_blank" rel="noopener">Open full page <span aria-hidden="true">↗</span></a></p><iframe src="/lab/graphics/graficos-3/" loading="lazy" title="Service graphics, batch 2"></iframe></section>
+<section class="item" id="proceso"><h3>“How I work” graphic</h3><p>Was the homepage “How I work” graphic until 11 Dec; replaced by the laptop when the hero swapped. <a href="/lab/graphics/proceso/" target="_blank" rel="noopener">Open full page <span aria-hidden="true">↗</span></a></p><iframe src="/lab/graphics/proceso/" loading="lazy" title="“How I work” graphic"></iframe></section>
 </div></body></html>
