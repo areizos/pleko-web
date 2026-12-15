@@ -10,7 +10,7 @@
       strip = document.getElementById('bk-strip'), back = document.getElementById('bk-back'),
       next = document.getElementById('bk-next'), count = document.getElementById('bk-count');
   var data = null, who = null, screens = [], at = 0, far = -1, lang = 'en', loaded = false;
-  var ART = ['/gfx.js?v=2', '/capas.js?v=3', '/en/what-ive-built/chains.js?v=2', '/en/what-ive-built/play.js?v=3', '/unisono.js?v=10'];
+  var ART = ['/gfx.js?v=2', '/capas.js?v=3', '/cubo.js?v=1', '/unisono.js?v=10'];
 
   function loadArt() {
     // picture scripts look for their markup when they load, so they come after the screens

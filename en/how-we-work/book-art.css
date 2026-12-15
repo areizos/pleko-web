@@ -48,3 +48,4 @@
 .bk-art .capas-sum{transition:opacity .4s ease 4.6s}
 .bk-art .capas.js:not(.in) .capas-sum{opacity:0;transition:none}
 @media (prefers-reduced-motion:reduce){.bk-art .capas.js:not(.in) .capas-sum{opacity:1}}
+@media (min-width:900px){.bk-art .cubo{--S:156px;width:min(100%,540px)}}
