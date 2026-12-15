@@ -45,6 +45,7 @@
   function steps() {
     var st = [{ kind: 'intro' }, { kind: 'name' }, { kind: 'email' }, { kind: 'q', q: D.about.what }];
     if (MODE === 'lead') st.push({ kind: 'q', q: D.about.team });
+    st.push({ kind: 'q', q: D.about.tools });
     D.areas.forEach(function (ar) { st.push({ kind: 'scale', area: ar }); });
     var o = open(), seen = {};
     if (o.length > 1) st.push({ kind: 'rank' });
@@ -87,10 +88,10 @@
 
   function intro(card) {
     var h = el('h1', 'nc-h1');
-    h.innerHTML = MODE === 'pioneer' ? 'Before we start, <em class="voice">where would a hand help?</em>' : 'Where would <em class="voice">a hand</em> help most?';
+    h.innerHTML = MODE === 'pioneer' ? 'Before we start: <em class="voice">where would you like help?</em>' : 'Where would you like <em class="voice">some help?</em>';
     card.appendChild(el('p', 'section-label', MODE === 'pioneer' ? 'Welcome' : 'Needs check'));
     card.appendChild(h);
-    card.appendChild(el('p', 'lead', 'About five minutes. One question at a time, and each answer decides what I ask next. At the end you get a short summary of what I heard.'));
+    card.appendChild(el('p', 'lead', 'About five minutes. One question at a time. Your answers decide which questions come next. At the end you get a short summary.'));
     var ul = el('ul', 'nc-promise');
     ['Only your first name and email are required. Skip anything else.',
      'No passwords, no client names, nothing private. I ask how you work, never what is in it.',
@@ -148,7 +149,7 @@
   function rankStep(card) {
     var order = (S.rank || []).filter(function (id) { return open().indexOf(id) > -1; });
     card.appendChild(el('p', 'section-label', 'Your order'));
-    card.appendChild(el('h2', 'nc-q', 'Which matters most? Tap them in order.'));
+    card.appendChild(el('h2', 'nc-q', 'Which is most important to you? Tap them in order.'));
     card.appendChild(el('p', 'nc-hint', 'Tap the most important first, then the next, until all are numbered. Tap again to undo.'));
     var box = el('div', 'nc-opts');
     function paint() {
@@ -173,7 +174,7 @@
     var q = step.q, ar = q.area ? area(q.area) : null, cur = S.a[q.id], noteOpen = !!S.notes[q.id];
     if (ar) card.appendChild(el('p', 'section-label', ar.short));
     card.appendChild(el('h2', 'nc-q', q.q));
-    var hint = q.note || (ar && ar.note) || (q.type === 'many' ? 'Tick all that fit.' : '');
+    var hint = q.note || (ar && ar.note) || (q.type === 'many' ? 'Choose all that apply.' : '');
     if (hint) card.appendChild(el('p', 'nc-hint', hint));
     var nextBtn = btn('Next', 'btn btn--primary', function () { commit(); next(); });
     var ta = null, noteTa = null;
@@ -263,18 +264,44 @@
   }
 
   function summary(card) {
-    var s = sent.summary || {};
+    var s = sent.summary || {}, order = ranked(), blocks = s.blocks || [];
     root.querySelector('.nc-bar span').style.width = '100%';
-    card.appendChild(el('p', 'section-label', 'Sent'));
-    card.appendChild(el('h2', 'nc-q', s.title || 'Thank you.'));
-    (s.blocks || []).forEach(function (bl) {
-      card.appendChild(el('h3', 'nc-h3', bl.h));
-      if (bl.items) { var ul = el('ul', 'nc-list'); bl.items.forEach(function (t) { ul.appendChild(el('li', null, t)); }); card.appendChild(ul); }
-      if (bl.p) card.appendChild(el('p', 'nc-p', bl.p));
+    card.classList.add('nc-sum');
+    var d = new Date(), months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    card.appendChild(el('p', 'section-label', 'Your needs check · ' + d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear()));
+    var h = el('h1', 'nc-h1'); h.tabIndex = -1;
+    h.appendChild(document.createTextNode('Thank you, ' + (S.name || 'and welcome') + '. '));
+    var em = el('em', 'voice', 'Here is what I heard.'); h.appendChild(em); card.appendChild(h);
+
+    /* Their own list, in their own order. Built here from what they chose. */
+    if (order.length) {
+      card.appendChild(el('h2', 'nc-h3', 'Your list, in your order'));
+      var ol = el('ol', 'nc-rank-out');
+      order.forEach(function (id, i) {
+        var li = el('li', S.scale[id] === 'hand' ? 'is-hand' : ''), n = el('span', 'nc-num', String(i + 1));
+        var t = el('span', 'nc-area', area(id).short), c = el('span', 'nc-chip', S.scale[id] === 'hand' ? 'I would like help' : 'This could be better');
+        li.appendChild(n); li.appendChild(t); li.appendChild(c); ol.appendChild(li);
+      });
+      card.appendChild(ol);
+      var ok = D.areas.filter(function (a) { return S.scale[a.id] === 'sorted'; }).map(function (a) { return a.short; });
+      if (ok.length) card.appendChild(el('p', 'nc-small', 'Already working well: ' + ok.join(', ') + '.'));
+    }
+    blocks.forEach(function (bl) {
+      if (bl.h === 'What I heard' && order.length) return;
+      var box = el('section', 'nc-box' + (bl.h === 'What we will look at first' ? ' nc-box--first' : ''));
+      box.appendChild(el('h2', 'nc-h3', bl.h));
+      if (bl.items) { var ul = el('ul', 'nc-list'); bl.items.forEach(function (t) { ul.appendChild(el('li', null, t)); }); box.appendChild(ul); }
+      if (bl.p) box.appendChild(el('p', 'nc-p', bl.p));
+      card.appendChild(box);
     });
-    if (s.delight) card.appendChild(el('p', 'nc-p', s.delight));
+    if (s.delight) card.appendChild(el('p', 'nc-p nc-delight', s.delight));
     card.appendChild(el('p', 'nc-sign', s.sign || ''));
-    var nav = root.querySelector('.nc-nav'); if (nav) nav.remove();
+    var acts = el('div', 'nc-acts'), pdf = el('button', 'btn btn--primary', 'Save as PDF');
+    pdf.type = 'button'; pdf.addEventListener('click', function () { track('needs-pdf', { mode: MODE }); window.print(); });
+    acts.appendChild(pdf);
+    acts.appendChild(el('p', 'nc-small', 'Opens your print window. Choose "Save as PDF" there to keep a copy.'));
+    card.appendChild(acts);
+    card.appendChild(el('p', 'nc-printfoot', 'pleko.es · Automation and AI, made to measure'));
     setTimeout(function () { var n = root.querySelector('.nc-nav'); if (n) n.remove(); }, 0);
   }
 

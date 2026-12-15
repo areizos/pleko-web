@@ -45,3 +45,35 @@
 .nc-sign{margin-top:var(--space-6);padding-top:var(--space-4);border-top:1px solid var(--color-border);font-family:var(--font-display);font-size:var(--text-4);color:var(--color-primary)}
 .nc-noscript{line-height:1.6}
 @media (prefers-reduced-motion: reduce){.nc-in{animation:none}.nc-bar span{transition:none}}
+
+/* Summary page */
+.nc-sum .nc-h1{margin-bottom:var(--space-5)}
+.nc-rank-out{list-style:none;margin:0 0 var(--space-3);padding:0;display:grid;gap:var(--space-2)}
+.nc-rank-out li{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-3) var(--space-4);border:1px solid var(--color-border);border-radius:var(--radius-md);background:#fff}
+.nc-rank-out li.is-hand{border-color:var(--color-primary)}
+.nc-num{flex:none;width:var(--space-6);height:var(--space-6);border-radius:50%;display:grid;place-items:center;background:var(--color-accent-soft);color:var(--color-primary);font-family:var(--font-display);font-weight:600;font-size:var(--text-4)}
+.is-hand .nc-num{background:var(--color-primary);color:#fff}
+.nc-area{flex:1;font-weight:600;line-height:1.25}
+.nc-chip{flex:none;font-size:var(--text-1);letter-spacing:0.05em;text-transform:uppercase;color:var(--color-label)}
+.is-hand .nc-chip{color:var(--color-primary)}
+.nc-box{margin-top:var(--space-5);padding:var(--space-4) var(--space-5);border-radius:var(--radius-md);background:var(--color-surface)}
+.nc-box .nc-h3{margin-top:0}
+.nc-box .nc-p:last-child{margin-bottom:0}
+.nc-box--first{background:var(--color-accent-soft)}
+.nc-box--first .nc-p{font-family:var(--font-display);font-size:var(--text-5);line-height:1.5;color:var(--color-primary)}
+.nc-delight{margin-top:var(--space-5);font-style:italic;color:var(--color-text-muted)}
+.nc-acts{margin-top:var(--space-5)}
+.nc-acts .nc-small{margin-top:var(--space-2)}
+.nc-printfoot{display:none}
+@media (max-width:480px){.nc-rank-out li{flex-wrap:wrap}.nc-chip{flex-basis:100%;padding-left:calc(var(--space-6) + var(--space-3))}}
+@media print{
+  @page{margin:16mm}
+  body{background:#fff}
+  .nc-page{padding:0;min-height:0}
+  .nc-bar,.nc-acts,.nc-nav{display:none!important}
+  .nc-in{animation:none}
+  .nc-box,.nc-rank-out li{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .nc-num{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .nc-printfoot{display:block;margin-top:var(--space-5);font-size:var(--text-2);color:var(--color-label)}
+}
+.nc-acts .btn{font-family:var(--font-sans)}

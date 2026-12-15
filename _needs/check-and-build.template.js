@@ -5,10 +5,10 @@ const C = /*CATALOG*/;
 const SIGN = "pleko ⚡ Alex's assistant (automatic message)";
 const DELIGHT = 'Alex reads every answer personally. I just type faster.';
 const FIRST = {
-  passwords: 'Getting your logins into one safe place, with a second step on the accounts that matter most.',
+  passwords: 'Putting your passwords in one safe place, with a second step on the accounts that matter most.',
   invoicing: 'The part of your invoicing and money admin that costs you the most time.',
-  organising: 'One place for your tasks, built around the things that slip.',
-  admin: 'The repetitive job that eats the most hours, from start to finish.',
+  organising: 'One place for your tasks, built around the things you tend to forget.',
+  admin: 'The repetitive task that takes the most hours, from start to finish.',
   found: 'A Searchability report: how you show up on Google and in AI answers, and the three fixes that matter most.',
   meetings: 'Turning your meetings into notes and follow-ups without extra typing.',
   ai: 'Setting up your AI so it knows your business and you stop explaining it every time.',
@@ -101,16 +101,16 @@ const secFirst = flags.some((f) => f.startsWith('Shares logins') || f.startsWith
 // Summary for the person.
 const top = ranked[0] || null;
 const low = (t) => t.charAt(0).toLowerCase() + t.slice(1);
-const feel = { hand: "you'd love a hand", smoother: 'could be smoother' };
+const feel = { hand: 'you would like help', smoother: 'this could be better' };
 const heard = ranked.slice(0, 2).map((id) => {
   const a = area(id), k = a.questions.find((q) => q.key), r = k && A[k.id];
   return a.short + ': ' + feel[scale[id]] + (r && r.raw !== 'pnts' && id !== 'passwords' ? ' (' + r.text.toLowerCase() + ')' : '') + '.';
 });
 if (ranked.length > 2) heard.push('Also on your list: ' + ranked.slice(2).map((id) => low(area(id).short)).join(', ') + '.');
-if (!ranked.length) heard.push('Nothing is on fire right now, which is a good place to start from.');
+if (!ranked.length) heard.push('Nothing is urgent right now, which is a good place to start.');
 const firstStep = top ? FIRST[top] : 'A relaxed look at your week together, to see where time goes.';
 const blocks = [{ h: 'What I heard', items: heard }, { h: 'What we will look at first', p: firstStep }];
-if (secFirst) blocks.push({ h: 'One thing before that', p: 'We will make sure your main accounts are locked properly. It is quick, and everything else builds on it.' });
+if (secFirst) blocks.push({ h: 'One thing before that', p: 'We will make sure your main accounts are well protected. It is quick, and everything else depends on it.' });
 let check = '';
 if (['free', 'notsure'].includes(raw('ai_plan')) || ['noidea', 'on'].includes(raw('ai_train'))) check = 'Which AI plan you are on, and whether your chats are used for training (in your AI app: Settings, then Privacy).';
 else if (['sometimes', 'never'].includes(raw('mt_consent'))) check = 'Asking people before you record a meeting. It is the polite thing to do, and people trust you more for it.';
