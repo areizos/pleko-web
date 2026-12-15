@@ -83,25 +83,46 @@
       if (step.kind === 'q' || step.kind === 'scale' || step.kind === 'rank') nav.appendChild(btn('Skip', 'nc-link', next));
       root.appendChild(nav);
     }
+    /* Two parts, so wide screens can put the question on the left and the answers on the right. */
+    if (!card.classList.contains('nc-sum')) {
+      var head = el('div', 'nc-head'), body = el('div', 'nc-body'), kids = [].slice.call(card.childNodes), inHead = true;
+      kids.forEach(function (k) {
+        if (inHead && !(k.matches && k.matches('.section-label, h1, h2, .lead, .nc-hint'))) inHead = false;
+        (inHead ? head : body).appendChild(k);
+      });
+      card.appendChild(head); card.appendChild(body); card.classList.add('nc-split');
+      root.className = 'nc-k-' + step.kind;
+    } else root.className = 'nc-k-sum';
     var h = card.querySelector('h1, h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
     window.scrollTo(0, 0);
   }
 
   function intro(card) {
-    var h = el('h1', 'nc-h1');
-    h.innerHTML = MODE === 'pioneer' ? 'Before we start: <em class="voice">where would you like help?</em>' : 'Where would you like <em class="voice">some help?</em>';
-    card.appendChild(el('p', 'section-label', MODE === 'pioneer' ? 'Welcome' : 'Needs check'));
+    var P = MODE === 'pioneer', h = el('h1', 'nc-h1');
+    h.innerHTML = (P ? 'Before we build anything, ' : 'Before I suggest anything, ') + '<em class="voice">I want to understand how you work.</em>';
+    card.appendChild(el('p', 'section-label', P ? 'Welcome' : 'Needs check'));
     card.appendChild(h);
-    card.appendChild(el('p', 'lead', 'About five minutes. One question at a time. Your answers decide which questions come next. At the end you get a short summary.'));
-    var ul = el('ul', 'nc-promise');
-    ['Only your first name and email are required. Skip anything else.',
-     'No passwords, no client names, nothing private. I ask how you work, never what is in it.',
-     'Your answers go to Alex and nobody else.'].forEach(function (t) { ul.appendChild(el('li', null, t)); });
-    card.appendChild(ul);
+    if (P) {
+      card.appendChild(el('p', 'lead', 'Here is what we are going to do together. First we make the way you work simpler. Then I build one tool around you and set up your AI so it already knows your business. I teach you to use it, and I stay close until it runs smoothly.'));
+      card.appendChild(el('p', 'lead', 'I know it sounds abstract, but trust me on this.'));
+    } else {
+      card.appendChild(el('p', 'lead', 'I help freelancers and small businesses work as if they had a whole team. We make the way you work simpler first. Then I build the few tools that save you the most time, and I set up AI so it already knows your business.'));
+      card.appendChild(el('p', 'lead', 'I build them with you, not for you, and I stay close until they run smoothly.'));
+    }
+    card.appendChild(el('p', 'nc-need-h', P ? 'To prepare our first session, I need to know three things:' : 'I do not sell packages. To see what is worth building for you, I need to know three things:'));
+    var ol = el('ol', 'nc-need');
+    ['Where your time and energy go today', 'Which tools you already use', 'What you would most like to have solved'].forEach(function (t) { ol.appendChild(el('li', null, t)); });
+    card.appendChild(ol);
+    card.appendChild(el('p', 'nc-p', P ? 'It takes about five minutes. I will reply within 24 hours.' : 'It takes about five minutes. At the end you get a short summary, and the next step is a free 20-minute call.'));
     card.appendChild(btn(S.at === 0 && (S.name || Object.keys(S.scale).length) ? 'Carry on' : 'Start', 'btn btn--primary', function () {
       if (!S.started) { S.started = 1; track('needs-start', { mode: MODE }); }
       next();
     }));
+    var ul = el('ul', 'nc-promise nc-promise--small');
+    ['Only your first name and email are required. Skip anything else.',
+     'No passwords, no client names, nothing private. I ask how you work, never what is in it.',
+     'Your answers go to Alex and nobody else.'].forEach(function (t) { ul.appendChild(el('li', null, t)); });
+    card.appendChild(ul);
     var p = el('p', 'nc-small'); p.innerHTML = 'How your data is handled: <a href="/en/privacy/" target="_blank" rel="noopener">privacy policy</a>.';
     card.appendChild(p);
   }
