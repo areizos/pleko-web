@@ -49,6 +49,8 @@
     document.documentElement.lang = lang;
     [].forEach.call(body.querySelectorAll('.bk-pioneer'), function (el) { el.hidden = !data.pioneer; });
     screens = [].slice.call(body.querySelectorAll('.bk-s'));
+    var prog = document.getElementById('bk-prog'), name = data.pioneer && screens[0] ? screens[0].getAttribute('data-programme') : '';
+    prog.textContent = name || ''; prog.hidden = !name;   // programme name beside the page count, on every screen
     strip.innerHTML = '';
     screens.forEach(function (s, i) {
       var li = document.createElement('li'), b = document.createElement('button');

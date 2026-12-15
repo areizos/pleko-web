@@ -61,3 +61,7 @@
 .bk-art .uni-pause{font:500 var(--text-2)/1 var(--font-sans);color:var(--color-label);background:none;border:1px solid var(--color-border);border-radius:999px;padding:var(--space-2) var(--space-3);cursor:pointer}
 .bk-art .capas{margin:0 auto}
 @media (prefers-reduced-motion:reduce){.bk-s.is-in{animation:none}}
+.bk-count{display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap}
+.bk-prog{padding-left:var(--space-3);border-left:1px solid var(--color-border);color:var(--color-primary);font-weight:600}
+.bk-prog[hidden]{display:none}
+@media (max-width:480px){.bk-prog{flex-basis:100%;padding-left:0;border-left:0}}
