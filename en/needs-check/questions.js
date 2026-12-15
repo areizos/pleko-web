@@ -77,8 +77,8 @@ window.PLEKO_NEEDS = {
         { id: 'mt_consent', sensitive: true, type: 'one', showIf: { q: 'mt_after', is: ['record'] }, q: 'Do you ask people for permission before you record a meeting?',
           options: [['always', 'Always'], ['sometimes', 'Sometimes'], ['never', 'Never'], ['norecord', 'I do not record']] }
       ] },
-    { id: 'ai', title: 'An AI assistant that knows my business', short: 'My AI set-up',
-      hint: 'An AI assistant that already knows your business, so you do not explain it every time.',
+    { id: 'ai', title: 'Using AI to save time in my work', short: 'Using AI in my work',
+      hint: 'Learning to use AI well in your daily work, and setting it up so it already knows your business.',
       questions: [
         { id: 'ai_knows', key: true, type: 'one', q: 'Have you set up your AI so it already knows your business?',
           note: 'For example saved instructions, a project or custom settings in ChatGPT or Claude, so you do not explain who you are each time.',

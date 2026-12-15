@@ -11,7 +11,7 @@ const FIRST = {
   admin: 'The repetitive task that takes the most hours, from start to finish.',
   found: 'A Searchability report: how you show up on Google and in AI answers, and the three fixes that matter most.',
   meetings: 'Turning your meetings into notes and follow-ups without extra typing.',
-  ai: 'Setting up your AI so it knows your business and you stop explaining it every time.',
+  ai: 'Showing you how to use AI to save time in your daily work, and setting it up so it already knows your business.',
   messages: 'The questions you answer again and again, and which of them could safely answer themselves.'
 };
 const ASK = {
@@ -21,7 +21,7 @@ const ASK = {
   admin: 'Show me the repetitive job once, live, exactly as you do it.',
   found: 'What would a new client type into Google to find someone like you?',
   meetings: 'What do you do in the ten minutes after a call?',
-  ai: 'What do you explain to your AI again and again?',
+  ai: 'Which part of your work would you most like AI to take off your hands?',
   messages: 'Which three questions do you answer most often?'
 };
 const out = (o) => [{ json: o }];
