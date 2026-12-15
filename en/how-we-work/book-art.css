@@ -29,14 +29,22 @@
 .gx-res.you::before{content:"";position:absolute;left:2px;top:14px;width:6px;height:6px;border-radius:50%;background:var(--o)}
 .gx-res.dim{opacity:.45}
 @media (prefers-reduced-motion:reduce){.fx *{transition:none!important;animation:none!important}.th .mess{display:none}.th .neat path{stroke-dashoffset:0}.th .end{opacity:1}}
-/* screen 6 layers: each card starts pushed out a different way (bottom one right, then left, down, up)
-   and they slide into one pile when the screen opens */
-.bk-art .capas{font-family:"Source Sans 3",system-ui,sans-serif}
-.bk-art .capas-l{transition:transform 1.2s cubic-bezier(.2,.7,.2,1) calc(var(--i)*180ms + 400ms)}
-.bk-art .capas.js:not(.in) .capas-l{transform:translate3d(var(--sx,0),var(--sy,0),calc(var(--i)*var(--dz)))}
-.bk-art .capas-l:nth-child(1){--sx:46%;--sy:46%}
-.bk-art .capas-l:nth-child(2){--sx:-46%;--sy:-46%}
-.bk-art .capas-l:nth-child(3){--sx:-60%;--sy:60%}
-.bk-art .capas-l:nth-child(4){--sx:60%;--sy:-60%}
-.bk-art .capas-labels li{transition-delay:calc(var(--i)*180ms + 1200ms)}
+/* screen 6 layers: five cards start flat in a cross (one in the middle, four around it),
+   then slide in one at a time and stack up like a sandwich */
+.bk-art .capas{font-family:"Source Sans 3",system-ui,sans-serif;--L:130px;--dz:50px;--H:calc(var(--h) + 4*var(--row) + 60px)}
+.bk-art .capas-l{transition:transform 1.1s cubic-bezier(.2,.7,.2,1) calc(var(--i)*800ms + 600ms)}
+.bk-art .capas.js:not(.in) .capas-l{transform:translate3d(var(--sx,0),var(--sy,0),0)}
+.bk-art .capas-l:nth-child(2){--sx:108%}
+.bk-art .capas-l:nth-child(3){--sx:-108%}
+.bk-art .capas-l:nth-child(4){--sy:108%}
+.bk-art .capas-l:nth-child(5){--sy:-108%}
+.bk-art .capas-labels li{transition-delay:calc(var(--i)*800ms + 1300ms)}
+.bk-art .capas-labels small{font-family:"Source Sans 3",system-ui,sans-serif}
+.bk-art .capas-l .pg{left:26%;top:16%;width:48%;height:68%;border:1.5px solid var(--ink);border-radius:5px;background:#fff}
+.bk-art .capas-l .pg i{left:16%;height:6%;border-radius:3px;background:#d3dedb}
+.bk-art .capas-l .pg i:nth-child(1){top:20%;width:68%}.bk-art .capas-l .pg i:nth-child(2){top:38%;width:52%}.bk-art .capas-l .pg i:nth-child(3){top:56%;width:60%}
+.bk-art .capas-l .od.e{right:20%;top:20%}
 @media (prefers-reduced-motion:reduce){.bk-art .capas.js:not(.in) .capas-l{transform:translateZ(calc(var(--i)*var(--dz)))}}
+.bk-art .capas-sum{transition:opacity .4s ease 4.6s}
+.bk-art .capas.js:not(.in) .capas-sum{opacity:0;transition:none}
+@media (prefers-reduced-motion:reduce){.bk-art .capas.js:not(.in) .capas-sum{opacity:1}}
