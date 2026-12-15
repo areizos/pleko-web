@@ -44,6 +44,30 @@
     fit(); setTimeout(fit, 600); setTimeout(fit, 1800);                          // again once the picture scripts have drawn
     ping(n);
   }
+  // The three answer buttons on the last screen: saved per person, changeable.
+  function say(payload, box) {
+    payload.email = who.email; payload.code = who.code;
+    var err = box.querySelector('.bk-ans-err'); err.hidden = true;
+    return fetch(BASE + 'book-access', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+      .then(function (r) { if (!r.ok) throw 0; return true; })
+      .catch(function () { err.hidden = false; fit(); return false; });
+  }
+  body.addEventListener('click', function (e) {
+    var box = e.target.closest && e.target.closest('[data-bk-answer]'); if (!box || !who) return;
+    var b = e.target.closest('[data-a]'), send = e.target.closest('[data-send]');
+    if (b) {
+      var a = b.getAttribute('data-a');
+      [].forEach.call(box.querySelectorAll('[data-a]'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      [].forEach.call(box.querySelectorAll('.bk-ans-out'), function (o) { o.hidden = o.getAttribute('data-for') !== a; });
+      box.setAttribute('data-picked', a); fit();
+      say({ answer: a }, box);
+      if (window.umami && umami.track) umami.track('book-answer', { answer: a });
+    } else if (send) {
+      var out = send.closest('.bk-ans-out'), t = out.querySelector('textarea'), note = t.value.trim(); if (!note) { t.focus(); return; }
+      send.disabled = true;
+      say({ answer: 'think', note: note }, box).then(function (ok) { send.disabled = false; out.querySelector('.bk-ans-sent').hidden = !ok; });
+    }
+  });
   // No scrolling on laptops and tablets: if a screen is taller than the window, shrink its picture until it fits.
   function fit() {
     var s = screens[at], art = s && s.querySelector('.bk-art'); if (!art) return;

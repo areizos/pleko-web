@@ -83,3 +83,19 @@ body.bk-open .bk{padding-bottom:0}
 .bk-cards li::before{content:"0" counter(bk);position:absolute;left:var(--space-3);top:var(--space-3);font:600 var(--text-1)/1.5 var(--font-mono);letter-spacing:.08em;color:var(--color-primary)}
 .bk-cards b{display:block;margin-bottom:var(--space-1);font-family:var(--font-display);font-size:var(--text-3);font-weight:600;line-height:1.25;color:var(--color-text)}
 @media (min-width:700px){.bk-cards{grid-template-columns:1fr 1fr}}
+/* last screen: three answers */
+.bk-ans-row{display:flex;flex-wrap:wrap;gap:var(--space-3)}
+.bk-ans .btn{font-family:inherit;cursor:pointer;border:0}
+.bk-ans-b{background:#fff;color:var(--color-primary);border:1px solid var(--color-outline-variant)!important}
+.bk-ans [data-a][aria-pressed="true"]{background:var(--color-primary);color:#fff}
+.bk-ans[data-picked] [data-a][aria-pressed="false"]{background:#fff;color:var(--color-primary);border:1px solid var(--color-outline-variant)!important}
+.bk-ans-out{margin-top:var(--space-3);padding:var(--space-3) var(--space-4);background:#fff;border:1px solid var(--color-border);border-radius:var(--radius-md)}
+.bk-ans-out[hidden],.bk-ans-sent[hidden],.bk-ans-err[hidden]{display:none}
+.bk-ans-out p{font-size:var(--text-3)!important;margin:0!important}
+.bk-ans-out b{color:var(--color-text)}
+.bk-ans-send{display:flex;gap:var(--space-3);align-items:stretch;margin-top:var(--space-3)}
+.bk-ans-note{display:block;flex:1;min-width:0}
+.bk-ans-note textarea{width:100%;box-sizing:border-box;font:inherit;font-size:var(--text-3);padding:var(--space-3);border:1px solid var(--color-outline-variant);border-radius:var(--radius-sm);background:var(--color-background);resize:none;height:100%;min-height:48px}
+.bk-ans-out p.bk-ans-sent{font-size:var(--text-2)!important;color:var(--color-primary)!important;margin-top:var(--space-2)!important}
+.bk-ans-err{font-size:var(--text-2)!important;color:var(--color-text)!important;margin:var(--space-3) 0 0!important}
+.bk-ans-alt{font-size:var(--text-2)!important;margin-top:var(--space-3)!important}
