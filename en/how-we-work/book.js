@@ -43,6 +43,7 @@
     if (!quiet) { window.scrollTo(0, 0); var h = screens[n].querySelector('h1,h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
     fit(); setTimeout(fit, 600); setTimeout(fit, 1800);                          // again once the picture scripts have drawn
     ping(n);
+    if (who) remember();
   }
   // The three answer buttons on the last screen: saved per person, changeable.
   function say(payload, box) {
@@ -118,27 +119,39 @@
     if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) go(at + (dx < 0 ? 1 : -1));
   }, { passive: true });
 
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var email = document.getElementById('gate-email').value.trim();
-    var code = document.getElementById('gate-code').value.replace(/\s/g, '');
-    if (!email || !/^\d{6}$/.test(code)) { msg.textContent = 'Please enter your email and the 6-digit code.'; return; }
-    btn.disabled = true; msg.textContent = 'Checking…'; denied.hidden = true;
+  // A refresh, a pull-down or a phone putting the tab to sleep must not log the reader out:
+  // the email, code and current screen are kept for this browser tab only (gone when the tab closes).
+  var KEY = 'bk-session';
+  function remember() { try { sessionStorage.setItem(KEY, JSON.stringify({ email: who.email, code: who.code, at: at, lang: lang })); } catch (e) {} }
+  function forget() { try { sessionStorage.removeItem(KEY); } catch (e) {} }
+  function open(email, code, resume) {
+    btn.disabled = true; msg.textContent = resume ? 'Opening…' : 'Checking…'; denied.hidden = true;
     fetch(BASE + 'book-access', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email, code: code }) })
-      .then(function (r) { if (r.status === 429) throw new Error('many'); if (!r.ok) throw new Error('no'); return r.json(); })
+      .then(function (r) { if (!r.ok) throw new Error('no'); return r.json(); })
       .then(function (d) {
         if (!d || !d.ok || !d.en) throw new Error('no');
         data = d; who = { email: email, code: code }; loaded = true;
         document.getElementById('gate').hidden = true; book.hidden = false; document.body.classList.add('bk-open');
         document.getElementById('lang-row').hidden = !d.es;
-        build('en'); window.scrollTo(0, 0);
+        build(resume && resume.lang || 'en'); window.scrollTo(0, 0);
+        if (resume && resume.at > 0) go(resume.at);
+        remember();
       })
-      .catch(function (err) {
-        msg.textContent = '';
-        document.getElementById('gate-denied-text').textContent = err.message === 'many' ? 'Too many tries. Please wait 15 minutes and try again.' : 'That email and code do not match. This page is private and shared by invitation only. If you should have access, ask me for a new code.';
-        denied.hidden = false; btn.disabled = false;
+      .catch(function () {
+        msg.textContent = ''; btn.disabled = false; forget();
+        if (resume) return;                                 // a failed silent return just shows the form again
+        document.getElementById('gate-denied-text').textContent = 'That email and code do not match. This page is private and shared by invitation only. If you should have access, ask me for a new code.';
+        denied.hidden = false;
       });
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = document.getElementById('gate-email').value.trim();
+    var code = document.getElementById('gate-code').value.replace(/\s/g, '');
+    if (!email || !/^\d{6}$/.test(code)) { msg.textContent = 'Please enter your email and the 6-digit code.'; return; }
+    open(email, code, null);
   });
+  try { var kept = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (kept && kept.email && /^\d{6}$/.test(kept.code)) open(kept.email, kept.code, kept); } catch (e) {}
   document.getElementById('lang-en').addEventListener('click', function (e) { e.preventDefault(); build('en'); });
   document.getElementById('lang-es').addEventListener('click', function (e) { e.preventDefault(); build('es'); });
 })();

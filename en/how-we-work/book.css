@@ -100,3 +100,4 @@ body.bk-open .bk{padding-bottom:0}
 .bk-ans-err{font-size:var(--text-2)!important;color:var(--color-text)!important;margin:var(--space-3) 0 0!important}
 .bk-ans-alt{font-size:var(--text-2)!important;margin-top:var(--space-3)!important}
 .bk-ans-out p.bk-ans-go{margin-top:var(--space-3)!important}
+html:has(body.bk-open),body.bk-open{overscroll-behavior-y:contain}
