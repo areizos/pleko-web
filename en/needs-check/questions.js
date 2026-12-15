@@ -10,7 +10,8 @@ window.PLEKO_NEEDS = {
   scale: [
     { id: 'sorted', label: 'No problem here' },
     { id: 'smoother', label: 'It works, but it costs me time' },
-    { id: 'hand', label: 'I need help with this' }
+    { id: 'hand', label: 'I need help with this' },
+    { id: 'problem', label: 'This is a real problem' }
   ],
   /* `key: true` marks the most telling question of an area: it is the only one
      asked when the answer was "Could be smoother", and in the short version. */
