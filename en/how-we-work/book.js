@@ -24,7 +24,7 @@
     if (!who || n <= far) return;
     far = n;
     try {
-      fetch(BASE + 'book-progress', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
+      fetch(BASE + 'book-access', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: who.email, code: who.code, screen: n + 1 }) }).catch(function () {});
     } catch (e) {}
     if (window.umami && umami.track) umami.track('book-screen', { screen: n + 1 });
