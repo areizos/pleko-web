@@ -45,6 +45,7 @@
   function steps() {
     var st = [{ kind: 'intro' }, { kind: 'name' }, { kind: 'email' }, { kind: 'q', q: D.about.what }];
     if (MODE === 'lead') st.push({ kind: 'q', q: D.about.team });
+    st.push({ kind: 'q', q: D.about.tools });
     D.areas.forEach(function (ar) { st.push({ kind: 'scale', area: ar }); });
     var o = open(), seen = {};
     if (o.length > 1) st.push({ kind: 'rank' });
@@ -87,10 +88,10 @@
 
   function intro(card) {
     var h = el('h1', 'nc-h1');
-    h.innerHTML = MODE === 'pioneer' ? 'Before we start, <em class="voice">where would a hand help?</em>' : 'Where would <em class="voice">a hand</em> help most?';
+    h.innerHTML = MODE === 'pioneer' ? 'Before we start: <em class="voice">where would you like help?</em>' : 'Where would you like <em class="voice">some help?</em>';
     card.appendChild(el('p', 'section-label', MODE === 'pioneer' ? 'Welcome' : 'Needs check'));
     card.appendChild(h);
-    card.appendChild(el('p', 'lead', 'About five minutes. One question at a time, and each answer decides what I ask next. At the end you get a short summary of what I heard.'));
+    card.appendChild(el('p', 'lead', 'About five minutes. One question at a time. Your answers decide which questions come next. At the end you get a short summary.'));
     var ul = el('ul', 'nc-promise');
     ['Only your first name and email are required. Skip anything else.',
      'No passwords, no client names, nothing private. I ask how you work, never what is in it.',
@@ -126,7 +127,7 @@
   }
   function emailStep(card) {
     field(card, 'And your email, ' + S.name + '?', 'email', S.email, 'email', function (v) { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v); }, function (v) { S.email = v.slice(0, 254); }, 'That email does not look right.');
-    card.appendChild(el('p', 'nc-small', 'So Alex can reply to you. No newsletter, no list.'));
+    card.appendChild(el('p', 'nc-small', 'So Alex can reply and send you a copy of your answers. No newsletter unless you ask for it.'));
   }
 
   function scaleStep(card, step) {
@@ -148,7 +149,7 @@
   function rankStep(card) {
     var order = (S.rank || []).filter(function (id) { return open().indexOf(id) > -1; });
     card.appendChild(el('p', 'section-label', 'Your order'));
-    card.appendChild(el('h2', 'nc-q', 'Which matters most? Tap them in order.'));
+    card.appendChild(el('h2', 'nc-q', 'Which is most important to you? Tap them in order.'));
     card.appendChild(el('p', 'nc-hint', 'Tap the most important first, then the next, until all are numbered. Tap again to undo.'));
     var box = el('div', 'nc-opts');
     function paint() {
@@ -173,7 +174,7 @@
     var q = step.q, ar = q.area ? area(q.area) : null, cur = S.a[q.id], noteOpen = !!S.notes[q.id];
     if (ar) card.appendChild(el('p', 'section-label', ar.short));
     card.appendChild(el('h2', 'nc-q', q.q));
-    var hint = q.note || (ar && ar.note) || (q.type === 'many' ? 'Tick all that fit.' : '');
+    var hint = q.note || (ar && ar.note) || (q.type === 'many' ? 'Choose all that apply.' : '');
     if (hint) card.appendChild(el('p', 'nc-hint', hint));
     var nextBtn = btn('Next', 'btn btn--primary', function () { commit(); next(); });
     var ta = null, noteTa = null;
@@ -187,6 +188,24 @@
       ta.setAttribute('aria-label', q.q);
       card.appendChild(ta);
       card.appendChild(el('p', 'nc-small', 'No client names or private details, please.'));
+      if (q.suggest) {
+        var more = el('button', 'nc-link', '+ Or pick from a list'); more.type = 'button';
+        var chips = el('div', 'nc-chips'); chips.hidden = true;
+        q.suggest.forEach(function (t) {
+          var c = el('button', 'nc-pick', t); c.type = 'button';
+          var has = function () { return ta.value.indexOf(t) > -1; };
+          if (has()) c.classList.add('is-on');
+          c.addEventListener('click', function () {
+            if (has()) ta.value = ta.value.replace(t, '').replace(/(^[\s.]+)|(\s*\.\s*(?=\.))/g, '').replace(/\s{2,}/g, ' ').trim();
+            else ta.value = ((ta.value.trim() ? ta.value.trim().replace(/\.?$/, '. ') : '') + t).slice(0, TEXT_MAX);
+            c.classList.toggle('is-on', has());
+            ta.dispatchEvent(new Event('input', { bubbles: true }));
+          });
+          chips.appendChild(c);
+        });
+        more.addEventListener('click', function () { chips.hidden = !chips.hidden; more.textContent = chips.hidden ? '+ Or pick from a list' : 'Hide the list'; });
+        card.appendChild(more); card.appendChild(chips);
+      }
     } else {
       var box = el('div', 'nc-opts');
       q.options.forEach(function (o) {
@@ -228,6 +247,16 @@
     card.appendChild(actions);
   }
 
+  /* Only when they ticked the guide box: the same Brevo form as the guide page. Brevo then asks them to confirm by email. */
+  var BREVO = 'https://f258b9a9.sibforms.com/serve/MUIFAGCl9IkteJfeWLw6WETxfW93x6PtaZgRnHRqnxj_ue0nr0ibhDpsfNodwLHZJedwRQdiHDqyE1jvfFmRM-BOj7V8vS4b3kQjHz8Pgbjb7FWjGgJVJHo4ro5s39n1YlEUAmpOrQg6A8Qtda28ftZp-jF_OR2yCPtpsl0QSX1eazibLRxzApT7NWj7vWm9eXS_aTp_uWVO17f0hg==';
+  function signup() {
+    try {
+      var fd = new FormData();
+      fd.append('EMAIL', S.email); fd.append('FIRSTNAME', S.name); fd.append('SEGMENTO', S.a.team && S.a.team !== 'solo' ? '2' : '1');
+      fd.append('consent', 'yes'); fd.append('email_address_check', ''); fd.append('locale', 'en');
+      fetch(BREVO, { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } }).then(function () { track('signup-guia', { lang: 'en', from: 'needs-check' }); }).catch(function () {});
+    } catch (e) {}
+  }
   function consent(card) {
     if (sent) return summary(card);
     card.appendChild(el('p', 'section-label', 'Last step'));
@@ -236,6 +265,10 @@
     var lab = el('label', 'nc-check'), cb = el('input'); cb.type = 'checkbox'; cb.checked = !!S.consent;
     var sp = el('span'); sp.innerHTML = 'I agree that pleko keeps these answers to prepare our conversation, as described in the <a href="/en/privacy/" target="_blank" rel="noopener">privacy policy</a>.';
     lab.appendChild(cb); lab.appendChild(sp); card.appendChild(lab);
+    var gl = el('label', 'nc-check nc-check--guide'), gb = el('input'); gb.type = 'checkbox'; gb.checked = !!S.guide;
+    var gs = el('span'); gs.innerHTML = '<strong>Also send me the free guide</strong> "The 7 loose threads holding your business back", and new articles about once a month. One click to unsubscribe.';
+    gb.addEventListener('change', function () { S.guide = gb.checked; save(); });
+    gl.appendChild(gb); gl.appendChild(gs); card.appendChild(gl);
     /* honeypot: people never see or fill this, bots do */
     var hp = el('input', 'nc-hp'); hp.type = 'text'; hp.name = 'website'; hp.tabIndex = -1; hp.autocomplete = 'off'; hp.setAttribute('aria-hidden', 'true');
     card.appendChild(hp);
@@ -245,12 +278,13 @@
       if (!cb.checked) { err.textContent = 'Please tick the box so I may keep your answers.'; return; }
       S.consent = true; save(); busy = true; b.disabled = true; b.textContent = 'Sending…'; err.textContent = '';
       var utm = {}; ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { try { var v = sessionStorage.getItem(k); if (v) utm[k] = v; } catch (e) {} });
-      var body = { v: D.version, id: S.id, mode: MODE, lang: 'en', name: S.name, email: S.email, scale: S.scale, rank: ranked(), answers: S.a, notes: S.notes, consent: true, website: hp.value, secs: Math.round((Date.now() - S.t0) / 1000), utm: utm };
+      var body = { v: D.version, id: S.id, mode: MODE, lang: 'en', name: S.name, email: S.email, scale: S.scale, rank: ranked(), answers: S.a, notes: S.notes, consent: true, guide: !!gb.checked, website: hp.value, secs: Math.round((Date.now() - S.t0) / 1000), utm: utm };
       fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
         .then(function (r) { if (r.status === 429) throw new Error('many'); if (!r.ok) throw new Error('no'); return r.json(); })
         .then(function (d) {
           if (!d || !d.ok) throw new Error('no');
-          sent = d; busy = false; track('needs-finish', { mode: MODE });
+          sent = d; sent.guide = !!gb.checked; busy = false; track('needs-finish', { mode: MODE });
+          if (gb.checked) signup();
           try { sessionStorage.removeItem(KEY); } catch (e) {}
           draw();
         })
@@ -263,18 +297,51 @@
   }
 
   function summary(card) {
-    var s = sent.summary || {};
+    var s = sent.summary || {}, order = ranked();
     root.querySelector('.nc-bar span').style.width = '100%';
-    card.appendChild(el('p', 'section-label', 'Sent'));
-    card.appendChild(el('h2', 'nc-q', s.title || 'Thank you.'));
-    (s.blocks || []).forEach(function (bl) {
-      card.appendChild(el('h3', 'nc-h3', bl.h));
-      if (bl.items) { var ul = el('ul', 'nc-list'); bl.items.forEach(function (t) { ul.appendChild(el('li', null, t)); }); card.appendChild(ul); }
-      if (bl.p) card.appendChild(el('p', 'nc-p', bl.p));
-    });
-    if (s.delight) card.appendChild(el('p', 'nc-p', s.delight));
+    card.classList.add('nc-sum');
+    var d = new Date(), months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    card.appendChild(el('p', 'section-label', 'Your needs check · ' + d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear()));
+    var h = el('h1', 'nc-h1'); h.tabIndex = -1;
+    h.appendChild(document.createTextNode('Thank you, ' + (S.name || 'and welcome') + '. '));
+    var em = el('em', 'voice', 'Here is what I heard.'); h.appendChild(em); card.appendChild(h);
+
+    /* Their own list, in their own order. Built here from what they chose. */
+    if (order.length) {
+      card.appendChild(el('h2', 'nc-h3', 'Your list, in your order'));
+      var ol = el('ol', 'nc-rank-out');
+      order.forEach(function (id, i) {
+        var li = el('li', S.scale[id] === 'hand' ? 'is-hand' : ''), n = el('span', 'nc-s-num', String(i + 1));
+        var t = el('span', 'nc-s-area', area(id).short), c = el('span', 'nc-chip', S.scale[id] === 'hand' ? 'I need help with this' : 'It works, but it costs me time');
+        li.appendChild(n); li.appendChild(t); li.appendChild(c); ol.appendChild(li);
+      });
+      card.appendChild(ol);
+      var ok = D.areas.filter(function (a) { return S.scale[a.id] === 'sorted'; }).map(function (a) { return a.short; });
+      if (ok.length) card.appendChild(el('p', 'nc-small', 'No problem here: ' + ok.join(', ') + '.'));
+    }
+    /* One next step, nothing generic. The longer notes stay in Alex's brief. */
+    var nx = el('section', 'nc-box nc-box--first');
+    nx.appendChild(el('h2', 'nc-h3', 'What happens next'));
+    nx.appendChild(el('p', 'nc-p', MODE === 'pioneer' ? 'Alex will reply within 24 hours and will bring these answers to your first session.' : 'The next step is a free 20-minute call with Alex, to go through your answers together and agree where to start.'));
+    nx.appendChild(el('p', 'nc-small', 'A copy of this page is on its way to ' + (S.email || 'your email') + '.'));
+    card.appendChild(nx);
+    if (s.delight) card.appendChild(el('p', 'nc-p nc-delight', s.delight));
     card.appendChild(el('p', 'nc-sign', s.sign || ''));
-    var nav = root.querySelector('.nc-nav'); if (nav) nav.remove();
+    var acts = el('div', 'nc-acts'), pdf = el('button', 'btn btn--primary', 'Save as PDF');
+    pdf.type = 'button'; pdf.addEventListener('click', function () { track('needs-pdf', { mode: MODE }); window.print(); });
+    if (MODE === 'lead') {
+      var call = el('a', 'btn btn--primary', 'Book a free 20-minute call'); call.href = '/en/#book'; call.target = '_blank'; call.rel = 'noopener';
+      call.addEventListener('click', function () { track('click-diagnostico', { location: 'needs-summary' }); });
+      acts.appendChild(call); pdf.className = 'btn nc-btn2';
+    }
+    acts.appendChild(pdf);
+    acts.appendChild(el('p', 'nc-small', 'Opens your print window. Choose "Save as PDF" there to keep a copy.'));
+    card.appendChild(acts);
+    if (MODE === 'lead') {
+      var g = el('p', 'nc-small nc-guide'); g.innerHTML = sent.guide ? 'The guide is on its way: please confirm your address in the email you receive.' : 'While you wait: the free guide <a href="/en/7-loose-threads-guide/" target="_blank" rel="noopener">The 7 loose threads holding your business back</a>.';
+      card.appendChild(g);
+    }
+    card.appendChild(el('p', 'nc-printfoot', 'pleko.es · Automation and AI, made to measure'));
     setTimeout(function () { var n = root.querySelector('.nc-nav'); if (n) n.remove(); }, 0);
   }
 

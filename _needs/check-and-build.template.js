@@ -5,13 +5,13 @@ const C = /*CATALOG*/;
 const SIGN = "pleko ⚡ Alex's assistant (automatic message)";
 const DELIGHT = 'Alex reads every answer personally. I just type faster.';
 const FIRST = {
-  passwords: 'Getting your logins into one safe place, with a second step on the accounts that matter most.',
+  passwords: 'Putting your passwords in one safe place, with a second step on the accounts that matter most.',
   invoicing: 'The part of your invoicing and money admin that costs you the most time.',
-  organising: 'One place for your tasks, built around the things that slip.',
-  admin: 'The repetitive job that eats the most hours, from start to finish.',
+  organising: 'One place for your tasks, built around the things you tend to forget.',
+  admin: 'The repetitive task that takes the most hours, from start to finish.',
   found: 'A Searchability report: how you show up on Google and in AI answers, and the three fixes that matter most.',
   meetings: 'Turning your meetings into notes and follow-ups without extra typing.',
-  ai: 'Setting up your AI so it knows your business and you stop explaining it every time.',
+  ai: 'Showing you how to use AI to save time in your daily work, and setting it up so it already knows your business.',
   messages: 'The questions you answer again and again, and which of them could safely answer themselves.'
 };
 const ASK = {
@@ -21,7 +21,7 @@ const ASK = {
   admin: 'Show me the repetitive job once, live, exactly as you do it.',
   found: 'What would a new client type into Google to find someone like you?',
   meetings: 'What do you do in the ten minutes after a call?',
-  ai: 'What do you explain to your AI again and again?',
+  ai: 'Which part of your work would you most like AI to take off your hands?',
   messages: 'Which three questions do you answer most often?'
 };
 const out = (o) => [{ json: o }];
@@ -101,21 +101,21 @@ const secFirst = flags.some((f) => f.startsWith('Shares logins') || f.startsWith
 // Summary for the person.
 const top = ranked[0] || null;
 const low = (t) => t.charAt(0).toLowerCase() + t.slice(1);
-const feel = { hand: "you'd love a hand", smoother: 'could be smoother' };
+const feel = { hand: 'you need help with this', smoother: 'it works, but it costs you time' };
 const heard = ranked.slice(0, 2).map((id) => {
   const a = area(id), k = a.questions.find((q) => q.key), r = k && A[k.id];
   return a.short + ': ' + feel[scale[id]] + (r && r.raw !== 'pnts' && id !== 'passwords' ? ' (' + r.text.toLowerCase() + ')' : '') + '.';
 });
 if (ranked.length > 2) heard.push('Also on your list: ' + ranked.slice(2).map((id) => low(area(id).short)).join(', ') + '.');
-if (!ranked.length) heard.push('Nothing is on fire right now, which is a good place to start from.');
+if (!ranked.length) heard.push('Nothing is urgent right now, which is a good place to start.');
 const firstStep = top ? FIRST[top] : 'A relaxed look at your week together, to see where time goes.';
 const blocks = [{ h: 'What I heard', items: heard }, { h: 'What we will look at first', p: firstStep }];
-if (secFirst) blocks.push({ h: 'One thing before that', p: 'We will make sure your main accounts are locked properly. It is quick, and everything else builds on it.' });
+if (secFirst) blocks.push({ h: 'One thing before that', p: 'We will make sure your main accounts are well protected. It is quick, and everything else depends on it.' });
 let check = '';
 if (['free', 'notsure'].includes(raw('ai_plan')) || ['noidea', 'on'].includes(raw('ai_train'))) check = 'Which AI plan you are on, and whether your chats are used for training (in your AI app: Settings, then Privacy).';
 else if (['sometimes', 'never'].includes(raw('mt_consent'))) check = 'Asking people before you record a meeting. It is the polite thing to do, and people trust you more for it.';
 if (check) blocks.push({ h: 'One thing to check on your side', p: check });
-blocks.push({ h: 'What happens next', p: mode === 'pioneer' ? 'Alex will bring this to your first session, so you start from here and not from zero.' : 'Alex reads this personally and will write to you at ' + email + '.' });
+blocks.push({ h: 'What happens next', p: mode === 'pioneer' ? 'Alex will reply within 24 hours and will bring these answers to your first session, so you start from here and not from zero.' : 'Alex reads this personally. The next step is a free 20-minute call to go through your answers together and agree where to start. If you do not book one, Alex will write to you at ' + email + '.' });
 const serious = secFirst || ranked.slice(0, 2).includes('passwords');
 const summary = { title: 'Thank you, ' + name + '. Here is what I heard.', blocks, sign: SIGN };
 if (!serious) summary.delight = DELIGHT;
@@ -150,7 +150,7 @@ for (const id of ranked.concat(C.areas.map((a) => a.id).filter((id) => !ranked.i
 }
 const others = C.extra.filter((q) => !done[q.id] && (A[q.id] || note(q.id))).map(line);
 if (others.length) nb.push(P('About them and how they work\n' + others.join('\n')));
-nb.push(H('Summary they saw'));
+nb.push(H('Summary notes'));
 for (const bl of blocks) nb.push(P(bl.h + ': ' + (bl.items ? bl.items.join(' ') : bl.p)));
 nb.push(P(SIGN));
 
@@ -175,8 +175,33 @@ const props = {
 };
 if (A.team) props['Team'] = { select: { name: A.team.text } };
 if (A.when) props['When'] = { select: { name: A.when.text } };
+if (body.guide === true) flags.push('Asked for the guide and articles (Brevo sends the confirmation email)');
+props['Flags'] = RT(flags.join('; '));
+
+// Email copy for the person. Fixed text plus their own list: no free text of theirs goes into it.
+const safeName = name.replace(/[^\p{L}\p{M} '\-]/gu, '').trim().slice(0, 40) || 'there';
+const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const nextLine = mode === 'pioneer'
+  ? 'Alex will reply within 24 hours and will bring these answers to your first session.'
+  : 'The next step is a free 20-minute call with Alex, to go through your answers together and agree where to start.';
+const rows = ranked.map((id, i) => '<tr><td style="padding:8px 12px 8px 0;font-weight:bold;color:#006565;vertical-align:top">' + (i + 1) + '</td><td style="padding:8px 0;border-bottom:1px solid #e3e8e7"><strong>' + esc(area(id).short) + '</strong><br><span style="font-size:12px;letter-spacing:0.05em;text-transform:uppercase;color:#5c6767">' + esc(C.scale[scale[id]]) + '</span></td></tr>').join('');
+const okList = shorts('sorted');
+const mailHtml = '<div style="font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.5;color:#1b1c1c;max-width:560px">'
+  + '<p style="font-size:20px;color:#006565;margin:0 0 16px"><strong>Thank you, ' + esc(safeName) + '.</strong></p>'
+  + '<p style="margin:0 0 16px">Here is a copy of what you told me in the pleko needs check.</p>'
+  + (ranked.length ? '<p style="margin:0 0 4px;font-size:12px;letter-spacing:0.05em;text-transform:uppercase;color:#5c6767">Your list, in your order</p><table cellpadding="0" cellspacing="0" style="border-collapse:collapse;width:100%;margin:0 0 16px">' + rows + '</table>' : '<p style="margin:0 0 16px">You told me that nothing is urgent right now, which is a good place to start.</p>')
+  + (okList.length ? '<p style="margin:0 0 16px;color:#3e4949">No problem here: ' + esc(okList.join(', ')) + '.</p>' : '')
+  + '<p style="margin:0 0 16px">' + nextLine + '</p>'
+  + (mode === 'pioneer' ? '' : '<p style="margin:0 0 24px"><a href="https://pleko.es/v/en/needs-call/" style="display:inline-block;background:#006565;color:#ffffff;text-decoration:none;padding:12px 24px;border-radius:999px;font-weight:bold">Book a free 20-minute call</a></p>')
+  + '<p style="margin:0 0 16px;color:#3e4949">If you did not fill in this form, you can ignore this email. Nothing else will be sent unless you asked for it.</p>'
+  + '<p style="margin:24px 0 0;padding-top:16px;border-top:1px solid #e3e8e7;color:#006565">' + SIGN + '<br><span style="color:#5c6767;font-size:14px">Replies to this email go to Alex.</span></p></div>';
+const mailText = 'Thank you, ' + safeName + '.\n\nHere is a copy of what you told me in the pleko needs check.\n\n'
+  + (ranked.length ? 'Your list, in your order:\n' + ranked.map((id, i) => (i + 1) + '. ' + area(id).short + ' (' + C.scale[scale[id]] + ')').join('\n') + '\n\n' : '')
+  + (okList.length ? 'No problem here: ' + okList.join(', ') + '.\n\n' : '')
+  + nextLine + (mode === 'pioneer' ? '' : '\nBook it here: https://pleko.es/v/en/needs-call/') + '\n\nIf you did not fill in this form, you can ignore this email. Nothing else will be sent unless you asked for it.\n\n' + SIGN + '\nReplies to this email go to Alex.';
+
 return out({
-  save: true, status: 200, response,
+  save: true, status: 200, response, email, mailSubject: 'Your pleko needs check, ' + safeName, mailHtml, mailText,
   notionBody: { parent: { database_id: '437dfc0d239581e289dcf39f93b1fd39' }, properties: props, children: nb.slice(0, 95) },
   pushTitle: 'New needs check: ' + name, pushMessage: (mode === 'pioneer' ? 'Pioneer partner survey' : 'Lead') + '. Top: ' + (top ? area(top).short : 'not sure yet') + '.'
 });
