@@ -121,7 +121,8 @@ window.PLEKO_NEEDS = {
   ],
   close: [
     { id: 'worth', type: 'text', sensitive: true, q: 'Imagine your work three months from now. Which one problem would you most like to have solved by then?',
-      note: 'For example: "I no longer spend my Sunday evenings on invoices."' },
+      note: 'For example: "I no longer spend my Sunday evenings on invoices."',
+      suggest: ['Less time on admin', 'Invoices sent and paid on time', 'Nothing forgotten or left too late', 'Faster replies to clients', 'My passwords and accounts safe', 'More clients finding me online', 'Knowing how to use AI in my work', 'More free time'] },
     { id: 'never', type: 'text', sensitive: true, q: 'Is there anything you never want to be automated?' },
     { id: 'when', leadOnly: true, type: 'one', q: 'When would you like to start?',
       options: [['now', 'Now'], ['1to3', 'In 1 to 3 months'], ['exploring', 'Just exploring']] },

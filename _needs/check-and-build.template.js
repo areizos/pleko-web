@@ -115,7 +115,7 @@ let check = '';
 if (['free', 'notsure'].includes(raw('ai_plan')) || ['noidea', 'on'].includes(raw('ai_train'))) check = 'Which AI plan you are on, and whether your chats are used for training (in your AI app: Settings, then Privacy).';
 else if (['sometimes', 'never'].includes(raw('mt_consent'))) check = 'Asking people before you record a meeting. It is the polite thing to do, and people trust you more for it.';
 if (check) blocks.push({ h: 'One thing to check on your side', p: check });
-blocks.push({ h: 'What happens next', p: mode === 'pioneer' ? 'Alex will bring this to your first session, so you start from here and not from zero.' : 'Alex reads this personally and will write to you at ' + email + '.' });
+blocks.push({ h: 'What happens next', p: mode === 'pioneer' ? 'Alex will reply within 24 hours and will bring these answers to your first session, so you start from here and not from zero.' : 'Alex reads this personally. The next step is a free 20-minute call to go through your answers together and agree where to start. If you do not book one, Alex will write to you at ' + email + '.' });
 const serious = secFirst || ranked.slice(0, 2).includes('passwords');
 const summary = { title: 'Thank you, ' + name + '. Here is what I heard.', blocks, sign: SIGN };
 if (!serious) summary.delight = DELIGHT;

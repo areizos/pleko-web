@@ -188,6 +188,24 @@
       ta.setAttribute('aria-label', q.q);
       card.appendChild(ta);
       card.appendChild(el('p', 'nc-small', 'No client names or private details, please.'));
+      if (q.suggest) {
+        var more = el('button', 'nc-link', '+ Or pick from a list'); more.type = 'button';
+        var chips = el('div', 'nc-chips'); chips.hidden = true;
+        q.suggest.forEach(function (t) {
+          var c = el('button', 'nc-pick', t); c.type = 'button';
+          var has = function () { return ta.value.indexOf(t) > -1; };
+          if (has()) c.classList.add('is-on');
+          c.addEventListener('click', function () {
+            if (has()) ta.value = ta.value.replace(t, '').replace(/(^[\s.]+)|(\s*\.\s*(?=\.))/g, '').replace(/\s{2,}/g, ' ').trim();
+            else ta.value = ((ta.value.trim() ? ta.value.trim().replace(/\.?$/, '. ') : '') + t).slice(0, TEXT_MAX);
+            c.classList.toggle('is-on', has());
+            ta.dispatchEvent(new Event('input', { bubbles: true }));
+          });
+          chips.appendChild(c);
+        });
+        more.addEventListener('click', function () { chips.hidden = !chips.hidden; more.textContent = chips.hidden ? '+ Or pick from a list' : 'Hide the list'; });
+        card.appendChild(more); card.appendChild(chips);
+      }
     } else {
       var box = el('div', 'nc-opts');
       q.options.forEach(function (o) {
@@ -278,8 +296,8 @@
       card.appendChild(el('h2', 'nc-h3', 'Your list, in your order'));
       var ol = el('ol', 'nc-rank-out');
       order.forEach(function (id, i) {
-        var li = el('li', S.scale[id] === 'hand' ? 'is-hand' : ''), n = el('span', 'nc-num', String(i + 1));
-        var t = el('span', 'nc-area', area(id).short), c = el('span', 'nc-chip', S.scale[id] === 'hand' ? 'I would like help' : 'This could be better');
+        var li = el('li', S.scale[id] === 'hand' ? 'is-hand' : ''), n = el('span', 'nc-s-num', String(i + 1));
+        var t = el('span', 'nc-s-area', area(id).short), c = el('span', 'nc-chip', S.scale[id] === 'hand' ? 'I would like help' : 'This could be better');
         li.appendChild(n); li.appendChild(t); li.appendChild(c); ol.appendChild(li);
       });
       card.appendChild(ol);
@@ -298,9 +316,18 @@
     card.appendChild(el('p', 'nc-sign', s.sign || ''));
     var acts = el('div', 'nc-acts'), pdf = el('button', 'btn btn--primary', 'Save as PDF');
     pdf.type = 'button'; pdf.addEventListener('click', function () { track('needs-pdf', { mode: MODE }); window.print(); });
+    if (MODE === 'lead') {
+      var call = el('a', 'btn btn--primary', 'Book a free 20-minute call'); call.href = '/en/#book'; call.target = '_blank'; call.rel = 'noopener';
+      call.addEventListener('click', function () { track('click-diagnostico', { location: 'needs-summary' }); });
+      acts.appendChild(call); pdf.className = 'btn nc-btn2';
+    }
     acts.appendChild(pdf);
     acts.appendChild(el('p', 'nc-small', 'Opens your print window. Choose "Save as PDF" there to keep a copy.'));
     card.appendChild(acts);
+    if (MODE === 'lead') {
+      var g = el('p', 'nc-small nc-guide'); g.innerHTML = 'While you wait: the free guide <a href="/en/7-loose-threads-guide/" target="_blank" rel="noopener">The 7 loose threads holding your business back</a>.';
+      card.appendChild(g);
+    }
     card.appendChild(el('p', 'nc-printfoot', 'pleko.es · Automation and AI, made to measure'));
     setTimeout(function () { var n = root.querySelector('.nc-nav'); if (n) n.remove(); }, 0);
   }
