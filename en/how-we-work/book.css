@@ -1,0 +1,63 @@
+/* "How we work" book: one idea per screen, a contents strip on top, Back / Next below.
+   The screens themselves are not in this repo: n8n serves them after the code check.
+   Sizes follow the pleko ruler (tokens from /style.css). */
+.bk-gate-hint{display:none;margin-top:var(--space-4);font-size:var(--text-2);color:var(--color-label);max-width:26rem}
+@media (max-width:640px){.bk-gate-hint{display:block}}
+.gate-denied{margin-top:var(--space-5);padding:var(--space-4) var(--space-5);border-left:4px solid var(--color-outline);background:#fff;border-radius:var(--radius-sm);max-width:26rem}
+.gate-denied h2{margin:0 0 var(--space-2)}
+.gate-form{display:grid;gap:var(--space-4);max-width:26rem;margin-top:var(--space-5)}
+.gate-form label{display:grid;gap:var(--space-1);font-weight:600}
+.gate-form input{font:inherit;padding:var(--space-3);border:1px solid var(--color-outline-variant);border-radius:var(--radius-sm);background:#fff}
+
+.bk{padding:var(--space-5) 0 var(--space-7)}
+.bk-lang{font-size:var(--text-2);color:var(--color-label);margin:0 0 var(--space-3);text-align:right}
+
+/* contents strip */
+.bk-strip{list-style:none;margin:0 0 var(--space-6);padding:0;display:flex;gap:var(--space-1);position:relative}
+.bk-strip li{flex:1;min-width:0}
+.bk-strip button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:var(--space-2);width:100%;padding:var(--space-2) 0;font:500 var(--text-1)/1.25 var(--font-sans);color:var(--color-label);position:relative}
+.bk-strip button::before{content:"";display:block;height:2px;border-radius:999px;background:var(--color-border);transition:background-color var(--enter)}
+.bk-strip .is-seen button::before{background:var(--color-primary)}
+.bk-strip button span{display:flex;align-items:center;gap:var(--space-1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bk-strip button i{flex:none;width:6px;height:6px;border-radius:50%;background:var(--color-outline-variant);transition:background-color var(--enter)}
+.bk-strip .is-seen button i{background:var(--color-primary)}
+.bk-strip .is-on button{color:var(--color-text)}
+.bk-strip .is-on button i{background:var(--color-signal)}
+.bk-strip button:hover{color:var(--color-primary)}
+.bk-strip button:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px;border-radius:var(--radius-sm)}
+@media (max-width:760px){.bk-strip button span b{display:none}.bk-strip button span{justify-content:center}}
+.bk-strip b{font-weight:500}
+
+/* one screen */
+.bk-s{display:grid;gap:var(--space-6);align-items:center;min-height:min(60vh,34rem)}
+.bk-s[hidden]{display:none}
+.bk-s.is-in{animation:bk-in var(--enter) ease both}
+@keyframes bk-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (min-width:900px){.bk-s{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-7)}}
+.bk-text{max-width:34rem}
+.bk-text .section-label{margin-bottom:var(--space-3)}
+.bk-text h1,.bk-text h2{margin:0 0 var(--space-4)}
+.bk-text p{font-size:var(--text-4);line-height:1.6;color:var(--color-text-muted);margin:0 0 var(--space-4)}
+.bk-text p:last-child{margin-bottom:0}
+.bk-teach{font-size:var(--text-3)!important;color:var(--color-primary)!important;border-left:2px solid var(--color-accent);padding-left:var(--space-3)}
+.bk-list{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-3)}
+.bk-list li{position:relative;padding-left:var(--space-5);font-size:var(--text-3);line-height:1.5;color:var(--color-text-muted)}
+.bk-list li::before{content:"";position:absolute;left:0;top:.6em;width:var(--space-3);height:2px;border-radius:999px;background:var(--color-primary)}
+.bk-art{min-width:0}
+.bk-thanks{font-family:var(--font-display);font-size:var(--text-5)!important;color:var(--color-text)!important}
+.bk-cta{margin-top:var(--space-5)}
+.bk-pioneer[hidden]{display:none}
+
+/* back / next */
+.bk-nav{display:flex;align-items:center;gap:var(--space-5);margin-top:var(--space-6);padding:var(--space-3) 0;border-top:1px solid var(--color-border);position:sticky;bottom:0;z-index:5;background:var(--color-background)}
+.bk-nav .btn{font-family:inherit;border:0;cursor:pointer}
+.bk-count{font-size:var(--text-2);color:var(--color-label);margin-right:auto}
+.bk-nav .btn[hidden]{display:none}
+.bk-nav .btn[disabled]{opacity:.4;pointer-events:none}
+
+/* the two stacks: screen 1 never snaps, screen 7 does */
+.bk-art .uni-cols{grid-template-columns:1fr;gap:var(--space-2)}
+.bk-art .uni-copy{display:flex;align-items:center;justify-content:center;gap:var(--space-3);flex-wrap:wrap}
+.bk-art .uni-pause{font:500 var(--text-2)/1 var(--font-sans);color:var(--color-label);background:none;border:1px solid var(--color-border);border-radius:999px;padding:var(--space-2) var(--space-3);cursor:pointer}
+.bk-art .capas{margin:0 auto}
+@media (prefers-reduced-motion:reduce){.bk-s.is-in{animation:none}}
