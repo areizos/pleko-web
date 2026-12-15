@@ -88,3 +88,4 @@
 .nc-btn2{font-family:var(--font-sans);background:#fff;color:var(--color-primary);border:1px solid var(--color-primary);cursor:pointer}
 .nc-guide{margin-top:var(--space-4)}
 @media print{.nc-guide{display:none}}
+.nc-check--guide{margin-top:0;padding:var(--space-3) var(--space-4);border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-accent-soft);color:var(--color-text)}

@@ -127,7 +127,7 @@
   }
   function emailStep(card) {
     field(card, 'And your email, ' + S.name + '?', 'email', S.email, 'email', function (v) { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v); }, function (v) { S.email = v.slice(0, 254); }, 'That email does not look right.');
-    card.appendChild(el('p', 'nc-small', 'So Alex can reply to you. No newsletter, no list.'));
+    card.appendChild(el('p', 'nc-small', 'So Alex can reply and send you a copy of your answers. No newsletter unless you ask for it.'));
   }
 
   function scaleStep(card, step) {
@@ -247,6 +247,16 @@
     card.appendChild(actions);
   }
 
+  /* Only when they ticked the guide box: the same Brevo form as the guide page. Brevo then asks them to confirm by email. */
+  var BREVO = 'https://f258b9a9.sibforms.com/serve/MUIFAGCl9IkteJfeWLw6WETxfW93x6PtaZgRnHRqnxj_ue0nr0ibhDpsfNodwLHZJedwRQdiHDqyE1jvfFmRM-BOj7V8vS4b3kQjHz8Pgbjb7FWjGgJVJHo4ro5s39n1YlEUAmpOrQg6A8Qtda28ftZp-jF_OR2yCPtpsl0QSX1eazibLRxzApT7NWj7vWm9eXS_aTp_uWVO17f0hg==';
+  function signup() {
+    try {
+      var fd = new FormData();
+      fd.append('EMAIL', S.email); fd.append('FIRSTNAME', S.name); fd.append('SEGMENTO', S.a.team && S.a.team !== 'solo' ? '2' : '1');
+      fd.append('consent', 'yes'); fd.append('email_address_check', ''); fd.append('locale', 'en');
+      fetch(BREVO, { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } }).then(function () { track('signup-guia', { lang: 'en', from: 'needs-check' }); }).catch(function () {});
+    } catch (e) {}
+  }
   function consent(card) {
     if (sent) return summary(card);
     card.appendChild(el('p', 'section-label', 'Last step'));
@@ -255,6 +265,10 @@
     var lab = el('label', 'nc-check'), cb = el('input'); cb.type = 'checkbox'; cb.checked = !!S.consent;
     var sp = el('span'); sp.innerHTML = 'I agree that pleko keeps these answers to prepare our conversation, as described in the <a href="/en/privacy/" target="_blank" rel="noopener">privacy policy</a>.';
     lab.appendChild(cb); lab.appendChild(sp); card.appendChild(lab);
+    var gl = el('label', 'nc-check nc-check--guide'), gb = el('input'); gb.type = 'checkbox'; gb.checked = !!S.guide;
+    var gs = el('span'); gs.innerHTML = '<strong>Also send me the free guide</strong> "The 7 loose threads holding your business back", and new articles about once a month. One click to unsubscribe.';
+    gb.addEventListener('change', function () { S.guide = gb.checked; save(); });
+    gl.appendChild(gb); gl.appendChild(gs); card.appendChild(gl);
     /* honeypot: people never see or fill this, bots do */
     var hp = el('input', 'nc-hp'); hp.type = 'text'; hp.name = 'website'; hp.tabIndex = -1; hp.autocomplete = 'off'; hp.setAttribute('aria-hidden', 'true');
     card.appendChild(hp);
@@ -264,12 +278,13 @@
       if (!cb.checked) { err.textContent = 'Please tick the box so I may keep your answers.'; return; }
       S.consent = true; save(); busy = true; b.disabled = true; b.textContent = 'Sending…'; err.textContent = '';
       var utm = {}; ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { try { var v = sessionStorage.getItem(k); if (v) utm[k] = v; } catch (e) {} });
-      var body = { v: D.version, id: S.id, mode: MODE, lang: 'en', name: S.name, email: S.email, scale: S.scale, rank: ranked(), answers: S.a, notes: S.notes, consent: true, website: hp.value, secs: Math.round((Date.now() - S.t0) / 1000), utm: utm };
+      var body = { v: D.version, id: S.id, mode: MODE, lang: 'en', name: S.name, email: S.email, scale: S.scale, rank: ranked(), answers: S.a, notes: S.notes, consent: true, guide: !!gb.checked, website: hp.value, secs: Math.round((Date.now() - S.t0) / 1000), utm: utm };
       fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
         .then(function (r) { if (r.status === 429) throw new Error('many'); if (!r.ok) throw new Error('no'); return r.json(); })
         .then(function (d) {
           if (!d || !d.ok) throw new Error('no');
-          sent = d; busy = false; track('needs-finish', { mode: MODE });
+          sent = d; sent.guide = !!gb.checked; busy = false; track('needs-finish', { mode: MODE });
+          if (gb.checked) signup();
           try { sessionStorage.removeItem(KEY); } catch (e) {}
           draw();
         })
@@ -325,7 +340,7 @@
     acts.appendChild(el('p', 'nc-small', 'Opens your print window. Choose "Save as PDF" there to keep a copy.'));
     card.appendChild(acts);
     if (MODE === 'lead') {
-      var g = el('p', 'nc-small nc-guide'); g.innerHTML = 'While you wait: the free guide <a href="/en/7-loose-threads-guide/" target="_blank" rel="noopener">The 7 loose threads holding your business back</a>.';
+      var g = el('p', 'nc-small nc-guide'); g.innerHTML = sent.guide ? 'The guide is on its way: please confirm your address in the email you receive.' : 'While you wait: the free guide <a href="/en/7-loose-threads-guide/" target="_blank" rel="noopener">The 7 loose threads holding your business back</a>.';
       card.appendChild(g);
     }
     card.appendChild(el('p', 'nc-printfoot', 'pleko.es · Automation and AI, made to measure'));
