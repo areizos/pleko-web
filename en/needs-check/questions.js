@@ -96,8 +96,9 @@ window.PLEKO_NEEDS = {
     { id: 'ai', title: 'My AI, set up around my business', short: 'My AI set-up',
       hint: 'An assistant that knows your business, so you stop explaining it every time.',
       questions: [
-        { id: 'ai_knows', key: true, type: 'one', q: 'Does your AI know your business?',
-          options: [['explain', 'No, I explain every time'], ['saved', 'I have saved instructions or a project'], ['none', "I don't use AI yet"]] },
+        { id: 'ai_knows', key: true, type: 'one', q: 'Have you set up your AI so it already knows your business?',
+          note: 'For example saved instructions, a project or custom settings in ChatGPT or Claude, so you don\'t explain who you are each time.',
+          options: [['explain', 'No, I explain it every time'], ['saved', 'Yes, with saved instructions or a project'], ['none', "I don't use AI yet"]] },
         { id: 'ai_which', type: 'many', q: 'Which AI do you use?',
           options: [['claude', 'Claude'], ['chatgpt', 'ChatGPT'], ['gemini', 'Gemini'], ['copilot', 'Copilot'], ['none', 'None yet']] },
         { id: 'ai_plan', sensitive: true, type: 'one', q: 'Which plan of your AI are you on?',
