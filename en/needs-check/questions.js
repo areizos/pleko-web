@@ -51,7 +51,7 @@ window.PLEKO_NEEDS = {
           options: [['deadlines', 'Deadlines'], ['followups', 'Follow-ups'], ['waiting', 'Clients left waiting'], ['ideas', 'Ideas I never get back to']] },
         { id: 'org_where', type: 'one', q: 'Where do your tasks live today?',
           options: [['head', 'In my head'], ['paper', 'On paper'], ['notes', 'A notes app'], ['tool', 'Notion or a similar tool'], ['email', 'My inbox']] },
-        { id: 'org_team', type: 'one', q: 'Do you work alone or with others?',
+        { id: 'org_team', type: 'one', showIf: { q: 'team', is: ['2to5', '6to20', '20plus'] }, q: 'Do you work alone or with others?',
           options: [['alone', 'Alone'], ['assistant', 'With an assistant'], ['team', 'In a team']] },
         { id: 'org_tried', type: 'one', q: 'Have you tried a tool that did not stick?',
           options: [['yes', 'Yes'], ['no', 'No']] }
@@ -128,7 +128,7 @@ window.PLEKO_NEEDS = {
   ],
   about: {
     what: { id: 'what', type: 'text', sensitive: true, q: 'In one line: what do you do, and who for?' },
-    team: { id: 'team', type: 'one', q: 'How many people work with you?',
+    team: { id: 'team', type: 'one', q: 'Do you work on your own, or with other people?',
       options: [['solo', 'Just me'], ['2to5', '2 to 5'], ['6to20', '6 to 20'], ['20plus', 'More than 20']] }
   },
   /* Asked of everyone in the short (pioneer partner) version. */
@@ -145,7 +145,7 @@ window.PLEKO_NEEDS = {
       options: [['written', 'In writing'], ['call', 'On a call'], ['voice', 'By voice note'], ['mix', 'A mix']] },
     { id: 'when', leadOnly: true, type: 'one', q: 'When would you like to sort this out?',
       options: [['now', 'Now'], ['1to3', 'In 1 to 3 months'], ['exploring', 'Just exploring']] },
-    { id: 'role', leadOnly: true, type: 'one', q: 'What is your part in the decision?',
+    { id: 'role', leadOnly: true, type: 'one', showIf: { q: 'team', is: ['2to5', '6to20', '20plus'] }, q: 'What is your part in the decision?',
       options: [['decide', 'I decide'], ['influence', 'I influence it'], ['research', "I'm looking into it for someone else"]] }
   ]
 };
