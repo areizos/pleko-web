@@ -99,3 +99,4 @@ body.bk-open .bk{padding-bottom:0}
 .bk-ans-out p.bk-ans-sent{font-size:var(--text-2)!important;color:var(--color-primary)!important;margin-top:var(--space-2)!important}
 .bk-ans-err{font-size:var(--text-2)!important;color:var(--color-text)!important;margin:var(--space-3) 0 0!important}
 .bk-ans-alt{font-size:var(--text-2)!important;margin-top:var(--space-3)!important}
+.bk-ans-out p.bk-ans-go{margin-top:var(--space-3)!important}
