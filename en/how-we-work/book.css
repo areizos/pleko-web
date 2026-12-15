@@ -68,4 +68,13 @@
 .bk-list--legal{gap:var(--space-3)}
 .bk-list--legal li{font-size:var(--text-2);line-height:1.5}
 .bk-list--legal b{display:block;font-size:var(--text-3);font-weight:600;color:var(--color-text)}
-@media (min-width:900px){.bk-s--legal{align-items:start}.bk-s--legal .bk-art{align-self:center}}
+@media (min-width:900px){
+  .bk-s--legal{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:start}
+  .bk-s--legal .bk-art{align-self:center}
+  .bk-s--legal .bk-list--legal b{display:inline;font-size:inherit}
+  .bk-s--legal .bk-text{max-width:none}
+}
+/* focused presentation: logo only, no menu; no footer once the book is open */
+.site-header .menu,.site-header .header-cta{display:none}
+body.bk-open .site-footer{display:none}
+body.bk-open .bk{padding-bottom:0}

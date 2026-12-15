@@ -41,8 +41,22 @@
     count.textContent = (n + 1) + ' / ' + screens.length;
     window.dispatchEvent(new Event('resize'));           // pictures measure themselves once they are visible
     if (!quiet) { window.scrollTo(0, 0); var h = screens[n].querySelector('h1,h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
+    fit(); setTimeout(fit, 600); setTimeout(fit, 1800);                          // again once the picture scripts have drawn
     ping(n);
   }
+  // No scrolling on laptops and tablets: if a screen is taller than the window, shrink its picture until it fits.
+  function fit() {
+    var s = screens[at], art = s && s.querySelector('.bk-art'); if (!art) return;
+    art.style.zoom = '';
+    if (window.innerWidth < 900) return;
+    for (var z = 1, i = 0; i < 8; i++) {
+      var over = document.documentElement.scrollHeight - window.innerHeight;
+      if (over <= 0 || z <= 0.55) break;
+      var h = art.getBoundingClientRect().height; if (!h) break;
+      z = Math.max(0.55, z * (h - over - 4) / h); art.style.zoom = z;
+    }
+  }
+  var fitT; window.addEventListener('resize', function (e) { if (e.isTrusted) { clearTimeout(fitT); fitT = setTimeout(fit, 150); } });
   function build(l) {
     lang = (l === 'es' && data.es) ? 'es' : 'en';
     body.innerHTML = data[lang];
@@ -91,7 +105,7 @@
       .then(function (d) {
         if (!d || !d.ok || !d.en) throw new Error('no');
         data = d; who = { email: email, code: code }; loaded = true;
-        document.getElementById('gate').hidden = true; book.hidden = false;
+        document.getElementById('gate').hidden = true; book.hidden = false; document.body.classList.add('bk-open');
         document.getElementById('lang-row').hidden = !d.es;
         build('en'); window.scrollTo(0, 0);
       })
