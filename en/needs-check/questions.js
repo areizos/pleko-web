@@ -120,7 +120,8 @@ window.PLEKO_NEEDS = {
     { ref: 'ai_which' }, { ref: 'ai_plan' }, { ref: 'ai_train' }
   ],
   close: [
-    { id: 'worth', type: 'text', sensitive: true, q: 'Which one problem, if it disappeared in the next three months, would make this worthwhile?' },
+    { id: 'worth', type: 'text', sensitive: true, q: 'Imagine your work three months from now. Which one problem would you most like to have solved by then?',
+      note: 'For example: "I no longer spend my Sunday evenings on invoices."' },
     { id: 'never', type: 'text', sensitive: true, q: 'Is there anything you never want to be automated?' },
     { id: 'when', leadOnly: true, type: 'one', q: 'When would you like to start?',
       options: [['now', 'Now'], ['1to3', 'In 1 to 3 months'], ['exploring', 'Just exploring']] },
