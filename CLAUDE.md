@@ -60,3 +60,10 @@ Static bilingual site (Spanish at `/`, English at `/en/`) on GitHub Pages.
 
 - Since 13 Dec 2026 the only Greek touches are the "πλέκω" card on the About page and a very pale, very large "πλέκω" watermark on the 404 page. The watermark is drawn by CSS only (`.not-found::before` in `style.css`), never typed into the page, so search engines and screen readers do not see it.
 - Alex rejected a kappa end mark on blog posts (13 Dec): Greek letters inside or next to reading text are distracting, and a lone "κ" is not the name. Never sign with a κ. Never add Greek letters to page text, titles or meta tags for decoration. The logo mark is the p with the dot, nothing else gets that dot.
+
+## Needs check (adaptive form)
+
+- Since 15 Dec 2026: `/en/needs-check/` is a hidden page (noindex, not in `sitemap.xml`, not linked). One question per screen; `?p=1` is the short version for pioneer partners. Shared via `/v/en/needs/` and `/v/en/welcome/`. English only until Alex approves the Spanish.
+- Every question lives in `en/needs-check/questions.js`. After changing it, run `node _needs/build-n8n.js` and paste the output into the "Check and build" step of the n8n flow "pleko needs check – save and summarise", then bump `questions.js?v=N`.
+- Privacy rules: ask for kinds of things, never content (no passwords, client names, amounts, health data). Only first name and email are required; sensitive questions carry "Prefer not to say". No AI in the flow: the summary is fixed text chosen by rules, signed "pleko ⚡ Alex's assistant (automatic message)".
+- Umami events: `needs-start`, `needs-area` (area + scale), `needs-finish`. Never answers.
