@@ -25,7 +25,7 @@ window.PLEKO_NEEDS = {
           options: [['all', 'Yes, on all of them'], ['some', 'On some'], ['notsure', 'Not sure'], ['no', 'No']] },
         { id: 'pw_share', sensitive: true, type: 'one', q: 'Do you share logins with anyone, like an assistant, an accountant or a partner?',
           options: [['never', 'Never'], ['sometimes', 'Sometimes'], ['yes', 'Yes']] },
-        { id: 'pw_share_how', sensitive: true, type: 'one', q: 'How do you share them?', showIf: { q: 'pw_share', is: ['sometimes', 'yes'] },
+        { id: 'pw_share_how', sensitive: true, type: 'one', q: 'How do you share those logins?', showIf: { q: 'pw_share', is: ['sometimes', 'yes'] },
           options: [['message', 'By message or email'], ['doc', 'In a shared document'], ['manager', 'Through a password manager'], ['spoken', 'I tell them in person']] },
         { id: 'pw_worry', sensitive: true, type: 'one', q: 'What worries you most?',
           options: [['locked', 'Losing access to my accounts'], ['breakin', 'Someone getting in'], ['trust', 'What my clients would think'], ['unknown', "I don't know where I stand"]] }
@@ -41,7 +41,7 @@ window.PLEKO_NEEDS = {
           options: [['email', 'By email'], ['photo', 'I take photos'], ['paper', 'On paper'], ['mixed', 'A mix']] },
         { id: 'inv_gestor', sensitive: true, type: 'one', q: 'Do you use a gestor (a tax and accounts adviser)?',
           options: [['gestor', 'Yes, a gestor'], ['abroad', 'An accountant abroad'], ['self', 'I do it myself'], ['notsure', 'Not sure yet']] },
-        { id: 'inv_gestor_how', sensitive: true, type: 'one', q: 'How do you pass things to them?', showIf: { q: 'inv_gestor', is: ['gestor', 'abroad'] },
+        { id: 'inv_gestor_how', sensitive: true, type: 'one', q: 'How do you pass invoices and receipts to your gestor or accountant?', showIf: { q: 'inv_gestor', is: ['gestor', 'abroad'] },
           options: [['email', 'By email'], ['portal', 'Their portal or app'], ['folder', 'A shared folder'], ['paper', 'On paper']] }
       ] },
     { id: 'organising', title: 'Organising my work and projects', short: 'Organising my work',
@@ -61,11 +61,11 @@ window.PLEKO_NEEDS = {
       questions: [
         { id: 'adm_jobs', key: true, type: 'many', q: 'Which jobs repeat the most?',
           options: [['copying', 'Copying data between tools'], ['emails', 'Writing the same emails'], ['bookings', 'Bookings and reminders'], ['forms', 'Moving form answers into a spreadsheet'], ['reports', 'Building reports'], ['onboarding', 'Setting up new clients']] },
-        { id: 'adm_hours', type: 'one', q: 'About how many hours a week do they take?',
+        { id: 'adm_hours', type: 'one', q: 'About how many hours a week do these repetitive jobs take you?',
           options: [['u2', 'Under 2'], ['2to5', '2 to 5'], ['5to10', '5 to 10'], ['o10', 'More than 10']] },
-        { id: 'adm_tools', type: 'many', q: 'Which tools are involved?',
+        { id: 'adm_tools', type: 'many', q: 'Which tools do those repetitive jobs happen in?',
           options: [['gmail', 'Gmail'], ['outlook', 'Outlook'], ['gsheets', 'Google Sheets'], ['excel', 'Excel'], ['notion', 'Notion'], ['holded', 'Holded'], ['whatsapp', 'WhatsApp'], ['other', 'Something else']] },
-        { id: 'adm_same', type: 'one', q: 'Is it the same steps every time?',
+        { id: 'adm_same', type: 'one', q: 'Are those jobs the same steps every time?',
           options: [['yes', 'Yes'], ['mostly', 'Mostly'], ['depends', 'It depends']] }
       ] },
     { id: 'found', title: 'Being found online', short: 'Being found online',
@@ -88,7 +88,7 @@ window.PLEKO_NEEDS = {
           options: [['summary', 'A summary'], ['tasks', 'A task list'], ['followup', 'A follow-up email draft'], ['filed', 'Notes filed where I can find them']] },
         { id: 'mt_count', type: 'one', q: 'How many meetings or calls a week?',
           options: [['0to2', '0 to 2'], ['3to8', '3 to 8'], ['9plus', '9 or more']] },
-        { id: 'mt_after', type: 'one', q: 'What happens afterwards today?',
+        { id: 'mt_after', type: 'one', q: 'What happens after a meeting today?',
           options: [['hand', 'I write notes by hand'], ['record', 'I record it'], ['nothing', 'Nothing']] },
         { id: 'mt_consent', sensitive: true, type: 'one', q: 'Do you ask people before recording?',
           options: [['always', 'Always'], ['sometimes', 'Sometimes'], ['never', 'Never'], ['norecord', "I don't record"]] }
@@ -100,11 +100,11 @@ window.PLEKO_NEEDS = {
           options: [['explain', 'No, I explain every time'], ['saved', 'I have saved instructions or a project'], ['none', "I don't use AI yet"]] },
         { id: 'ai_which', type: 'many', q: 'Which AI do you use?',
           options: [['claude', 'Claude'], ['chatgpt', 'ChatGPT'], ['gemini', 'Gemini'], ['copilot', 'Copilot'], ['none', 'None yet']] },
-        { id: 'ai_plan', sensitive: true, type: 'one', q: 'Which plan are you on?',
+        { id: 'ai_plan', sensitive: true, type: 'one', q: 'Which plan of your AI are you on?',
           options: [['free', 'Free'], ['paid', 'Paid'], ['notsure', 'Not sure']] },
         { id: 'ai_train', sensitive: true, type: 'one', q: 'Do you know if your chats are used to train it?',
           options: [['off', 'Yes, I switched it off'], ['on', 'Yes, and it is on'], ['noidea', 'No idea']] },
-        { id: 'ai_want', type: 'many', q: 'What should it know about you?', note: 'Kinds of things only.',
+        { id: 'ai_want', type: 'many', q: 'What should your AI know about you?', note: 'Kinds of things only.',
           options: [['style', 'My writing style'], ['services', 'My services and prices'], ['clients', 'How I handle clients'], ['templates', 'My templates']] }
       ] },
     { id: 'messages', title: 'Answering the same client messages', short: 'Client messages',
@@ -112,9 +112,9 @@ window.PLEKO_NEEDS = {
       questions: [
         { id: 'msg_share', key: true, type: 'one', q: 'How many of your messages are the same few questions?',
           options: [['few', 'A few'], ['half', 'About half'], ['most', 'Most of them']] },
-        { id: 'msg_where', type: 'many', q: 'Where do they arrive?',
+        { id: 'msg_where', type: 'many', q: 'Where do those repeated questions arrive?',
           options: [['email', 'Email'], ['whatsapp', 'WhatsApp'], ['instagram', 'Instagram'], ['webform', 'A form on my website']] },
-        { id: 'msg_count', type: 'one', q: 'About how many a week?',
+        { id: 'msg_count', type: 'one', q: 'About how many client messages do you get a week?',
           options: [['u10', 'Under 10'], ['10to50', '10 to 50'], ['o50', 'More than 50']] }
       ] }
   ],
