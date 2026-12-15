@@ -127,3 +127,15 @@
   .nc-input{font-size:var(--text-5);padding:var(--space-4) var(--space-5)}
 }
 @media print{.nc-page{min-height:0}}
+
+/* Opening screen: what we will do, then what I need to know. */
+.nc-head .lead + .lead{margin-top:var(--space-3)}
+.nc-need-h{font-size:var(--text-4);line-height:1.5;color:var(--color-text);font-weight:600;margin:0 0 var(--space-3)}
+.nc-need{list-style:none;counter-reset:n;margin:0 0 var(--space-4);padding:0;display:grid;gap:var(--space-2)}
+.nc-need li{counter-increment:n;display:flex;align-items:center;gap:var(--space-3);padding:var(--space-3) var(--space-4);border:1px solid var(--color-border);border-radius:var(--radius-md);background:#fff;font-size:var(--text-4);font-weight:600;line-height:1.25}
+.nc-need li::before{content:counter(n);flex:none;width:var(--space-6);height:var(--space-6);border-radius:50%;display:grid;place-items:center;background:var(--color-accent-soft);color:var(--color-primary);font-family:var(--font-display)}
+.nc-k-intro .nc-body .btn--primary{margin-top:var(--space-3)}
+.nc-promise--small{margin:var(--space-5) 0 0;gap:var(--space-2)}
+.nc-promise.nc-promise--small li{font-size:var(--text-2)}
+@media (min-width:1080px){.nc-need-h{font-size:var(--text-5)}.nc-need li{font-size:var(--text-5)}}
+.nc-head .nc-h1{margin-bottom:var(--space-5)}
