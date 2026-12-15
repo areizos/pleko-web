@@ -1,0 +1,282 @@
+/* pleko needs check: one question per screen, each answer decides what comes next.
+   Questions live in questions.js. Answers are sent once, at the end, to n8n,
+   which stores them in Notion and sends back the summary shown on the last screen.
+   ?p=1 switches to the short version for pioneer partners. */
+(function () {
+  'use strict';
+  var ENDPOINT = 'https://n8n-t5ly.srv2030958.hstgr.cloud/webhook/needs-check';
+  var D = window.PLEKO_NEEDS, root = document.getElementById('nc');
+  if (!D || !root) return;
+  var MODE = /[?&]p=1(&|$)/.test(location.search) ? 'pioneer' : 'lead';
+  var KEY = 'pleko-needs-' + MODE, NOTE_MAX = 300, TEXT_MAX = 300;
+  var QUIET = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var fresh = { id: uid(), t0: Date.now(), at: 0, name: '', email: '', scale: {}, rank: null, a: {}, notes: {}, consent: false };
+  var S = load() || fresh;
+  var sent = null, busy = false;
+
+  function uid() { return 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
+  function load() { try { var s = JSON.parse(sessionStorage.getItem(KEY)); return s && s.id ? s : null; } catch (e) { return null; } }
+  function save() { try { sessionStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  function track(name, data) { try { if (window.umami) window.umami.track(name, data || {}); } catch (e) {} }
+
+  /* ---------- which questions, in which order ---------- */
+  var QMAP = {};
+  D.areas.forEach(function (ar) { ar.questions.forEach(function (q) { q.area = ar.id; QMAP[q.id] = q; }); });
+  function area(id) { for (var i = 0; i < D.areas.length; i++) if (D.areas[i].id === id) return D.areas[i]; }
+  function open() { return D.areas.filter(function (ar) { return S.scale[ar.id] === 'hand' || S.scale[ar.id] === 'smoother'; }).map(function (ar) { return ar.id; }); }
+  function ranked() {
+    var o = open(), r = (S.rank || []).filter(function (id) { return o.indexOf(id) > -1; });
+    var rest = o.filter(function (id) { return r.indexOf(id) < 0; });
+    rest.sort(function (x, y) { return (S.scale[x] === 'hand' ? 0 : 1) - (S.scale[y] === 'hand' ? 0 : 1); });
+    return r.concat(rest);
+  }
+  function shown(q) { if (!q.showIf) return true; var v = S.a[q.showIf.q]; return q.showIf.is.indexOf(v) > -1; }
+  function followUps() {
+    var out = [], order = ranked(), full = order.filter(function (id) { return S.scale[id] === 'hand'; }).slice(0, 3);
+    order.forEach(function (id) {
+      var qs = area(id).questions, isFull = full.indexOf(id) > -1;
+      if (MODE === 'pioneer') { if (isFull) qs = qs.filter(function (q) { return q.key; }); else return; }
+      else if (!isFull) qs = qs.filter(function (q) { return q.key; });
+      qs.forEach(function (q) { out.push(q); });
+    });
+    return out;
+  }
+  function steps() {
+    var st = [{ kind: 'intro' }, { kind: 'name' }, { kind: 'email' }, { kind: 'q', q: D.about.what }];
+    if (MODE === 'lead') st.push({ kind: 'q', q: D.about.team });
+    D.areas.forEach(function (ar) { st.push({ kind: 'scale', area: ar }); });
+    var o = open(), seen = {};
+    if (o.length > 1) st.push({ kind: 'rank' });
+    function add(q) { if (!seen[q.id] && shown(q)) { seen[q.id] = 1; st.push({ kind: 'q', q: q }); } }
+    if (o.length) followUps().forEach(add); else D.notSure.forEach(add);
+    if (MODE === 'pioneer') D.pioneer.forEach(function (p) { add(p.ref ? QMAP[p.ref] : p); });
+    D.close.forEach(function (q) { if (!(q.leadOnly && MODE !== 'lead')) add(q); });
+    st.push({ kind: 'consent' });
+    return st;
+  }
+
+  /* ---------- drawing ---------- */
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function btn(label, cls, fn) { var b = el('button', cls, label); b.type = 'button'; b.addEventListener('click', fn); return b; }
+  function go(n) { S.at = Math.max(0, n); save(); draw(); }
+  function next() { go(S.at + 1); }
+
+  function draw() {
+    var st = steps();
+    if (S.at >= st.length) S.at = st.length - 1;
+    var step = st[S.at];
+    root.innerHTML = '';
+    var bar = el('div', 'nc-bar'); bar.setAttribute('role', 'progressbar'); bar.setAttribute('aria-label', 'Progress');
+    var pct = Math.round((S.at / (st.length - 1)) * 100);
+    bar.setAttribute('aria-valuemin', '0'); bar.setAttribute('aria-valuemax', '100'); bar.setAttribute('aria-valuenow', String(pct));
+    var fill = el('span'); fill.style.width = pct + '%'; bar.appendChild(fill);
+    if (step.kind !== 'intro') root.appendChild(bar);
+    var card = el('div', 'nc-card' + (QUIET ? '' : ' nc-in'));
+    root.appendChild(card);
+    ({ intro: intro, name: nameStep, email: emailStep, q: question, scale: scaleStep, rank: rankStep, consent: consent })[step.kind](card, step);
+    if (step.kind !== 'intro') {
+      var nav = el('div', 'nc-nav');
+      nav.appendChild(btn('Back', 'nc-link', function () { go(S.at - 1); }));
+      if (step.kind === 'q' || step.kind === 'scale' || step.kind === 'rank') nav.appendChild(btn('Skip', 'nc-link', next));
+      root.appendChild(nav);
+    }
+    var h = card.querySelector('h1, h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+    window.scrollTo(0, 0);
+  }
+
+  function intro(card) {
+    var h = el('h1', 'nc-h1');
+    h.innerHTML = MODE === 'pioneer' ? 'Before we start, <em class="voice">where would a hand help?</em>' : 'Where would <em class="voice">a hand</em> help most?';
+    card.appendChild(el('p', 'section-label', MODE === 'pioneer' ? 'Welcome' : 'Needs check'));
+    card.appendChild(h);
+    card.appendChild(el('p', 'lead', 'About five minutes. One question at a time, and each answer decides what I ask next. At the end you get a short summary of what I heard.'));
+    var ul = el('ul', 'nc-promise');
+    ['Only your first name and email are required. Skip anything else.',
+     'No passwords, no client names, nothing private. I ask how you work, never what is in it.',
+     'Your answers go to Alex and nobody else.'].forEach(function (t) { ul.appendChild(el('li', null, t)); });
+    card.appendChild(ul);
+    card.appendChild(btn(S.at === 0 && (S.name || Object.keys(S.scale).length) ? 'Carry on' : 'Start', 'btn btn--primary', function () {
+      if (!S.started) { S.started = 1; track('needs-start', { mode: MODE }); }
+      next();
+    }));
+    var p = el('p', 'nc-small'); p.innerHTML = 'How your data is handled: <a href="/en/privacy/" target="_blank" rel="noopener">privacy policy</a>.';
+    card.appendChild(p);
+  }
+
+  function field(card, title, type, value, auto, check, store, errText) {
+    card.appendChild(el('h2', 'nc-q', title));
+    var form = el('form', 'nc-form'); form.noValidate = true;
+    var input = el('input', 'nc-input'); input.type = type; input.value = value; input.autocomplete = auto; input.maxLength = 120;
+    input.setAttribute('aria-label', title);
+    var err = el('p', 'nc-err'); err.setAttribute('role', 'alert');
+    form.appendChild(input); form.appendChild(err);
+    var b = el('button', 'btn btn--primary', 'Next'); b.type = 'submit'; form.appendChild(b);
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = input.value.trim();
+      if (!check(v)) { err.textContent = errText; input.focus(); return; }
+      store(v); next();
+    });
+    card.appendChild(form);
+    setTimeout(function () { input.focus(); }, 0);
+  }
+  function nameStep(card) {
+    field(card, 'First, what is your first name?', 'text', S.name, 'given-name', function (v) { return v.length > 0; }, function (v) { S.name = v.slice(0, 60); }, 'Please add your first name.');
+  }
+  function emailStep(card) {
+    field(card, 'And your email, ' + S.name + '?', 'email', S.email, 'email', function (v) { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v); }, function (v) { S.email = v.slice(0, 254); }, 'That email does not look right.');
+    card.appendChild(el('p', 'nc-small', 'So Alex can reply to you. No newsletter, no list.'));
+  }
+
+  function scaleStep(card, step) {
+    var ar = step.area, n = D.areas.indexOf(ar) + 1;
+    card.appendChild(el('p', 'section-label', n + ' of ' + D.areas.length + ' · How is this going for you?'));
+    card.appendChild(el('h2', 'nc-q', ar.title));
+    card.appendChild(el('p', 'nc-hint', ar.hint));
+    var box = el('div', 'nc-opts nc-opts--scale');
+    D.scale.forEach(function (sc) {
+      var b = btn(sc.label, 'nc-opt' + (S.scale[ar.id] === sc.id ? ' is-on' : ''), function () {
+        S.scale[ar.id] = sc.id; track('needs-area', { area: ar.id, scale: sc.id }); next();
+      });
+      b.setAttribute('aria-pressed', S.scale[ar.id] === sc.id ? 'true' : 'false');
+      box.appendChild(b);
+    });
+    card.appendChild(box);
+  }
+
+  function rankStep(card) {
+    var order = (S.rank || []).filter(function (id) { return open().indexOf(id) > -1; });
+    card.appendChild(el('p', 'section-label', 'Your order'));
+    card.appendChild(el('h2', 'nc-q', 'Which matters most? Tap them in order.'));
+    card.appendChild(el('p', 'nc-hint', 'Tap the most important first, then the next, until all are numbered. Tap again to undo.'));
+    var box = el('div', 'nc-opts');
+    function paint() {
+      box.innerHTML = '';
+      open().forEach(function (id) {
+        var pos = order.indexOf(id), b = btn('', 'nc-opt nc-opt--rank' + (pos > -1 ? ' is-on' : ''), function () {
+          if (pos > -1) order.splice(pos, 1); else order.push(id);
+          S.rank = order.slice(); save(); paint();
+        });
+        b.appendChild(el('span', 'nc-num', pos > -1 ? String(pos + 1) : ''));
+        b.appendChild(el('span', null, area(id).short));
+        b.setAttribute('aria-label', area(id).short + (pos > -1 ? ', number ' + (pos + 1) : ', not ranked yet'));
+        box.appendChild(b);
+      });
+    }
+    paint();
+    card.appendChild(box);
+    card.appendChild(btn('Next', 'btn btn--primary', function () { S.rank = order.slice(); next(); }));
+  }
+
+  function question(card, step) {
+    var q = step.q, ar = q.area ? area(q.area) : null, cur = S.a[q.id], noteOpen = !!S.notes[q.id];
+    if (ar) card.appendChild(el('p', 'section-label', ar.short));
+    card.appendChild(el('h2', 'nc-q', q.q));
+    var hint = q.note || (ar && ar.note) || (q.type === 'many' ? 'Tick all that fit.' : '');
+    if (hint) card.appendChild(el('p', 'nc-hint', hint));
+    var nextBtn = btn('Next', 'btn btn--primary', function () { commit(); next(); });
+    var ta = null, noteTa = null;
+    function commit() {
+      if (ta) { var v = ta.value.trim().slice(0, TEXT_MAX); if (v) S.a[q.id] = v; else if (S.a[q.id] !== 'pnts') delete S.a[q.id]; }
+      if (noteTa) { var n = noteTa.value.trim().slice(0, NOTE_MAX); if (n) S.notes[q.id] = n; else delete S.notes[q.id]; }
+      save();
+    }
+    if (q.type === 'text') {
+      ta = el('textarea', 'nc-input nc-area'); ta.maxLength = TEXT_MAX; ta.rows = 3; ta.value = (cur && cur !== 'pnts') ? cur : '';
+      ta.setAttribute('aria-label', q.q);
+      card.appendChild(ta);
+      card.appendChild(el('p', 'nc-small', 'No client names or private details, please.'));
+    } else {
+      var box = el('div', 'nc-opts');
+      q.options.forEach(function (o) {
+        var on = q.type === 'many' ? (Array.isArray(cur) && cur.indexOf(o[0]) > -1) : cur === o[0];
+        var b = btn(o[1], 'nc-opt' + (on ? ' is-on' : ''), function () {
+          if (q.type === 'many') {
+            var arr = Array.isArray(S.a[q.id]) ? S.a[q.id].slice() : [], i = arr.indexOf(o[0]);
+            if (i > -1) arr.splice(i, 1); else arr.push(o[0]);
+            if (arr.length) S.a[q.id] = arr; else delete S.a[q.id];
+            b.classList.toggle('is-on'); b.setAttribute('aria-pressed', b.classList.contains('is-on') ? 'true' : 'false'); save();
+          } else {
+            S.a[q.id] = o[0]; commit();
+            if (noteOpen) { Array.prototype.forEach.call(box.children, function (c) { c.classList.remove('is-on'); c.setAttribute('aria-pressed', 'false'); }); b.classList.add('is-on'); b.setAttribute('aria-pressed', 'true'); }
+            else next();
+          }
+        });
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        box.appendChild(b);
+      });
+      card.appendChild(box);
+    }
+    /* optional note on every question */
+    var noteWrap = el('div', 'nc-note');
+    function openNote() {
+      noteOpen = true; noteWrap.innerHTML = '';
+      noteTa = el('textarea', 'nc-input nc-area'); noteTa.maxLength = NOTE_MAX; noteTa.rows = 2; noteTa.value = S.notes[q.id] || '';
+      noteTa.setAttribute('aria-label', 'Your note');
+      noteWrap.appendChild(noteTa);
+      noteWrap.appendChild(el('p', 'nc-small', 'No client names or private details, please.'));
+      if (!nextBtn.parentNode) actions.insertBefore(nextBtn, actions.firstChild);
+    }
+    var actions = el('div', 'nc-actions');
+    if (q.type !== 'one' || noteOpen) actions.appendChild(nextBtn);
+    if (q.sensitive) actions.appendChild(btn('Prefer not to say', 'btn nc-ghost', function () { S.a[q.id] = 'pnts'; delete S.notes[q.id]; ta = null; noteTa = null; save(); next(); }));
+    if (q.type !== 'text') {
+      if (noteOpen) openNote(); else noteWrap.appendChild(btn('+ Add a note', 'nc-link', function () { openNote(); noteTa.focus(); }));
+      card.appendChild(noteWrap);
+    }
+    card.appendChild(actions);
+  }
+
+  function consent(card) {
+    if (sent) return summary(card);
+    card.appendChild(el('p', 'section-label', 'Last step'));
+    card.appendChild(el('h2', 'nc-q', 'Ready to send, ' + S.name + '?'));
+    card.appendChild(el('p', 'nc-hint', 'You can still go back and change anything.'));
+    var lab = el('label', 'nc-check'), cb = el('input'); cb.type = 'checkbox'; cb.checked = !!S.consent;
+    var sp = el('span'); sp.innerHTML = 'I agree that pleko keeps these answers to prepare our conversation, as described in the <a href="/en/privacy/" target="_blank" rel="noopener">privacy policy</a>.';
+    lab.appendChild(cb); lab.appendChild(sp); card.appendChild(lab);
+    /* honeypot: people never see or fill this, bots do */
+    var hp = el('input', 'nc-hp'); hp.type = 'text'; hp.name = 'website'; hp.tabIndex = -1; hp.autocomplete = 'off'; hp.setAttribute('aria-hidden', 'true');
+    card.appendChild(hp);
+    var err = el('p', 'nc-err'); err.setAttribute('role', 'alert');
+    var b = btn('Send my answers', 'btn btn--primary', function () {
+      if (busy) return;
+      if (!cb.checked) { err.textContent = 'Please tick the box so I may keep your answers.'; return; }
+      S.consent = true; save(); busy = true; b.disabled = true; b.textContent = 'Sending…'; err.textContent = '';
+      var utm = {}; ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { try { var v = sessionStorage.getItem(k); if (v) utm[k] = v; } catch (e) {} });
+      var body = { v: D.version, id: S.id, mode: MODE, lang: 'en', name: S.name, email: S.email, scale: S.scale, rank: ranked(), answers: S.a, notes: S.notes, consent: true, website: hp.value, secs: Math.round((Date.now() - S.t0) / 1000), utm: utm };
+      fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+        .then(function (r) { if (r.status === 429) throw new Error('many'); if (!r.ok) throw new Error('no'); return r.json(); })
+        .then(function (d) {
+          if (!d || !d.ok) throw new Error('no');
+          sent = d; busy = false; track('needs-finish', { mode: MODE });
+          try { sessionStorage.removeItem(KEY); } catch (e) {}
+          draw();
+        })
+        .catch(function (e) {
+          busy = false; b.disabled = false; b.textContent = 'Try again';
+          err.textContent = e.message === 'many' ? 'Too many answers arrived at once. Your answers are safe on this screen: please try again in an hour.' : 'That did not go through. Your answers are still here: please try again, or write to hello@pleko.es.';
+        });
+    });
+    card.appendChild(err); card.appendChild(b);
+  }
+
+  function summary(card) {
+    var s = sent.summary || {};
+    root.querySelector('.nc-bar span').style.width = '100%';
+    card.appendChild(el('p', 'section-label', 'Sent'));
+    card.appendChild(el('h2', 'nc-q', s.title || 'Thank you.'));
+    (s.blocks || []).forEach(function (bl) {
+      card.appendChild(el('h3', 'nc-h3', bl.h));
+      if (bl.items) { var ul = el('ul', 'nc-list'); bl.items.forEach(function (t) { ul.appendChild(el('li', null, t)); }); card.appendChild(ul); }
+      if (bl.p) card.appendChild(el('p', 'nc-p', bl.p));
+    });
+    if (s.delight) card.appendChild(el('p', 'nc-p', s.delight));
+    card.appendChild(el('p', 'nc-sign', s.sign || ''));
+    var nav = root.querySelector('.nc-nav'); if (nav) nav.remove();
+    setTimeout(function () { var n = root.querySelector('.nc-nav'); if (n) n.remove(); }, 0);
+  }
+
+  draw();
+})();
