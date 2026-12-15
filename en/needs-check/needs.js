@@ -83,6 +83,16 @@
       if (step.kind === 'q' || step.kind === 'scale' || step.kind === 'rank') nav.appendChild(btn('Skip', 'nc-link', next));
       root.appendChild(nav);
     }
+    /* Two parts, so wide screens can put the question on the left and the answers on the right. */
+    if (!card.classList.contains('nc-sum')) {
+      var head = el('div', 'nc-head'), body = el('div', 'nc-body'), kids = [].slice.call(card.childNodes), inHead = true;
+      kids.forEach(function (k) {
+        if (inHead && !(k.matches && k.matches('.section-label, h1, h2, .lead, .nc-hint'))) inHead = false;
+        (inHead ? head : body).appendChild(k);
+      });
+      card.appendChild(head); card.appendChild(body); card.classList.add('nc-split');
+      root.className = 'nc-k-' + step.kind;
+    } else root.className = 'nc-k-sum';
     var h = card.querySelector('h1, h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
     window.scrollTo(0, 0);
   }
