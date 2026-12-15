@@ -101,7 +101,7 @@ const secFirst = flags.some((f) => f.startsWith('Shares logins') || f.startsWith
 // Summary for the person.
 const top = ranked[0] || null;
 const low = (t) => t.charAt(0).toLowerCase() + t.slice(1);
-const feel = { hand: 'you would like help', smoother: 'this could be better' };
+const feel = { hand: 'you need help with this', smoother: 'it works, but it costs you time' };
 const heard = ranked.slice(0, 2).map((id) => {
   const a = area(id), k = a.questions.find((q) => q.key), r = k && A[k.id];
   return a.short + ': ' + feel[scale[id]] + (r && r.raw !== 'pnts' && id !== 'passwords' ? ' (' + r.text.toLowerCase() + ')' : '') + '.';
@@ -150,7 +150,7 @@ for (const id of ranked.concat(C.areas.map((a) => a.id).filter((id) => !ranked.i
 }
 const others = C.extra.filter((q) => !done[q.id] && (A[q.id] || note(q.id))).map(line);
 if (others.length) nb.push(P('About them and how they work\n' + others.join('\n')));
-nb.push(H('Summary they saw'));
+nb.push(H('Summary notes'));
 for (const bl of blocks) nb.push(P(bl.h + ': ' + (bl.items ? bl.items.join(' ') : bl.p)));
 nb.push(P(SIGN));
 
@@ -190,14 +190,14 @@ const mailHtml = '<div style="font-family:Arial,Helvetica,sans-serif;font-size:1
   + '<p style="font-size:20px;color:#006565;margin:0 0 16px"><strong>Thank you, ' + esc(safeName) + '.</strong></p>'
   + '<p style="margin:0 0 16px">Here is a copy of what you told me in the pleko needs check.</p>'
   + (ranked.length ? '<p style="margin:0 0 4px;font-size:12px;letter-spacing:0.05em;text-transform:uppercase;color:#5c6767">Your list, in your order</p><table cellpadding="0" cellspacing="0" style="border-collapse:collapse;width:100%;margin:0 0 16px">' + rows + '</table>' : '<p style="margin:0 0 16px">You told me that nothing is urgent right now, which is a good place to start.</p>')
-  + (okList.length ? '<p style="margin:0 0 16px;color:#3e4949">Already working well: ' + esc(okList.join(', ')) + '.</p>' : '')
+  + (okList.length ? '<p style="margin:0 0 16px;color:#3e4949">No problem here: ' + esc(okList.join(', ')) + '.</p>' : '')
   + '<p style="margin:0 0 16px">' + nextLine + '</p>'
   + (mode === 'pioneer' ? '' : '<p style="margin:0 0 24px"><a href="https://pleko.es/v/en/needs-call/" style="display:inline-block;background:#006565;color:#ffffff;text-decoration:none;padding:12px 24px;border-radius:999px;font-weight:bold">Book a free 20-minute call</a></p>')
   + '<p style="margin:0 0 16px;color:#3e4949">If you did not fill in this form, you can ignore this email. Nothing else will be sent unless you asked for it.</p>'
   + '<p style="margin:24px 0 0;padding-top:16px;border-top:1px solid #e3e8e7;color:#006565">' + SIGN + '<br><span style="color:#5c6767;font-size:14px">Replies to this email go to Alex.</span></p></div>';
 const mailText = 'Thank you, ' + safeName + '.\n\nHere is a copy of what you told me in the pleko needs check.\n\n'
   + (ranked.length ? 'Your list, in your order:\n' + ranked.map((id, i) => (i + 1) + '. ' + area(id).short + ' (' + C.scale[scale[id]] + ')').join('\n') + '\n\n' : '')
-  + (okList.length ? 'Already working well: ' + okList.join(', ') + '.\n\n' : '')
+  + (okList.length ? 'No problem here: ' + okList.join(', ') + '.\n\n' : '')
   + nextLine + (mode === 'pioneer' ? '' : '\nBook it here: https://pleko.es/v/en/needs-call/') + '\n\nIf you did not fill in this form, you can ignore this email. Nothing else will be sent unless you asked for it.\n\n' + SIGN + '\nReplies to this email go to Alex.';
 
 return out({

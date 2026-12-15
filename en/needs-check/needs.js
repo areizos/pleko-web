@@ -312,12 +312,12 @@
       var ol = el('ol', 'nc-rank-out');
       order.forEach(function (id, i) {
         var li = el('li', S.scale[id] === 'hand' ? 'is-hand' : ''), n = el('span', 'nc-s-num', String(i + 1));
-        var t = el('span', 'nc-s-area', area(id).short), c = el('span', 'nc-chip', S.scale[id] === 'hand' ? 'I would like help' : 'This could be better');
+        var t = el('span', 'nc-s-area', area(id).short), c = el('span', 'nc-chip', S.scale[id] === 'hand' ? 'I need help with this' : 'It works, but it costs me time');
         li.appendChild(n); li.appendChild(t); li.appendChild(c); ol.appendChild(li);
       });
       card.appendChild(ol);
       var ok = D.areas.filter(function (a) { return S.scale[a.id] === 'sorted'; }).map(function (a) { return a.short; });
-      if (ok.length) card.appendChild(el('p', 'nc-small', 'Already working well: ' + ok.join(', ') + '.'));
+      if (ok.length) card.appendChild(el('p', 'nc-small', 'No problem here: ' + ok.join(', ') + '.'));
     }
     /* One next step, nothing generic. The longer notes stay in Alex's brief. */
     var nx = el('section', 'nc-box nc-box--first');
