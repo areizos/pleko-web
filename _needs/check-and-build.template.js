@@ -157,16 +157,26 @@ nb.push(P(SIGN));
 const utm = body.utm && typeof body.utm === 'object' ? body.utm : {};
 const source = ['utm_source', 'utm_medium', 'utm_campaign'].map((k) => clean(utm[k], 60)).filter(Boolean).join(' / ');
 const shorts = (lvl) => C.areas.filter((a) => scale[a.id] === lvl).map((a) => a.short);
+const RT = (s) => ({ rich_text: s ? T(s) : [] });
+const props = {
+  'Name': { title: T((name + ' · ' + day).slice(0, 100)) },
+  'Email': { email },
+  'Version': { select: { name: mode } },
+  'Status': { select: { name: 'New' } },
+  'Submitted': { date: { start: day } },
+  'Top area': { select: { name: top ? area(top).short : 'Not sure yet' } },
+  'Ranked order': RT(ranked.map((id, i) => (i + 1) + '. ' + area(id).short).join('  ')),
+  'Love a hand': { multi_select: shorts('hand').map((n) => ({ name: n })) },
+  'Could be smoother': { multi_select: shorts('smoother').map((n) => ({ name: n })) },
+  'Flags': RT(flags.join('; ')),
+  'Suggested first step': RT(firstStep),
+  'What they do': RT(A.what && A.what.raw !== 'pnts' ? A.what.text : ''),
+  'Source': RT(source)
+};
+if (A.team) props['Team'] = { select: { name: A.team.text } };
+if (A.when) props['When'] = { select: { name: A.when.text } };
 return out({
   save: true, status: 200, response,
-  title: (name + ' · ' + day).slice(0, 100), email, mode, day,
-  topArea: top ? area(top).short : 'Not sure yet',
-  rankedText: ranked.map((id, i) => (i + 1) + '. ' + area(id).short).join('  ').slice(0, 1900),
-  hand: shorts('hand'), smoother: shorts('smoother'),
-  flags: flags.join('; ').slice(0, 1900), firstStep: firstStep.slice(0, 1900),
-  what: A.what && A.what.raw !== 'pnts' ? A.what.text : '',
-  team: A.team ? A.team.text : '', when: A.when ? A.when.text : '',
-  source: source.slice(0, 200),
-  blocksJson: JSON.stringify(nb.slice(0, 95)),
+  notionBody: { parent: { database_id: '437dfc0d239581e289dcf39f93b1fd39' }, properties: props, children: nb.slice(0, 95) },
   pushTitle: 'New needs check: ' + name, pushMessage: (mode === 'pioneer' ? 'Pioneer partner survey' : 'Lead') + '. Top: ' + (top ? area(top).short : 'not sure yet') + '.'
 });
