@@ -69,7 +69,7 @@
 .bk-list--legal li{font-size:var(--text-2);line-height:1.5}
 .bk-list--legal b{display:block;font-size:var(--text-3);font-weight:600;color:var(--color-text)}
 @media (min-width:900px){
-  .bk-s--legal{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:start}
+  .bk-s--legal{grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:var(--space-6);align-items:start}
   .bk-s--legal .bk-art{align-self:center}
   .bk-s--legal .bk-text{max-width:none}
 }
@@ -77,3 +77,9 @@
 .site-header .menu,.site-header .header-cta{display:none}
 body.bk-open .site-footer{display:none}
 body.bk-open .bk{padding-bottom:0}
+/* security screen: six small numbered cards instead of a bullet list */
+.bk-cards{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-2);counter-reset:bk}
+.bk-cards li{counter-increment:bk;position:relative;background:#fff;border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-3) var(--space-3) var(--space-3) calc(var(--space-6) + var(--space-2));font-size:var(--text-2);line-height:1.5;color:var(--color-text-muted)}
+.bk-cards li::before{content:"0" counter(bk);position:absolute;left:var(--space-3);top:var(--space-3);font:600 var(--text-1)/1.5 var(--font-mono);letter-spacing:.08em;color:var(--color-primary)}
+.bk-cards b{display:block;margin-bottom:var(--space-1);font-family:var(--font-display);font-size:var(--text-3);font-weight:600;line-height:1.25;color:var(--color-text)}
+@media (min-width:700px){.bk-cards{grid-template-columns:1fr 1fr}}
