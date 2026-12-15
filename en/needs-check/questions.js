@@ -81,16 +81,16 @@ window.PLEKO_NEEDS = {
           options: [['yes', 'Yes'], ['no', 'No'], ['notsure', 'Not sure']] }
       ] },
     { id: 'meetings', title: 'Meeting notes and follow-ups', short: 'Meeting notes',
-      hint: 'What happens after a call or a meeting.',
-      note: 'Tell me the type of meeting, never what is said in it.',
+      hint: 'What happens after your calls and meetings with clients or your team.',
+      note: 'This is about your own meetings and calls, with your clients or your team. Never tell me what was said in them.',
       questions: [
-        { id: 'mt_help', key: true, type: 'many', q: 'What would help after a meeting?',
+        { id: 'mt_help', key: true, type: 'many', q: 'After a meeting with a client or your team, what would help you most?',
           options: [['summary', 'A summary'], ['tasks', 'A task list'], ['followup', 'A follow-up email draft'], ['filed', 'Notes filed where I can find them']] },
-        { id: 'mt_count', type: 'one', q: 'How many meetings or calls a week?',
+        { id: 'mt_count', type: 'one', q: 'How many client or team meetings and calls do you have a week?',
           options: [['0to2', '0 to 2'], ['3to8', '3 to 8'], ['9plus', '9 or more']] },
-        { id: 'mt_after', type: 'one', q: 'What happens after a meeting today?',
+        { id: 'mt_after', type: 'one', q: 'What do you do after one of those meetings today?',
           options: [['hand', 'I write notes by hand'], ['record', 'I record it'], ['nothing', 'Nothing']] },
-        { id: 'mt_consent', sensitive: true, type: 'one', q: 'Do you ask people before recording?',
+        { id: 'mt_consent', sensitive: true, type: 'one', q: 'Do you ask people before recording a meeting?',
           options: [['always', 'Always'], ['sometimes', 'Sometimes'], ['never', 'Never'], ['norecord', "I don't record"]] }
       ] },
     { id: 'ai', title: 'My AI, set up around my business', short: 'My AI set-up',
