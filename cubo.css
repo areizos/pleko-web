@@ -1,0 +1,48 @@
+/* Fold-up cube: a flat cross of six cards folds into a cube, then three orange nodes run across it (6 s loop; several nodes = Alex's ask, 15 Dec 2026). */
+.cubo{--S:120px;margin:0 auto;width:min(100%,460px);font-family:"Source Sans 3",system-ui,sans-serif}
+.cubo-scene{height:calc(var(--S)*3.5);perspective:1400px;display:grid;place-items:center}
+.cubo-box{position:relative;width:var(--S);height:var(--S);transform-style:preserve-3d;transform:translate(calc(var(--S)*-.5),calc(var(--S)*-.2)) rotateX(58deg) rotateZ(-38deg);transition:transform 1.6s cubic-bezier(.2,.7,.2,1) 4.6s}
+.cubo.in .cubo-box{transform:translate(0,calc(var(--S)*.62)) rotateX(58deg) rotateZ(-38deg)}
+.cubo-f{position:absolute;left:0;top:0;width:var(--S);height:var(--S);box-sizing:border-box;transform-style:preserve-3d;background:rgba(255,255,255,.94);border:1px solid #bdc9c8;border-radius:6px;transition:transform 1.1s cubic-bezier(.2,.7,.2,1);
+  background-image:linear-gradient(#e1f5ee,#e1f5ee),linear-gradient(to right,transparent calc(33.33% - .5px),#dfe7e5 0,#dfe7e5 calc(33.33% + .5px),transparent 0,transparent calc(66.66% - .5px),#dfe7e5 0,#dfe7e5 calc(66.66% + .5px),transparent 0),linear-gradient(to bottom,transparent calc(33.33% - .5px),#dfe7e5 0,#dfe7e5 calc(33.33% + .5px),transparent 0,transparent calc(66.66% - .5px),#dfe7e5 0,#dfe7e5 calc(66.66% + .5px),transparent 0);
+  background-size:33.33% 33.33%,100% 100%,100% 100%;background-repeat:no-repeat;background-position:var(--cx,0) var(--cy,0),0 0,0 0}
+.cubo-f.base{background-color:#e9f2f0}
+.cubo-f.r{left:100%;transform-origin:left center;--cx:100%;--cy:50%}
+.cubo-f.l{left:-100%;transform-origin:right center;--cx:0;--cy:100%}
+.cubo-f.u{top:-100%;transform-origin:center bottom;--cx:50%;--cy:0}
+.cubo-f.d{top:100%;transform-origin:center top;--cx:50%;--cy:50%}
+.cubo-f.lid{top:100%;transform-origin:center top;--cx:100%;--cy:100%}
+.cubo.in .cubo-f.r{transform:rotateY(-90deg);transition-delay:.6s}
+.cubo.in .cubo-f.l{transform:rotateY(90deg);transition-delay:1.4s}
+.cubo.in .cubo-f.u{transform:rotateX(-90deg);transition-delay:2.2s}
+.cubo.in .cubo-f.d{transform:rotateX(90deg);transition-delay:3s}
+.cubo.in .cubo-f.lid{transform:rotateX(90deg);transition-delay:3.8s}
+/* small teal blocks = the pieces of the tool */
+.cubo-f i{position:absolute;width:20%;height:6%;border-radius:999px;background:#006565;opacity:.85;left:var(--x);top:var(--y)}
+.cubo-f i.m{background:#8ff6d0;width:14%}
+/* the node: one orange dot, running around the four walls at mid height */
+.cubo-n{position:absolute;width:8px;height:8px;margin:-4px;border-radius:50%;background:#cc5500;box-shadow:0 0 0 4px rgba(204,85,0,.16);opacity:0}
+.cubo.live .cubo-n{animation:var(--run) 6s linear infinite}
+.cubo-n{--h:50%;--k:50%}
+.cubo-n.b{--h:16.67%;--k:83.33%;animation-delay:-2s!important}
+.cubo-n.c{--h:83.33%;--k:16.67%;animation-delay:-4s!important}
+.cubo-f.l>.cubo-n{--run:cubo-l}.cubo-f.d>.cubo-n{--run:cubo-d}.cubo-f.lid>.cubo-n{--run:cubo-lid}
+@keyframes cubo-l{0%{left:var(--h);top:0;opacity:1}25%{left:var(--h);top:100%;opacity:1}25.01%,100%{left:var(--h);top:100%;opacity:0}}
+@keyframes cubo-d{0%,24.99%{left:0;top:var(--h);opacity:0}25%{left:0;top:var(--h);opacity:1}37.5%{left:var(--k);top:var(--h);opacity:1}50%{left:var(--k);top:100%;opacity:1}50.01%,100%{left:var(--k);top:100%;opacity:0}}
+@keyframes cubo-lid{0%,49.99%{left:var(--k);top:0;opacity:0}50%{left:var(--k);top:0;opacity:1}75%{left:var(--k);top:100%;opacity:1}75.01%,100%{left:var(--k);top:100%;opacity:0}}
+/* lid lights up as the node passes underneath: a slow mint breath, same 6 s beat */
+.cubo.live .cubo-f.lid{animation:cubo-glow 6s ease-in-out infinite}
+@keyframes cubo-glow{0%,100%{background-color:rgba(255,255,255,.94)}50%{background-color:#e1f5ee}}
+.cubo-sum{display:flex;align-items:center;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.cubo-cap{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #e3e8e7;border-radius:12px;padding:8px 16px;font-size:14px;color:#1b1c1c;box-shadow:0 8px 24px -12px rgba(0,60,60,.25)}
+.cubo-cap .od{width:6px;height:6px;border-radius:50%;background:#cc5500;opacity:.25;transition:opacity .4s}
+.cubo.live .cubo-cap .od{opacity:1}
+.cubo-btn{font:500 14px/1 "Source Sans 3",system-ui,sans-serif;color:#5c6767;background:none;border:1px solid #e3e8e7;border-radius:999px;padding:8px 12px;cursor:pointer}
+.cubo.paused *{animation-play-state:paused!important}
+@media (max-width:520px){.cubo{--S:96px}}
+@media (prefers-reduced-motion:reduce){
+  .cubo-box,.cubo-f{transition:none!important}
+  .cubo.live .cubo-n,.cubo.live .cubo-f.lid{animation:none}
+  .cubo-f.l>.cubo-n{opacity:1;top:50%;left:var(--h)}
+  .cubo-btn{display:none}
+}
