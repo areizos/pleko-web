@@ -297,7 +297,7 @@
   }
 
   function summary(card) {
-    var s = sent.summary || {}, order = ranked(), blocks = s.blocks || [];
+    var s = sent.summary || {}, order = ranked();
     root.querySelector('.nc-bar span').style.width = '100%';
     card.classList.add('nc-sum');
     var d = new Date(), months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -319,14 +319,12 @@
       var ok = D.areas.filter(function (a) { return S.scale[a.id] === 'sorted'; }).map(function (a) { return a.short; });
       if (ok.length) card.appendChild(el('p', 'nc-small', 'Already working well: ' + ok.join(', ') + '.'));
     }
-    blocks.forEach(function (bl) {
-      if (bl.h === 'What I heard' && order.length) return;
-      var box = el('section', 'nc-box' + (bl.h === 'What we will look at first' ? ' nc-box--first' : ''));
-      box.appendChild(el('h2', 'nc-h3', bl.h));
-      if (bl.items) { var ul = el('ul', 'nc-list'); bl.items.forEach(function (t) { ul.appendChild(el('li', null, t)); }); box.appendChild(ul); }
-      if (bl.p) box.appendChild(el('p', 'nc-p', bl.p));
-      card.appendChild(box);
-    });
+    /* One next step, nothing generic. The longer notes stay in Alex's brief. */
+    var nx = el('section', 'nc-box nc-box--first');
+    nx.appendChild(el('h2', 'nc-h3', 'What happens next'));
+    nx.appendChild(el('p', 'nc-p', MODE === 'pioneer' ? 'Alex will reply within 24 hours and will bring these answers to your first session.' : 'The next step is a free 20-minute call with Alex, to go through your answers together and agree where to start.'));
+    nx.appendChild(el('p', 'nc-small', 'A copy of this page is on its way to ' + (S.email || 'your email') + '.'));
+    card.appendChild(nx);
     if (s.delight) card.appendChild(el('p', 'nc-p nc-delight', s.delight));
     card.appendChild(el('p', 'nc-sign', s.sign || ''));
     var acts = el('div', 'nc-acts'), pdf = el('button', 'btn btn--primary', 'Save as PDF');
