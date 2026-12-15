@@ -10,7 +10,8 @@ window.PLEKO_NEEDS = {
   scale: [
     { id: 'sorted', label: 'No problem here' },
     { id: 'smoother', label: 'It works, but it costs me time' },
-    { id: 'hand', label: 'I need help with this' }
+    { id: 'hand', label: 'I need help with this' },
+    { id: 'problem', label: 'This is a real problem' }
   ],
   /* `key: true` marks the most telling question of an area: it is the only one
      asked when the answer was "Could be smoother", and in the short version. */
@@ -59,8 +60,8 @@ window.PLEKO_NEEDS = {
     { id: 'found', title: 'Being easy to find online', short: 'Being found online',
       hint: 'How you appear on Google and in AI answers.',
       questions: [
-        { id: 'fnd_want', key: true, type: 'one', q: 'What is most important to you here?',
-          options: [['clients', 'More clients from Google'], ['professional', 'A more professional image'], ['know', 'To understand how I appear today']] },
+        { id: 'fnd_want', key: true, type: 'one', q: 'When people search for you or your services online, what do you want most?',
+          options: [['clients', 'More new clients find me'], ['professional', 'I look more professional'], ['know', 'First, I want to know how I appear today']] },
         { id: 'fnd_site', type: 'one', q: 'Do you have a website?',
           options: [['yes', 'Yes'], ['platform', 'Only a profile on a platform'], ['no', 'No']] },
         { id: 'fnd_from', type: 'many', q: 'Where do your new clients come from today?',

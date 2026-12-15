@@ -24,16 +24,17 @@
   var QMAP = {};
   D.areas.forEach(function (ar) { ar.questions.forEach(function (q) { q.area = ar.id; QMAP[q.id] = q; }); });
   function area(id) { for (var i = 0; i < D.areas.length; i++) if (D.areas[i].id === id) return D.areas[i]; }
-  function open() { return D.areas.filter(function (ar) { return S.scale[ar.id] === 'hand' || S.scale[ar.id] === 'smoother'; }).map(function (ar) { return ar.id; }); }
+  var W = { problem: 3, hand: 2, smoother: 1 };
+  function open() { return D.areas.filter(function (ar) { return W[S.scale[ar.id]] > 0; }).map(function (ar) { return ar.id; }); }
   function ranked() {
     var o = open(), r = (S.rank || []).filter(function (id) { return o.indexOf(id) > -1; });
     var rest = o.filter(function (id) { return r.indexOf(id) < 0; });
-    rest.sort(function (x, y) { return (S.scale[x] === 'hand' ? 0 : 1) - (S.scale[y] === 'hand' ? 0 : 1); });
+    rest.sort(function (x, y) { return W[S.scale[y]] - W[S.scale[x]]; });
     return r.concat(rest);
   }
   function shown(q) { if (!q.showIf) return true; var v = S.a[q.showIf.q]; return q.showIf.is.indexOf(v) > -1; }
   function followUps() {
-    var out = [], order = ranked(), full = order.filter(function (id) { return S.scale[id] === 'hand'; }).slice(0, 3);
+    var out = [], order = ranked(), full = order.filter(function (id) { return W[S.scale[id]] >= 2; }).slice(0, 3);
     order.forEach(function (id) {
       var qs = area(id).questions, isFull = full.indexOf(id) > -1;
       if (MODE === 'pioneer') { if (isFull) qs = qs.filter(function (q) { return q.key; }); else return; }
@@ -311,8 +312,8 @@
       card.appendChild(el('h2', 'nc-h3', 'Your list, in your order'));
       var ol = el('ol', 'nc-rank-out');
       order.forEach(function (id, i) {
-        var li = el('li', S.scale[id] === 'hand' ? 'is-hand' : ''), n = el('span', 'nc-s-num', String(i + 1));
-        var t = el('span', 'nc-s-area', area(id).short), c = el('span', 'nc-chip', S.scale[id] === 'hand' ? 'I need help with this' : 'It works, but it costs me time');
+        var li = el('li', W[S.scale[id]] >= 2 ? 'is-hand' : ''), n = el('span', 'nc-s-num', String(i + 1));
+        var t = el('span', 'nc-s-area', area(id).short), c = el('span', 'nc-chip', (D.scale.filter(function (o) { return o.id === S.scale[id]; })[0] || {}).label || '');
         li.appendChild(n); li.appendChild(t); li.appendChild(c); ol.appendChild(li);
       });
       card.appendChild(ol);

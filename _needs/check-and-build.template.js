@@ -62,9 +62,10 @@ const ansIn = body.answers && typeof body.answers === 'object' ? body.answers : 
 const notesIn = body.notes && typeof body.notes === 'object' ? body.notes : {};
 const scale = {};
 for (const a of C.areas) if (C.scale[scaleIn[a.id]]) scale[a.id] = scaleIn[a.id];
-const open = C.areas.filter((a) => scale[a.id] === 'hand' || scale[a.id] === 'smoother').map((a) => a.id);
+const W = { problem: 3, hand: 2, smoother: 1 };
+const open = C.areas.filter((a) => W[scale[a.id]] > 0).map((a) => a.id);
 const rankIn = Array.isArray(body.rank) ? body.rank.filter((id, i, arr) => open.includes(id) && arr.indexOf(id) === i) : [];
-const rest = open.filter((id) => !rankIn.includes(id)).sort((x, y) => (scale[x] === 'hand' ? 0 : 1) - (scale[y] === 'hand' ? 0 : 1));
+const rest = open.filter((id) => !rankIn.includes(id)).sort((x, y) => W[scale[y]] - W[scale[x]]);
 const ranked = rankIn.concat(rest);
 const area = (id) => C.areas.find((a) => a.id === id);
 const read = (q) => {
@@ -101,7 +102,7 @@ const secFirst = flags.some((f) => f.startsWith('Shares logins') || f.startsWith
 // Summary for the person.
 const top = ranked[0] || null;
 const low = (t) => t.charAt(0).toLowerCase() + t.slice(1);
-const feel = { hand: 'you need help with this', smoother: 'it works, but it costs you time' };
+const feel = { problem: 'this is a real problem', hand: 'you need help with this', smoother: 'it works, but it costs you time' };
 const heard = ranked.slice(0, 2).map((id) => {
   const a = area(id), k = a.questions.find((q) => q.key), r = k && A[k.id];
   return a.short + ': ' + feel[scale[id]] + (r && r.raw !== 'pnts' && id !== 'passwords' ? ' (' + r.text.toLowerCase() + ')' : '') + '.';
@@ -131,10 +132,12 @@ const nb = [H('Prep brief')];
 nb.push(P('Version: ' + mode + '. Filled in ' + Math.round(Number(body.secs || 0) / 60) + ' min. Suggested first step: ' + firstStep));
 nb.push(H('Their order'));
 if (ranked.length) ranked.forEach((id, i) => nb.push(B((i + 1) + '. ' + area(id).short + ' (' + C.scale[scale[id]] + ')')));
-else nb.push(P('Everything marked "Sorted" or skipped.'));
+else nb.push(P('Everything marked "No problem here" or skipped.'));
+const strong = ranked.slice().sort((x, y) => W[scale[y]] - W[scale[x]]);
+if (strong.length > 1) nb.push(P('By strength: ' + strong.map((id) => area(id).short + ' (' + C.scale[scale[id]] + ')').join(' > ') + '.'));
 const sortedList = C.areas.filter((a) => scale[a.id] === 'sorted').map((a) => a.short);
 const skipped = C.areas.filter((a) => !scale[a.id]).map((a) => a.short);
-if (sortedList.length) nb.push(P('Sorted: ' + sortedList.join(', ') + '.'));
+if (sortedList.length) nb.push(P('No problem here: ' + sortedList.join(', ') + '.'));
 if (skipped.length) nb.push(P('Not rated: ' + skipped.join(', ') + '.'));
 nb.push(H('Flags'));
 if (flags.length) flags.forEach((f) => nb.push(B(f))); else nb.push(P('None.'));
@@ -165,8 +168,8 @@ const props = {
   'Status': { select: { name: 'New' } },
   'Submitted': { date: { start: day } },
   'Top area': { select: { name: top ? area(top).short : 'Not sure yet' } },
-  'Ranked order': RT(ranked.map((id, i) => (i + 1) + '. ' + area(id).short).join('  ')),
-  'Love a hand': { multi_select: shorts('hand').map((n) => ({ name: n })) },
+  'Ranked order': RT(ranked.map((id, i) => (i + 1) + '. ' + area(id).short + ' (' + C.scale[scale[id]] + ')').join('  ')),
+  'Love a hand': { multi_select: shorts('problem').concat(shorts('hand')).map((n) => ({ name: n })) },
   'Could be smoother': { multi_select: shorts('smoother').map((n) => ({ name: n })) },
   'Flags': RT(flags.join('; ')),
   'Suggested first step': RT(firstStep),
