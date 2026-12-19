@@ -234,6 +234,22 @@
     });
   });
 
+  // Booking links (hero and menu bar, 20 Dec 2026) open the calendar
+  // straight away instead of scrolling to the booking section. If the
+  // calendar has not appeared after 3 seconds (blocked or offline), the
+  // link does its old job and scrolls down to the booking section.
+  document.querySelectorAll('a[data-cal-link][href^="#"]').forEach(function (link) {
+    link.addEventListener('click', function (event) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      loadCal();
+      var target = link.getAttribute('href');
+      window.setTimeout(function () {
+        if (!document.querySelector('cal-modal-box')) window.location.hash = target;
+      }, 3000);
+    });
+  });
+
   if (hasIO && contact) {
     var nearContact = new IntersectionObserver(function (entries) {
       if (entries[0].isIntersecting) { loadCal(); nearContact.disconnect(); }
