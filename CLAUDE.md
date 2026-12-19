@@ -75,6 +75,6 @@ Static bilingual site (Spanish at `/`, English at `/en/`) on GitHub Pages.
 - No "not X, it's Y" sentences ("The hard part isn't…, it's…"). Say the thing directly. At most one per page.
 - No lists of exactly three (cards, benefits, FAQs) unless the real content is three. Vary section shapes: a page may not repeat "numbered label + h2 + card row" more than twice.
 - No AI landing-page verbs: unlock, elevate, streamline, seamless, supercharge, leverage, empower; ES potencia, desbloquea, eleva, sin fisuras, impulsa.
-- Em dashes: none in running copy, only in section labels ("02 — Qué monto").
+- Em dashes: none in running copy. Section labels carry no numbers ("¿Te suena?", not "01 — ¿Te suena?").
 - One standout motion per page; anything else holds still until hovered.
 - Every new page needs one thing only pleko would have: a real number, a real screenshot (`.frame--window`) or a real example. Nothing that could sit on any consultant's site.
