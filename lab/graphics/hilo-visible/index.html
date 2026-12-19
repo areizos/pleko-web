@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="robots" content="noindex, nofollow"/><title>pleko lab · visible craft</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4"/>
+<link rel="stylesheet" href="/style.css?v=75"/>
+<style>
+body{padding:var(--space-6) var(--space-5) var(--space-7)}
+.r{max-width:68rem;margin:0 auto}
+.r h1{font-family:var(--font-display);font-size:var(--text-7);line-height:1.1;margin:0 0 var(--space-4)}
+.r h2{font-family:var(--font-display);font-size:var(--text-6);line-height:1.25;margin:var(--space-7) 0 var(--space-2)}
+.r>p{max-width:42rem;color:var(--color-text-muted);margin:0 0 var(--space-4)}
+.r code{font-family:var(--font-mono);font-size:var(--text-2)}
+.tag{font-size:var(--text-1);text-transform:uppercase;letter-spacing:.08em;color:var(--color-label)}
+
+/* THE RUNNING STITCH: one dashed teal thread, round ends, one orange stitch at the far end */
+.st{--stitch:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='4'%3E%3Cpath d='M2 2H10' stroke='%23006565' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  position:relative;height:var(--space-1);margin:var(--space-5) 0;background:var(--stitch) repeat-x 0 50%}
+.st::after{content:"";position:absolute;right:0;top:50%;width:var(--space-2);height:var(--space-2);margin-top:calc(var(--space-1) * -1);border-radius:50%;background:var(--color-signal)}
+.st--b{--stitch:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='4'%3E%3Cpath d='M2 2H14M20 2H21' stroke='%23006565' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")}
+.st--c{--stitch:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='4'%3E%3Cpath d='M2 2H6' stroke='%236e7979' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-5)}
+.opt{background:var(--color-surface);border-radius:var(--radius-lg);padding:var(--space-5)}
+.opt h3{margin:0 0 var(--space-2);font-size:var(--text-4)}
+.opt p{margin:var(--space-2) 0 0;color:var(--color-text-muted);font-size:var(--text-2)}
+
+/* underline for the voice phrase */
+.h1x{font-family:var(--font-display);font-size:clamp(2rem,5vw,3.5rem);line-height:1.1;margin:var(--space-5) 0;max-width:40rem}
+.h1x em{font-style:italic;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='4'%3E%3Cpath d='M2 2H10' stroke='%23006565' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x 0 100%;padding-bottom:var(--space-2)}
+
+/* a stitched card edge */
+.sew{position:relative;background:var(--color-background);border-radius:var(--radius-lg);padding:var(--space-5)}
+.sew::before{content:"";position:absolute;inset:var(--space-2);border:2px dashed var(--color-primary);border-radius:var(--radius-md);opacity:.45;pointer-events:none}
+
+/* steps drawn as one thread */
+.steps{display:block;list-style:none;margin:var(--space-5) 0;padding:0 0 0 var(--space-5);position:relative}
+.steps::before{content:"";position:absolute;left:var(--space-1);top:var(--space-2);bottom:var(--space-2);border-left:2px dashed var(--color-primary);opacity:.6}
+.steps li{display:block;position:relative;padding:0 0 var(--space-4) var(--space-3);font-size:var(--text-3)}
+.steps li::before{content:"";position:absolute;left:calc(var(--space-5) * -1 + 0px);top:.45em;width:var(--space-2);height:var(--space-2);margin-left:calc(var(--space-1) * -0.5);border-radius:50%;background:var(--color-background);border:2px solid var(--color-primary)}
+.steps li:last-child::before{background:var(--color-signal);border-color:var(--color-signal)}
+
+/* THE CARE LABEL */
+.labels{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:var(--space-6);align-items:start}
+.care{background:var(--color-background);border-radius:var(--radius-sm);padding:var(--space-6) var(--space-6) var(--space-5);position:relative;box-shadow:0 0 0 1px var(--color-border)}
+.care::before{content:"";position:absolute;inset:var(--space-3);border:2px dashed var(--color-primary);border-radius:var(--radius-sm);opacity:.5;pointer-events:none}
+.care h3{font-family:var(--font-display);font-size:var(--text-6);line-height:1.25;margin:var(--space-2) 0 var(--space-4)}
+.care h3 em{font-style:italic}
+.care dl{margin:0;display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:var(--space-3) var(--space-4);font-size:var(--text-2);line-height:1.5}
+.care dt{font-size:var(--text-1);text-transform:uppercase;letter-spacing:.08em;color:var(--color-label);padding-top:.2em}
+.care dd{margin:0}
+.care .made{margin-top:var(--space-5);padding-top:var(--space-3);border-top:2px dashed var(--color-outline-variant);display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);font-size:var(--text-1);text-transform:uppercase;letter-spacing:.08em;color:var(--color-label)}
+.dot{display:inline-block;width:var(--space-2);height:var(--space-2);border-radius:50%;background:var(--color-signal);margin-right:var(--space-2)}
+.strip{background:var(--color-primary);color:var(--color-background);border-radius:var(--radius-sm);padding:var(--space-5) var(--space-4);position:relative;font-size:var(--text-2);line-height:1.5}
+.strip::before{content:"";position:absolute;inset:var(--space-2);border:2px dashed var(--color-accent);border-radius:var(--radius-sm);opacity:.5;pointer-events:none}
+.strip b{display:block;font-family:var(--font-display);font-size:var(--text-5);font-weight:600;margin-bottom:var(--space-3)}
+.strip p{margin:0 0 var(--space-3)}
+.strip .tag{color:var(--color-accent)}
+.note{color:var(--color-label);font-size:var(--text-2);margin-top:var(--space-3)}
+.ph{background:var(--color-surface-alt);border-radius:var(--radius-md);aspect-ratio:4/3;display:grid;place-items:center;color:var(--color-label);font-size:var(--text-2);text-align:center;padding:var(--space-4)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-5)}
+
+@keyframes draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.draw path{stroke-dasharray:100;animation:draw 1.2s ease-out both}
+@media (prefers-reduced-motion:reduce){.draw path{animation:none}}
+@media(max-width:800px){.opts,.labels,.two{grid-template-columns:1fr}.care{padding:var(--space-5) var(--space-4)}.care dl{grid-template-columns:1fr;gap:var(--space-1)}.care dd{margin-bottom:var(--space-3)}}
+</style></head><body><div class="r">
+<p class="section-label">pleko lab · essence B · visible craft</p>
+<h1>The running stitch and the care label</h1>
+<p>Examples only, nothing is on the live site. The idea: pleko's work shows its threads. The stitch is the one device that repeats everywhere. The care label is a real thing that comes with every build. Names, tools and dates in the label are invented.</p>
+
+<h2>1. The running stitch</h2>
+<p>A dashed teal thread with round ends. One orange dot at the far end of a line, never more. Three weights to choose from:</p>
+<div class="opts">
+<div class="opt"><h3>A. Even stitch</h3><div class="st"></div><p>Calmest. Reads as thread straight away.</p></div>
+<div class="opt"><h3>B. Long, long, short</h3><div class="st st--b"></div><p>More hand-sewn. A little busier.</p></div>
+<div class="opt"><h3>C. Fine grey stitch</h3><div class="st st--c"></div><p>For quiet dividers inside cards.</p></div>
+</div>
+
+<h2>2. Where it appears</h2>
+<p class="tag">Under the one italic phrase in a headline</p>
+<div class="h1x">Automation, <em>built so you can see how it works.</em></div>
+<p class="tag">As a card edge (frames, the care label, price cards)</p>
+<div class="sew" style="max-width:28rem"><strong>Diagnóstico</strong><br>One session, a written plan, yours to keep.</div>
+<p class="tag" style="margin-top:var(--space-5)">As the steps line (How I work)</p>
+<ul class="steps" style="max-width:28rem">
+<li>A 20 minute call</li><li>The diagnostic</li><li>The build</li><li>I teach you to look after it</li></ul>
+<p class="tag">Drawn once when a section appears (one-off, stops under reduced motion)</p>
+<svg class="draw" viewBox="0 0 400 8" width="100%" height="8" style="max-width:28rem;display:block"><path d="M2 4H398" stroke="#006565" stroke-width="2" stroke-linecap="round" fill="none" pathLength="100" stroke-dasharray="100"/></svg>
+
+<h2>3. The care label</h2>
+<p>A one page handover that closes every build, designed like the label sewn into a garment. Left: the paper version (also works as a PDF). Right: the narrow teal strip version, for a Notion page header, a sticker or a small card inside a box. The example is an invented build.</p>
+<div class="labels">
+<div class="care">
+<p class="tag">Care instructions · Cuidados</p>
+<h3>Your enquiry-to-invoice flow, <em>and how to look after it.</em></h3>
+<dl>
+<dt>Does</dt><dd>Turns a web enquiry into a client record, a quote draft and a reminder to you.</dd>
+<dt>Lives in</dt><dd>Your Google account, your Notion, your n8n. Nothing sits in mine.</dd>
+<dt>Made of</dt><dd>Gmail, Google Sheets, Notion, n8n, Claude API.</dd>
+<dt>Check weekly</dt><dd>The "Needs your OK" list is empty. Takes two minutes.</dd>
+<dt>Never</dt><dd>Rename the Notion columns. The flow reads them by name.</dd>
+<dt>If it frays</dt><dd>You get a message the same day. Write to hello@pleko.es.</dd>
+<dt>Documented</dt><dd>The one page map and the video walkthrough are in the folder "pleko · handover".</dd>
+</dl>
+<div class="made"><span><span class="dot"></span>Made by Alex, Barcelona</span><span>Dec 2026</span></div>
+</div>
+<div>
+<div class="strip"><span class="tag">Care instructions</span><b>Enquiry-to-invoice flow</b>
+<p>Lives in your accounts.<br>Check "Needs your OK" weekly.<br>Never rename the Notion columns.</p>
+<p>If it frays: hello@pleko.es</p>
+<span class="tag">Made by Alex · Barcelona</span></div>
+<p class="note">Strip: 20 px title, 14 px text, mint stitch on the brand teal (not the night tone).</p>
+</div>
+</div>
+
+<h2>4. Photos: you and your hands</h2>
+<p>Paper-mat frame, caption with the orange dot, as in the gap kit. These two are placeholders. Send me a photo of you and one of your hands at the desk (daylight, phone is fine) and I'll place them for real.</p>
+<div class="two">
+<figure class="frame"><div class="frame__im"><div class="ph">Photo of Alex<br>(placeholder)</div></div><figcaption class="frame__cap">Alexandros Reïzos, Barcelona</figcaption></figure>
+<figure class="frame"><div class="frame__im"><div class="ph">Hands on the desk, mid-build<br>(placeholder)</div></div><figcaption class="frame__cap">Setting up a client's flow</figcaption></figure>
+</div>
+</div></body></html>
