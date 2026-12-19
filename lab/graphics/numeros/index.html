@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="robots" content="noindex, nofollow"/><title>pleko lab · rolling numbers</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4"/>
+<link rel="preload" href="/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="stylesheet" href="/style.css?v=75"/>
+<link rel="stylesheet" href="/hero-laptop.css?v=5"/>
+<link rel="stylesheet" href="/hero-live.css?v=5"/>
+<style>
+body{padding:var(--space-6) var(--space-5) var(--space-7)}
+.r{max-width:68rem;margin:0 auto}
+.r h1{font-family:var(--font-display);font-size:var(--text-7);line-height:1.1;margin:0 0 var(--space-4)}
+.r h2{font-family:var(--font-display);font-size:var(--text-6);line-height:1.25;margin:var(--space-7) 0 var(--space-2)}
+.r h2 span{color:var(--color-primary);font-style:italic;margin-right:var(--space-2)}
+.r>p,.r .d{max-width:42rem;color:var(--color-text-muted);margin:0 0 var(--space-4);line-height:1.6}
+/* rolling digits: each digit is a 0-9 column that slides (0.4 s, the "appear" speed) */
+.rd{display:inline-block;height:1.1em;line-height:1.1;overflow:hidden;vertical-align:bottom}
+.rd>span{display:block;transition:transform var(--enter) cubic-bezier(.3,.7,.2,1)}
+.rc{display:inline-block;line-height:1.1;vertical-align:bottom}
+#lp-pct,#lp-h,.cmp b{font-variant-numeric:tabular-nums}
+#lp-h{display:inline-flex;align-items:flex-end;white-space:nowrap}
+.lp-ring #lp-pct{display:flex;justify-content:center;align-items:center}
+#lp-pct>span,#lp-h>span{display:inline-block}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-5)}
+@media(max-width:800px){.cmp{grid-template-columns:1fr}}
+.cmp>div{background:#fff;border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-5)}
+.cmp .k{font-family:var(--font-mono);font-size:var(--text-1);letter-spacing:.1em;text-transform:uppercase;color:var(--color-label);margin:0 0 var(--space-3)}
+.cmp .row{display:flex;gap:var(--space-6)}
+.cmp b{display:block;font-family:var(--font-display);font-size:var(--text-7);line-height:1.1;color:var(--color-primary);font-weight:600}
+.cmp small{display:block;font-size:var(--text-2);color:var(--color-text-muted)}
+.lab-laptop{max-width:640px;margin:var(--space-5) auto 0}
+@media(prefers-reduced-motion:reduce){.rd>span{transition:none}}
+</style></head><body><div class="r">
+<p class="section-label">pleko lab · from the UI-libraries video · 19 Dec 2026</p>
+<h1>Numbers that <em class="voice">roll</em> instead of jump</h1>
+<p>The video's "NumberFlow" idea: when a number changes, each digit slides to its new value, like an old counter, instead of blinking. Made here with a few lines of our own script (no library) and the site's 0.4-second "appear" speed. People who switch off motion see the numbers change without sliding.</p>
+
+<h2><span>A</span> Side by side</h2>
+<p class="d">Same numbers, changing on the 6-second beat. Left jumps (today), right rolls.</p>
+<div class="cmp">
+  <div><p class="k">Hoy: salta</p><div class="row"><p><b id="j1">3</b><small>h ahorradas</small></p><p><b id="j2">21%</b><small>de la semana</small></p></div></div>
+  <div><p class="k">Propuesta: rueda</p><div class="row"><p><b id="r1">3</b><small>h ahorradas</small></p><p><b id="r2">21%</b><small>de la semana</small></p></div></div>
+</div>
+
+<h2><span>B</span> On the "Tu semana" laptop</h2>
+<p class="d">The homepage laptop from "Cómo trabajo", unchanged except that the hours saved and the week ring percentage now roll. Everything else (the 6-second rhythm, the "Falta tu OK" step, the pause button) is as live today.</p>
+<div class="lab-laptop pk-laptop">
+<div class="pk-art pk-laptop">
+          <div class="hero__laptop"><div class="lp lv" id="lp" role="img" aria-label="Un portátil muestra tu semana en marcha: un email se convierte en una factura registrada, una respuesta de WhatsApp espera tu OK, una reserva entra en tu calendario. Las horas ahorradas van sumando.">
+  <div class="lp-screen"><div class="lp-win">
+    <div class="lp-bar"><i></i><i></i><i></i><span><img class="lp-fav" src="/favicon.svg?v=4" alt="" width="14" height="14" />tu-negocio · panel</span><em class="lp-live"><i></i>en directo</em></div>
+    <div class="lp-body">
+      <div class="lp-side"><p class="lp-clock">09<i>:</i><span id="lp-min">41</span></p>
+        <div class="lp-ring zero" id="lp-ring"><b id="lp-pct">0%</b></div>
+        <p class="lp-k">Esta semana</p>
+        <p class="lp-v"><b id="lp-h">0</b> h ahorradas</p>
+        <div class="lv-ok" id="lv-ok"><span>Esperan tu OK</span><div><b id="lv-n">0</b><u id="lv-btn">Aprobar</u></div></div>
+      </div>
+      <div class="lp-main">
+        <div class="lp-head"><b>Tu semana</b><span class="lv-chip" id="lv-chip"></span></div>
+        <div class="lv-week" id="lv-week"><div class="lv-day"><span>Lun</span><em><b></b></em></div><div class="lv-day"><span>Mar</span><em><b></b></em></div><div class="lv-day"><span>Mié</span><em><b></b></em></div><div class="lv-day"><span>Jue</span><em><b></b></em></div><div class="lv-day"><span>Vie</span><em><b></b></em></div></div>
+        <div class="lv-feed" id="lv-feed"></div>
+        <div class="lv-foot"><p class="lv-run"><i></i>Todo en marcha · <b>al unísono</b></p><p class="lp-done">Semana hecha. Sin copiar y pegar.</p></div>
+      </div>
+    </div>
+  </div></div>
+  <div class="lp-base"></div>
+  <button type="button" class="lp-pause" id="lp-pause" aria-label="Pausar animación" aria-pressed="false"></button>
+</div></div>
+</div>
+
+</div>
+<p class="d">One small thing to know: when the hours go from a whole number to a half ("5" to "5,5") the comma appears and that one change is a quick swap, not a roll. Keeping a decimal always ("5,0 h") would fix it, but changes the text, so I left it.</p>
+</div>
+<script>
+(function(){
+  var V=[[3,21],[5,36],[7,50],[9,64],[11,79],[12,93]],i=0,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function roll(el,s){s=String(s);var shape=s.replace(/\d/g,'0');if(el.dataset.shape!==shape){el.dataset.shape=shape;el.innerHTML='';s.split('').forEach(function(ch){var c=document.createElement('span');if(/\d/.test(ch)){c.className='rd';c.setAttribute('aria-hidden','true');c.innerHTML='<span>0<br>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9</span>';}else{c.className='rc';c.textContent=ch;}el.appendChild(c);});el.setAttribute('aria-label',s);el.offsetWidth;}
+    var k=0,cols=el.querySelectorAll('.rd');s.split('').forEach(function(ch){if(/\d/.test(ch))cols[k++].firstChild.style.transform='translateY('+(-ch*10)+'%)';});el.setAttribute('aria-label',s);}
+  function show(){var v=V[i];document.getElementById('j1').textContent=v[0];document.getElementById('j2').textContent=v[1]+'%';roll(document.getElementById('r1'),v[0]);roll(document.getElementById('r2'),v[1]+'%');}
+  show();if(!reduce)setInterval(function(){i=(i+1)%V.length;show();},6000);
+})();
+</script>
+<script src="/lab/graphics/numeros/live-roll.js?v=1" defer></script>
+</body></html>

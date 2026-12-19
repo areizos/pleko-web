@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="robots" content="noindex, nofollow"/><title>pleko lab · step and approval cards</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4"/>
+<link rel="preload" href="/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="stylesheet" href="/style.css?v=75"/>
+<style>
+body{padding:var(--space-6) var(--space-5) var(--space-7)}
+.r{max-width:68rem;margin:0 auto}
+.r h1{font-family:var(--font-display);font-size:var(--text-7);line-height:1.1;margin:0 0 var(--space-4)}
+.r h2{font-family:var(--font-display);font-size:var(--text-6);line-height:1.25;margin:var(--space-7) 0 var(--space-2)}
+.r h2 span{color:var(--color-primary);font-style:italic;margin-right:var(--space-2)}
+.r>p,.r .d{max-width:42rem;color:var(--color-text-muted);margin:0 0 var(--space-4);line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-5);align-items:start}
+@media(max-width:800px){.grid{grid-template-columns:1fr}}
+
+/* shared card */
+.ac{background:#fff;border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-5);font-family:var(--font-sans);color:var(--color-text)}
+.ac__k{font-family:var(--font-mono);font-size:var(--text-1);letter-spacing:.1em;text-transform:uppercase;color:var(--color-label);margin:0 0 var(--space-3);display:flex;align-items:center;gap:var(--space-2)}
+.ac__k .o{width:6px;height:6px;border-radius:50%;background:var(--color-signal);flex:none}
+.ac h3{font-family:var(--font-display);font-size:var(--text-5);line-height:1.25;margin:0 0 var(--space-1);font-weight:600}
+.ac__sub{font-size:var(--text-2);color:var(--color-text-muted);margin:0 0 var(--space-4);line-height:1.5}
+.pill{display:inline-flex;align-items:center;font-size:var(--text-1);font-weight:600;padding:var(--space-1) var(--space-2);border-radius:99px;background:var(--color-surface);color:var(--color-label);white-space:nowrap;transition:background var(--enter),color var(--enter)}
+.pill--ask{background:#fff;color:var(--color-signal);box-shadow:inset 0 0 0 1px #f0cdb6}
+.pill--ok{background:var(--color-accent);color:var(--color-dark)}
+
+/* A: step trail (what the automation did, one step per 6 s beat) */
+.steps-t{list-style:none;margin:0;padding:0;position:relative}
+.steps-t:before{content:"";position:absolute;left:11px;top:var(--space-3);bottom:var(--space-3);width:2px;background:var(--color-border)}
+.st{position:relative;display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:var(--space-3);align-items:center;padding:var(--space-2) 0}
+.st__m{width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid var(--color-outline-variant);display:grid;place-items:center;position:relative;z-index:1;transition:background var(--enter),border-color var(--enter)}
+.st__m svg{position:absolute;width:12px;height:12px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity var(--enter)}
+.st b{display:block;font-size:var(--text-3);font-weight:600;line-height:1.25}
+.st small{display:block;font-size:var(--text-2);color:var(--color-text-muted);line-height:1.5}
+.st.done .st__m{background:var(--color-primary);border-color:var(--color-primary)}
+.st.done .st__m svg{opacity:1}
+.st.run .st__m{border-color:var(--color-primary)}
+.st.run .st__m:after{content:"";width:8px;height:8px;border-radius:50%;background:var(--color-signal);animation:st-live var(--beat) ease-in-out infinite}
+.st.wait{opacity:.55}
+@keyframes st-live{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* B: approval card ("waits for your OK") */
+.ok-card{transition:border-color var(--enter),box-shadow var(--enter)}
+.ok-card.hot{border-color:var(--color-primary);box-shadow:0 0 0 4px var(--color-accent-soft)}
+.ok-card__prev{background:var(--color-background);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-3) var(--space-4);font-size:var(--text-2);line-height:1.6;margin:0 0 var(--space-4)}
+.ok-card__prev p{margin:0}
+.ok-card__meta{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:0 0 var(--space-4)}
+.ok-card__btns{display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center}
+.ok-card__btns button{font:inherit;cursor:pointer;border:0}
+.ok-card__btns .btn--primary{border-radius:var(--radius-md)}
+.ok-card__btns .btn--line{background:#fff;color:var(--color-primary);box-shadow:inset 0 0 0 1px var(--color-outline-variant);border-radius:var(--radius-md);transition:box-shadow var(--quick)}
+.ok-card__btns .btn--line:hover{box-shadow:inset 0 0 0 1px var(--color-primary)}
+.ok-card__no{background:none;color:var(--color-text-muted);font-size:var(--text-2);text-decoration:underline;padding:var(--space-2)}
+.ok-card__done{display:none;align-items:center;gap:var(--space-3);font-size:var(--text-3)}
+.ok-card.is-done .ok-card__btns,.ok-card.is-done .ok-card__prev,.ok-card.is-done .ok-card__meta{display:none}
+.ok-card.is-done .ok-card__done{display:flex;animation:ac-in var(--enter) ease-out}
+.reset{font:inherit;font-size:var(--text-2);background:none;border:0;color:var(--color-primary);text-decoration:underline;cursor:pointer;padding:0}
+@keyframes ac-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* C: inbox, cards stack neatly instead of covering the screen */
+.inbox{position:relative}
+.inbox__head{display:flex;justify-content:space-between;align-items:center;margin:0 0 var(--space-3)}
+.inbox__head b{font-family:var(--font-display);font-size:var(--text-5);font-weight:600}
+.stack{position:relative;height:8rem}
+.stack .ac{position:absolute;left:0;right:0;top:0;padding:var(--space-4);transition:transform var(--enter),opacity var(--enter)}
+.stack .ac:nth-child(1){z-index:3}
+.stack .ac:nth-child(2){z-index:2;transform:translateY(var(--space-3)) scale(.96);opacity:.85}
+.stack .ac:nth-child(3){z-index:1;transform:translateY(var(--space-5)) scale(.92);opacity:.6}
+.stack .ac:nth-child(n+4){display:none}
+.stack:hover .ac:nth-child(2),.stack:focus-within .ac:nth-child(2){transform:translateY(7.5rem)}
+.stack:hover .ac:nth-child(3),.stack:focus-within .ac:nth-child(3){transform:translateY(15rem);opacity:.85}
+.stack:hover,.stack:focus-within{height:24rem}
+.stack{transition:height var(--enter)}
+.row-ok{display:flex;justify-content:space-between;gap:var(--space-3);align-items:center}
+.row-ok b{font-size:var(--text-3)}
+.row-ok small{display:block;color:var(--color-text-muted);font-size:var(--text-2)}
+.row-ok button{font:inherit;font-size:var(--text-2);font-weight:600;border:0;cursor:pointer;background:var(--color-primary);color:#fff;border-radius:99px;padding:var(--space-1) var(--space-3);transition:background var(--quick)}
+.row-ok button:hover{background:var(--color-primary-hover)}
+.badge{background:var(--color-accent-soft);color:var(--color-primary)}
+.where{font-size:var(--text-2);color:var(--color-text-muted);margin:var(--space-3) 0 0}
+@media(prefers-reduced-motion:reduce){.st.run .st__m:after,.ok-card.is-done .ok-card__done{animation:none}.stack .ac,.stack{transition:none}}
+</style></head><body><div class="r">
+<p class="section-label">pleko lab · from the UI-libraries video · 19 Dec 2026</p>
+<h1>Step and approval cards, <em class="voice">in our own hand</em></h1>
+<p>The idea from the video's "Effect UI": show what the automation did, step by step, and put anything that needs a person in one clear "waits for your OK" card. Drawn from scratch with pleko's rules (ruler, one orange dot per card, 6-second beat, Source Sans 3), no library, no extra weight.</p>
+<p>Meant for the client portal (Vestal app) and pleko HQ. The homepage laptop already has a small version of B ("Falta tu OK"), so these match it. Card text is Spanish because the first client using it is Spanish; English comes when we build it.</p>
+
+<h2><span>A</span> Step trail</h2>
+<p class="d">What the automation did, one line per step. The running step carries the only orange dot, and a new step finishes every 6 seconds (the calm beat), then it starts again.</p>
+<div class="grid">
+  <div class="ac">
+    <p class="ac__k">Factura de proveedor</p>
+    <h3>Del email a tu hoja</h3>
+    <p class="ac__sub">Hoy, 09:41 · automático</p>
+    <ol class="steps-t" id="trail">
+      <li class="st"><span class="st__m"><svg viewBox="0 0 12 12"><path d="M2.5 6.2 5 8.5l4.5-5"/></svg></span><div><b>Email recibido</b><small>De: proveedor · 1 PDF adjunto</small></div><span class="pill">Hecho ✓</span></li>
+      <li class="st"><span class="st__m"><svg viewBox="0 0 12 12"><path d="M2.5 6.2 5 8.5l4.5-5"/></svg></span><div><b>Factura leída</b><small>Importe, fecha y número</small></div><span class="pill">Hecho ✓</span></li>
+      <li class="st"><span class="st__m"><svg viewBox="0 0 12 12"><path d="M2.5 6.2 5 8.5l4.5-5"/></svg></span><div><b>Guardada en tu hoja</b><small>Pestaña «Gastos diciembre»</small></div><span class="pill">Hecho ✓</span></li>
+      <li class="st"><span class="st__m"><svg viewBox="0 0 12 12"><path d="M2.5 6.2 5 8.5l4.5-5"/></svg></span><div><b>Aviso en tu móvil</b><small>Un resumen, sin ruido</small></div><span class="pill">Hecho ✓</span></li>
+    </ol>
+  </div>
+  <div>
+    <p class="d">Why it helps: clients see that something is working for them, and when something fails, they see exactly which step stopped (the step turns to "Falta tu OK" or "Revisando" instead of a vague error).</p>
+    <p class="d">Rule check: orange only on the running step. Hovers 0.2 s, changes 0.4 s, loop on the 6 s beat. Still picture (all done) for people who switch off motion.</p>
+  </div>
+</div>
+
+<h2><span>B</span> Waits for your OK</h2>
+<p class="d">One card per decision: what it will do, a preview, and three clear choices. Nothing goes out without the person. Try the buttons.</p>
+<div class="grid">
+  <div class="ac ok-card hot" id="okc">
+    <p class="ac__k"><span class="o" aria-hidden="true"></span>Espera tu OK</p>
+    <h3>Respuesta a una consulta de WhatsApp</h3>
+    <p class="ac__sub">Redactada con tu tono · llegó hace 4 min</p>
+    <div class="ok-card__meta"><span class="pill">WhatsApp</span><span class="pill">Cliente nuevo</span></div>
+    <div class="ok-card__prev"><p>¡Hola! Gracias por escribir. Sí, el sábado tenemos hueco a las 11:00 o a las 12:30. ¿Cuál te va mejor?</p></div>
+    <div class="ok-card__btns">
+      <button type="button" class="btn btn--primary" data-act="ok">Aprobar y enviar</button>
+      <button type="button" class="btn btn--line" data-act="edit">Cambiar</button>
+      <button type="button" class="ok-card__no" data-act="no">No enviar</button>
+    </div>
+    <div class="ok-card__done" role="status"><span class="pill pill--ok" id="okc-pill">Aprobado ✓</span><span id="okc-msg">Enviado a las 09:46.</span> <button type="button" class="reset" id="okc-reset">Ver de nuevo</button></div>
+  </div>
+  <div>
+    <p class="d">Buttons follow the site: teal "Aprobar" (never orange), outline "Cambiar", and a quiet text link for "No enviar" so the safe choice is not the loudest one by accident.</p>
+    <p class="d">The orange dot sits on the label only, so one accent per card. The teal outline and pale mint ring are the same "needs you" look as the homepage laptop.</p>
+  </div>
+</div>
+
+<h2><span>C</span> Several at once, stacked</h2>
+<p class="d">The video's other point (from "Sonner"): when five things arrive together they should stack neatly, not cover the screen. Here three approvals wait; hover or tab into the stack to fan it out.</p>
+<div class="grid">
+  <div class="inbox">
+    <div class="inbox__head"><b>Esperan tu OK</b><span class="pill badge" id="inbox-n">3</span></div>
+    <div class="stack" id="stack" tabindex="0" aria-label="Tres aprobaciones pendientes">
+      <div class="ac"><p class="ac__k"><span class="o" aria-hidden="true"></span>Contrato</p><div class="row-ok"><div><b>Contrato listo para firmar</b><small>Cliente nuevo · 2 páginas</small></div><button type="button">Aprobar</button></div></div>
+      <div class="ac"><p class="ac__k">Publicación</p><div class="row-ok"><div><b>Post para el viernes</b><small>Instagram · redactado con tu tono</small></div><button type="button">Aprobar</button></div></div>
+      <div class="ac"><p class="ac__k">Recordatorio</p><div class="row-ok"><div><b>Recordatorio de pago</b><small>Factura vencida hace 7 días</small></div><button type="button">Aprobar</button></div></div>
+    </div>
+    <p class="where"><button type="button" class="reset" id="stack-reset">Fill the stack again</button></p>
+  </div>
+  <div>
+    <p class="d">Only the top card carries the orange dot. A teal badge counts what waits. Approving one lifts the next card up, at the 0.4 s "appear" speed.</p>
+    <p class="d">Built with plain HTML, CSS and a few lines of script, so it drops into the portal or HQ without adding any library (the video's "be choiceful" warning).</p>
+  </div>
+</div>
+</div>
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* A: one step finishes per 6 s beat, then the trail starts again */
+  var rows=[].slice.call(document.querySelectorAll('#trail .st'));
+  function paint(n){rows.forEach(function(r,k){r.className='st '+(k<n?'done':k===n?'run':'wait');var p=r.querySelector('.pill');p.className='pill'+(k<n?' pill--ok':'');p.textContent=k<n?'Hecho ✓':k===n?'En marcha…':'En cola';});}
+  if(reduce){paint(rows.length);}else{var i=0;paint(0);setInterval(function(){i=(i+1)%(rows.length+1);paint(i);},6000);}
+  /* B: approval card */
+  var c=document.getElementById('okc'),pill=document.getElementById('okc-pill'),msg=document.getElementById('okc-msg');
+  var OUT={ok:['Aprobado ✓','pill pill--ok','Enviado a las 09:46.'],edit:['Para cambiar','pill','Abierto para editar. No sale nada hasta que lo apruebes.'],no:['No enviado','pill','Guardado como borrador. No ha salido nada.']};
+  c.addEventListener('click',function(e){var a=e.target.getAttribute('data-act');if(!OUT[a])return;pill.textContent=OUT[a][0];pill.className=OUT[a][1];msg.textContent=OUT[a][2];c.classList.remove('hot');c.classList.add('is-done');});
+  document.getElementById('okc-reset').addEventListener('click',function(){c.classList.remove('is-done');c.classList.add('hot');});
+  /* C: stack */
+  var stack=document.getElementById('stack'),n=document.getElementById('inbox-n'),orig=stack.innerHTML;
+  function count(){var k=stack.children.length;n.textContent=k;n.className='pill '+(k?'badge':'pill--ok');if(!k)n.textContent='0 ✓';
+    [].forEach.call(stack.children,function(card,j){var dot=card.querySelector('.o');if(j===0&&!dot){var s=document.createElement('span');s.className='o';s.setAttribute('aria-hidden','true');card.querySelector('.ac__k').prepend(s);}if(j>0&&dot)dot.remove();});}
+  stack.addEventListener('click',function(e){if(e.target.tagName!=='BUTTON')return;var card=e.target.closest('.ac');card.style.opacity=0;setTimeout(function(){card.remove();count();},reduce?0:400);});
+  document.getElementById('stack-reset').addEventListener('click',function(){stack.innerHTML=orig;count();});
+})();
+</script>
+</body></html>
