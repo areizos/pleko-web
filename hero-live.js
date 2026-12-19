@@ -60,7 +60,25 @@
   function num(h) { var s = String(h); return en ? s : s.replace('.', ','); }
   function meter() {
     var p = done / EV.length; ring.style.setProperty('--p', p * 100); ring.classList.toggle('zero', done === 0);
-    pct.textContent = Math.round(p * 100) + '%'; hrs.textContent = num(saved);
+    roll(pct, Math.round(p * 100) + '%'); roll(hrs, num(saved));
+  }
+  /* Rolling digits (19 Dec 2026) (NumberFlow idea, no library). Each digit is a column 0-9
+     that slides to its new value at the 0.4 s "appear" speed; other characters stay still. */
+  function roll(el, s) {
+    s = String(s); el.setAttribute('aria-label', s);
+    var cols = el.querySelectorAll('.rd');
+    if (el.dataset.len !== String(s.length) || el.dataset.shape !== s.replace(/\d/g, '0')) {
+      el.dataset.len = s.length; el.dataset.shape = s.replace(/\d/g, '0'); el.innerHTML = '';
+      s.split('').forEach(function (ch) {
+        var c = document.createElement('span');
+        if (/\d/.test(ch)) { c.className = 'rd'; c.setAttribute('aria-hidden', 'true'); c.innerHTML = '<span>0<br>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9</span>'; }
+        else { c.className = 'rc'; c.textContent = ch; }
+        el.appendChild(c);
+      });
+      cols = el.querySelectorAll('.rd'); el.offsetWidth;
+    }
+    var k = 0;
+    s.split('').forEach(function (ch) { if (/\d/.test(ch)) cols[k++].firstChild.style.transform = 'translateY(' + (-ch * 10) + '%)'; });
   }
   var per = [0, 0, 0, 0, 0], got = [0, 0, 0, 0, 0]; EV.forEach(function (e) { per[e[1]]++; });
   function bar(d, animate) {
