@@ -68,3 +68,13 @@ Static bilingual site (Spanish at `/`, English at `/en/`) on GitHub Pages.
 - Privacy rules: ask for kinds of things, never content (no passwords, client names, amounts, health data). Only first name and email are required; sensitive questions carry "Prefer not to say". No AI in the flow: the summary is fixed text chosen by rules, signed "pleko ⚡ Alex's assistant (automatic message)".
 - Umami events: `needs-start`, `needs-area` (area + scale), `needs-finish`. Never answers.
 - The n8n flow emails the person a fixed-text copy of their list (Brevo SMTP, from alex@pleko.es, signed by the assistant, reply-to hello@pleko.es); its call button goes through `/v/en/needs-call/`. The consent screen has an unticked box for the guide: when ticked, the page posts to the same Brevo form as the guide page (double opt-in). Extra events: `needs-pdf`, `signup-guia`.
+
+## Not Claude-made (anti "AI look")
+
+- Since 19 Dec 2026 (from Alex's UI-library video notes + site audit). Warm paper, a serif headline with one italic phrase and a teal accent sit close to Claude's own house style, so every page must also carry what only pleko has: the thread drawings, the orange dot, the ruler, real proof.
+- No "not X, it's Y" sentences ("The hard part isn't…, it's…"). Say the thing directly. At most one per page.
+- No lists of exactly three (cards, benefits, FAQs) unless the real content is three. Vary section shapes: a page may not repeat "numbered label + h2 + card row" more than twice.
+- No AI landing-page verbs: unlock, elevate, streamline, seamless, supercharge, leverage, empower; ES potencia, desbloquea, eleva, sin fisuras, impulsa.
+- Em dashes: none in running copy, only in section labels ("02 — Qué monto").
+- One standout motion per page; anything else holds still until hovered.
+- Every new page needs one thing only pleko would have: a real number, a real screenshot (`.frame--window`) or a real example. Nothing that could sit on any consultant's site.
