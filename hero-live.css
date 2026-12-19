@@ -92,3 +92,11 @@
   .lv .lp-side .lp-k{display:none}.lv .lp-v{white-space:nowrap}
   .lv-row.ok .lv-st{font-size:0;padding:4px 8px}.lv-row.ok .lv-st:before{content:"\2713";font-size:11px}
 }
+/* Rolling digits (19 Dec 2026): each digit is a 0-9 column that slides at the 0.4 s "appear" speed */
+.lp .rd{display:inline-block;height:1.1em;line-height:1.1;overflow:hidden;vertical-align:bottom}
+.lp .rd>span{display:block;transition:transform var(--enter,.4s) cubic-bezier(.3,.7,.2,1)}
+.lp .rc{display:inline-block;line-height:1.1;vertical-align:bottom}
+#lp-pct,#lp-h{font-variant-numeric:tabular-nums}
+#lp-h{display:inline-flex;align-items:flex-end;white-space:nowrap}
+.lp-ring #lp-pct{display:flex;justify-content:center;align-items:center}
+@media(prefers-reduced-motion:reduce){.lp .rd>span{transition:none}}
