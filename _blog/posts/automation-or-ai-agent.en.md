@@ -73,3 +73,5 @@ If you've never drawn a process out, [the previous post](/en/blog/the-7-loose-th
 Most of what I'm asked for turns out to be the first kind. I'm keeping the name "pleko agent", though. I've grown fond of it. I just know what it is now.
 
 *If you're not sure which one you're looking at, get in touch. I'm happy to look at it with you.*
+
+Next: [the same AI can clear your head or cloud it](/en/blog/the-same-ai-can-clear-your-head-or-cloud-it/).
