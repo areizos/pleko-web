@@ -73,3 +73,5 @@ Si nunca has dibujado un proceso, en [el texto anterior](/blog/los-7-hilos-que-f
 La mayor parte de lo que me piden resulta ser del primer tipo. Eso sí, me quedo con el nombre «pleko agent». Le he cogido cariño. Ahora solo sé lo que es.
 
 *Si no tienes claro cuál de los dos tienes delante, escríbeme. Lo miramos juntos.*
+
+Siguiente: [la misma IA puede aclararte las ideas o nublártelas](/blog/la-misma-ia-puede-aclararte-o-nublarte/).
