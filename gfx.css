@@ -178,3 +178,7 @@
 .gx-dg h5{margin:0 0 6px;font-size:12.5px}
 .gx-dg div{display:flex;gap:7px;padding:5px 0;border-top:1px solid #f0f4f2}
 .gx-dg div b{color:var(--t);font-weight:700}
+
+/* provenance tag under a mock-up (text from data-prov, so each language sets its own) and source line in a chat answer */
+.gx[data-prov]::after{content:attr(data-prov);display:block;width:fit-content;margin:12px auto 0;padding:4px 12px;border:1px dashed #bdc9c8;border-radius:999px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);background:#fff}
+.gx-src{display:block;margin-top:4px;font-size:9.5px;color:var(--mut)}
