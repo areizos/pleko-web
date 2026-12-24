@@ -63,10 +63,10 @@ Static bilingual site (Spanish at `/`, English at `/en/`) on GitHub Pages.
 
 ## Needs check (adaptive form)
 
-- Since 15 Dec 2026: `/en/needs-check/` is a hidden page (noindex, not in `sitemap.xml`, not linked). One question per screen; `?p=1` is the short version for pioneer partners. Shared via `/v/en/needs/` and `/v/en/welcome/`. English only until Alex approves the Spanish.
+- Since 15 Dec 2026: `/en/needs-check/` is a hidden page (noindex, not in `sitemap.xml`, not linked). One question per screen; `?p=1` is the short version for pioneer partners. `?lite=1` is the 2-minute version meant to replace the public Tally test (not linked yet, waits for Alex's OK and the Spanish); its last screen can carry on into the full one. Every version opens with "What do you keep doing by hand?". Shared via `/v/en/needs/` and `/v/en/welcome/`. English only until Alex approves the Spanish.
 - Every question lives in `en/needs-check/questions.js`. After changing it, run `node _needs/build-n8n.js` and paste the output into the "Check and build" step of the n8n flow "pleko needs check – save and summarise", then bump `questions.js?v=N`.
 - Privacy rules: ask for kinds of things, never content (no passwords, client names, amounts, health data). Only first name and email are required; sensitive questions carry "Prefer not to say". No AI in the flow: the summary is fixed text chosen by rules, signed "pleko ⚡ Alex's assistant (automatic message)".
-- Umami events: `needs-start`, `needs-area` (area + scale), `needs-finish`. Never answers.
+- Limits in the n8n flow: 30 answers an hour, 3 a day per email, 5 a day per connection (scrambled, cleared daily). Umami events: `needs-more`, `needs-start`, `needs-area` (area + scale), `needs-finish`. Never answers.
 - The n8n flow emails the person a fixed-text copy of their list (Brevo SMTP, from alex@pleko.es, signed by the assistant, reply-to hello@pleko.es); its call button goes through `/v/en/needs-call/`. The consent screen has an unticked box for the guide: when ticked, the page posts to the same Brevo form as the guide page (double opt-in). Extra events: `needs-pdf`, `signup-guia`.
 
 ## Not Claude-made (anti "AI look")
