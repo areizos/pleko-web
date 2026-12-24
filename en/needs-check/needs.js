@@ -1,18 +1,20 @@
 /* pleko needs check: one question per screen, each answer decides what comes next.
    Questions live in questions.js. Answers are sent once, at the end, to n8n,
    which stores them in Notion and sends back the summary shown on the last screen.
-   ?p=1 switches to the short version for pioneer partners. */
+   ?p=1 switches to the short version for pioneer partners.
+   ?lite=1 is the 2-minute version (it can carry on into the full one). */
 (function () {
   'use strict';
   var ENDPOINT = 'https://n8n-t5ly.srv2030958.hstgr.cloud/webhook/needs-check';
   var D = window.PLEKO_NEEDS, root = document.getElementById('nc');
   if (!D || !root) return;
-  var MODE = /[?&]p=1(&|$)/.test(location.search) ? 'pioneer' : 'lead';
+  var MODE = /[?&]p=1(&|$)/.test(location.search) ? 'pioneer' : /[?&]lite=1(&|$)/.test(location.search) ? 'lite' : 'lead';
   var KEY = 'pleko-needs-' + MODE, NOTE_MAX = 300, TEXT_MAX = 300;
   var QUIET = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var fresh = { id: uid(), t0: Date.now(), at: 0, name: '', email: '', scale: {}, rank: null, a: {}, notes: {}, consent: false };
   var S = load() || fresh;
+  if (S.more) MODE = 'lead'; /* carried on from the 2-minute version */
   var sent = null, busy = false;
 
   function uid() { return 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
@@ -44,12 +46,15 @@
     return out;
   }
   function steps() {
-    var st = [{ kind: 'intro' }, { kind: 'name' }, { kind: 'email' }, { kind: 'q', q: D.about.what }];
+    var st = [{ kind: 'intro' }, { kind: 'q', q: D.about.byhand }, { kind: 'name' }, { kind: 'email' }];
+    if (S.more) st = [];
+    if (MODE !== 'lite') st.push({ kind: 'q', q: D.about.what });
     if (MODE === 'lead') st.push({ kind: 'q', q: D.about.team });
-    st.push({ kind: 'q', q: D.about.tools });
-    D.areas.forEach(function (ar) { st.push({ kind: 'scale', area: ar }); });
+    if (MODE !== 'lite') st.push({ kind: 'q', q: D.about.tools });
+    if (!S.more) D.areas.forEach(function (ar) { st.push({ kind: 'scale', area: ar }); });
     var o = open(), seen = {};
-    if (o.length > 1) st.push({ kind: 'rank' });
+    if (o.length > 1 && !S.more) st.push({ kind: 'rank' });
+    if (MODE === 'lite') { st.push({ kind: 'consent' }); return st; }
     function add(q) { if (!seen[q.id] && shown(q)) { seen[q.id] = 1; st.push({ kind: 'q', q: q }); } }
     if (o.length) followUps().forEach(add); else D.notSure.forEach(add);
     if (MODE === 'pioneer') D.pioneer.forEach(function (p) { add(p.ref ? QMAP[p.ref] : p); });
@@ -100,7 +105,7 @@
   function intro(card) {
     var P = MODE === 'pioneer', h = el('h1', 'nc-h1');
     h.innerHTML = (P ? 'Before we build anything, ' : 'Before I suggest anything, ') + '<em class="voice">I want to understand how you work.</em>';
-    card.appendChild(el('p', 'section-label', P ? 'Welcome' : 'Needs check'));
+    card.appendChild(el('p', 'section-label', P ? 'Welcome' : MODE === 'lite' ? '2-minute check' : 'Needs check'));
     card.appendChild(h);
     if (P) {
       card.appendChild(el('p', 'lead', 'Here is what we are going to do together. First we make the way you work simpler. Then I build one tool around you and set up your AI so it already knows your business. I teach you to use it, and I stay close until it runs smoothly.'));
@@ -111,9 +116,9 @@
     }
     card.appendChild(el('p', 'nc-need-h', P ? 'To prepare our first session, I need to know three things:' : 'I do not sell packages. To see what is worth building for you, I need to know three things:'));
     var ol = el('ol', 'nc-need');
-    ['Where your time and energy go today', 'Which tools you already use', 'What you would most like to have solved'].forEach(function (t) { ol.appendChild(el('li', null, t)); });
+    (MODE === 'lite' ? ['What you still do by hand', 'Where your time and energy go today', 'What you would fix first'] : ['Where your time and energy go today', 'Which tools you already use', 'What you would most like to have solved']).forEach(function (t) { ol.appendChild(el('li', null, t)); });
     card.appendChild(ol);
-    card.appendChild(el('p', 'nc-p', P ? 'It takes about five minutes. I will reply within 24 hours.' : 'It takes about five minutes. At the end you get a short summary, and the next step is a free 20-minute call.'));
+    card.appendChild(el('p', 'nc-p', P ? 'It takes about five minutes. I will reply within 24 hours.' : 'It takes about ' + (MODE === 'lite' ? 'two' : 'five') + ' minutes. At the end you get a short summary, and the next step is a free 20-minute call.'));
     card.appendChild(btn(S.at === 0 && (S.name || Object.keys(S.scale).length) ? 'Carry on' : 'Start', 'btn btn--primary', function () {
       if (!S.started) { S.started = 1; track('needs-start', { mode: MODE }); }
       next();
@@ -145,7 +150,7 @@
     setTimeout(function () { input.focus(); }, 0);
   }
   function nameStep(card) {
-    field(card, 'First, what is your first name?', 'text', S.name, 'given-name', function (v) { return v.length > 0; }, function (v) { S.name = v.slice(0, 60); }, 'Please add your first name.');
+    field(card, 'And what is your first name?', 'text', S.name, 'given-name', function (v) { return v.length > 0; }, function (v) { S.name = v.slice(0, 60); }, 'Please add your first name.');
   }
   function emailStep(card) {
     field(card, 'And your email, ' + S.name + '?', 'email', S.email, 'email', function (v) { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v); }, function (v) { S.email = v.slice(0, 254); }, 'That email does not look right.');
@@ -351,15 +356,22 @@
     card.appendChild(el('p', 'nc-sign', s.sign || ''));
     var acts = el('div', 'nc-acts'), pdf = el('button', 'btn btn--primary', 'Save as PDF');
     pdf.type = 'button'; pdf.addEventListener('click', function () { track('needs-pdf', { mode: MODE }); window.print(); });
-    if (MODE === 'lead') {
+    if (MODE !== 'pioneer') {
       var call = el('a', 'btn btn--primary', 'Book a free 20-minute call'); call.href = '/en/#book'; call.target = '_blank'; call.rel = 'noopener';
       call.addEventListener('click', function () { track('click-diagnostico', { location: 'needs-summary' }); });
       acts.appendChild(call); pdf.className = 'btn nc-btn2';
     }
     acts.appendChild(pdf);
+    if (MODE === 'lite') {
+      /* Optional step two: same answers, only the questions they have not seen. */
+      acts.appendChild(btn('Tell me a bit more (3 minutes)', 'btn nc-btn2', function () {
+        S.id = uid(); S.t0 = Date.now(); S.more = 1; S.at = 0; S.consent = false; S.guide = false;
+        MODE = 'lead'; sent = null; track('needs-more'); save(); draw();
+      }));
+    }
     acts.appendChild(el('p', 'nc-small', 'Opens your print window. Choose "Save as PDF" there to keep a copy.'));
     card.appendChild(acts);
-    if (MODE === 'lead') {
+    if (MODE !== 'pioneer') {
       var g = el('p', 'nc-small nc-guide'); g.innerHTML = sent.guide ? 'The guide is on its way: please confirm your address in the email you receive.' : 'While you wait: the free guide <a href="/en/7-loose-threads-guide/" target="_blank" rel="noopener">The 7 loose threads holding your business back</a>.';
       card.appendChild(g);
     }

@@ -52,9 +52,7 @@ window.PLEKO_NEEDS = {
     { id: 'admin', title: 'Repetitive admin: emails, forms, reminders', short: 'Repetitive admin',
       hint: 'The same small tasks, again and again.',
       questions: [
-        { id: 'adm_jobs', key: true, type: 'many', q: 'Which tasks do you repeat most often?',
-          options: [['copying', 'Copying information between tools'], ['emails', 'Writing the same emails'], ['bookings', 'Bookings and reminders'], ['forms', 'Copying form answers into a spreadsheet'], ['reports', 'Preparing reports'], ['onboarding', 'Setting up new clients']] },
-        { id: 'adm_hours', type: 'one', q: 'About how many hours a week do these repetitive tasks take?',
+        { id: 'adm_hours', key: true, type: 'one', q: 'About how many hours a week do these repetitive tasks take?',
           options: [['u2', 'Under 2'], ['2to5', '2 to 5'], ['5to10', '5 to 10'], ['o10', 'More than 10']] }
       ] },
     { id: 'found', title: 'Being easy to find online', short: 'Being found online',
@@ -108,6 +106,9 @@ window.PLEKO_NEEDS = {
     { id: 'ns_calmer', type: 'text', sensitive: true, q: 'What would make your week calmer?' }
   ],
   about: {
+    /* The very first question, in every version. */
+    byhand: { id: 'byhand', type: 'many', q: 'What do you keep doing by hand?',
+      options: [['copying', 'Copying information between tools'], ['emails', 'Writing the same emails'], ['bookings', 'Bookings and reminders'], ['forms', 'Copying form answers into a spreadsheet'], ['reports', 'Preparing reports'], ['onboarding', 'Setting up new clients'], ['other', 'Something else'], ['nothing', 'Nothing comes to mind']] },
     what: { id: 'what', type: 'text', sensitive: true, q: 'In one sentence: what do you do, and who are your clients?' },
     tools: { id: 'tools', type: 'many', q: 'Which tools do you use for your work today?',
       note: 'Tick everything you use, even a little. It helps me understand how you work.',

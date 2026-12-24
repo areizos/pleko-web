@@ -33,7 +33,7 @@ if (!body || typeof body !== 'object' || Array.isArray(body)) return out({ save:
 if (JSON.stringify(body).length > 20000) return out({ save: false, status: 400, response: { ok: false } });
 const name = clean(body.name, 60);
 const email = clean(body.email, 254).toLowerCase();
-const mode = body.mode === 'pioneer' ? 'pioneer' : 'lead';
+const mode = ['pioneer', 'lite'].includes(body.mode) ? body.mode : 'lead';
 const subId = clean(body.id, 40);
 if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || body.consent !== true || !/^n[a-z0-9]{8,30}$/.test(subId)) {
   return out({ save: false, status: 400, response: { ok: false } });
@@ -41,18 +41,21 @@ if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || body.consent !== true 
 // Bots: a filled hidden field, or a form "finished" in under 15 seconds. Answer politely, keep nothing.
 if (clean(body.website, 10) || Number(body.secs || 0) < 15) return out({ save: false, status: 200, response: thanks(name) });
 
-// Limits: 30 answers an hour in total, 3 a day per email, and the same answer sheet is only saved once.
+// Limits: 30 answers an hour in total, 3 a day per email, 5 a day per connection (kept as a scrambled code, cleared daily), and the same answer sheet is only saved once.
 const mem = $getWorkflowStaticData('global');
 const now = Date.now(), hour = Math.floor(now / 3600000), day = new Date(now).toISOString().slice(0, 10);
-let h = 5381; for (const ch of email) h = ((h << 5) + h + ch.charCodeAt(0)) >>> 0;
-const who = day + ':' + h.toString(36);
+const scramble = (t) => { let h = 5381; for (const ch of t) h = ((h << 5) + h + ch.charCodeAt(0)) >>> 0; return h.toString(36); };
+const who = day + ':' + scramble(email);
+const ip = clean((($input.first().json || {}).headers || {})['x-real-ip'], 60);
+const conn = ip ? 'c:' + scramble(day + ip) : '';
 if (mem.hour !== hour) { mem.hour = hour; mem.count = 0; }
 if (mem.day !== day) { mem.day = day; mem.people = {}; }
 mem.people = mem.people || {}; mem.seen = mem.seen || [];
 const repeat = mem.seen.includes(subId);
 if (!repeat) {
-  if ((mem.count || 0) >= 30 || (mem.people[who] || 0) >= 3) return out({ save: false, status: 429, response: { ok: false } });
+  if ((mem.count || 0) >= 30 || (mem.people[who] || 0) >= 3 || (conn && (mem.people[conn] || 0) >= 5)) return out({ save: false, status: 429, response: { ok: false } });
   mem.count = (mem.count || 0) + 1; mem.people[who] = (mem.people[who] || 0) + 1;
+  if (conn) mem.people[conn] = (mem.people[conn] || 0) + 1;
   mem.seen.push(subId); if (mem.seen.length > 200) mem.seen = mem.seen.slice(-200);
 }
 
@@ -130,6 +133,7 @@ const P = (s) => ({ object: 'block', type: 'paragraph', paragraph: { rich_text: 
 const B = (s) => ({ object: 'block', type: 'bulleted_list_item', bulleted_list_item: { rich_text: T(s) } });
 const nb = [H('Prep brief')];
 nb.push(P('Version: ' + mode + '. Filled in ' + Math.round(Number(body.secs || 0) / 60) + ' min. Suggested first step: ' + firstStep));
+if (A.byhand || note('byhand')) nb.push(P('Still by hand: ' + (A.byhand ? A.byhand.text : 'skipped') + (note('byhand') ? ' (note: ' + note('byhand') + ')' : '') + '.'));
 nb.push(H('Their order'));
 if (ranked.length) ranked.forEach((id, i) => nb.push(B((i + 1) + '. ' + area(id).short + ' (' + C.scale[scale[id]] + ')')));
 else nb.push(P('Everything marked "No problem here" or skipped.'));
@@ -206,5 +210,5 @@ const mailText = 'Thank you, ' + safeName + '.\n\nHere is a copy of what you tol
 return out({
   save: true, status: 200, response, email, mailSubject: 'Your pleko needs check, ' + safeName, mailHtml, mailText,
   notionBody: { parent: { database_id: '437dfc0d239581e289dcf39f93b1fd39' }, properties: props, children: nb.slice(0, 95) },
-  pushTitle: 'New needs check: ' + name, pushMessage: (mode === 'pioneer' ? 'Pioneer partner survey' : 'Lead') + '. Top: ' + (top ? area(top).short : 'not sure yet') + '.'
+  pushTitle: 'New needs check: ' + name, pushMessage: (mode === 'pioneer' ? 'Pioneer partner survey' : mode === 'lite' ? 'Lead (2-minute version)' : 'Lead') + '. Top: ' + (top ? area(top).short : 'not sure yet') + '.'
 });
