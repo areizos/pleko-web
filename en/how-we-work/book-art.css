@@ -49,3 +49,6 @@
 .bk-art .capas.js:not(.in) .capas-sum{opacity:0;transition:none}
 @media (prefers-reduced-motion:reduce){.bk-art .capas.js:not(.in) .capas-sum{opacity:1}}
 @media (min-width:900px){.bk-art .cubo{--S:156px;width:min(100%,540px)}}
+
+/* security screen: the flat cross is wider than its column, so the cards are smaller there and never cover the text */
+@media (min-width:900px){.bk-s--legal .bk-art .capas{--L:80px;--dz:38px}}
