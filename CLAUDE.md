@@ -33,6 +33,7 @@ Static bilingual site (Spanish at `/`, English at `/en/`) on GitHub Pages.
 - Burnt orange `#cc5500` (`--color-signal`) is always small: a dot or a short stroke. Never a fill, button, background or body text.
 - One orange accent per element, never more. Every feature icon (`.card__icon`, `.pain__icon`) carries exactly one `<circle class="dot" r="1.6">`, placed at a stroke end or where the drawing's point is. The logo, each section label and each promise number have their one.
 - In moving graphics, orange marks what is live or running.
+- **Animations may use more orange** (Alex, 24 Dec 2026: "Don't be afraid of orange in animations"). In a moving graphic orange can appear several times and as a fill on small moving parts (marbles, pulses, live paths, flags). The one-dot rule above still holds for static icons, the logo, labels, buttons and text.
 - **The aura** (`.aura` in `style.css`): a soft orange glow behind one icon dot, breathing on a 6 s cycle, to say "look here first". Maximum ONE per screen. Markup: `<circle class="aura" cx cy r="1.6"/>` right before that icon's `.dot`, same `cx`/`cy`. Live on the first homepage service card (ES + EN). Ask Alex before adding it anywhere else. Options compared at `/lab/graphics/aura/` (C chosen).
 
 ## The calm rhythm (motion)
