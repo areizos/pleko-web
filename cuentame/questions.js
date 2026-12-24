@@ -1,12 +1,12 @@
 /* pleko needs check in Spanish: same question and answer ids as en/needs-check/questions.js,
    only the words change. The page itself (needs.js, needs.css) is shared with the English form.
    `ui` holds every fixed text of the page: the key is the English text in needs.js.
-   `draft: true` = nothing is sent or saved. Remove it only when Alex approves the Spanish.
+   Adding `draft: true` stops the page from sending or saving anything.
+   After changing areas, scale, sign or call text, rebuild the n8n step (see _needs/build-n8n.js).
    After any change run `node _needs/check-es.js`: it lists anything missing or out of step. */
 window.PLEKO_NEEDS = {
   version: 1,
   lang: 'es',
-  draft: true,
   privacy: '/privacidad/',
   book: '/#reserva',
   ui: {
@@ -92,7 +92,7 @@ window.PLEKO_NEEDS = {
     'pleko.es · Automation and AI, made to measure': 'pleko.es · Automatización e IA a medida'
   },
   guide: '/guia-7-hilos/',
-  /* Only used by the draft: when live, the flow sends both lines. */
+  /* Shown on the thank-you page through the n8n flow. */
   sign: 'pleko ⚡ asistente de Alex (mensaje automático)',
   delight: 'Alex lee todas las respuestas en persona. Yo solo escribo más rápido.',
   brevo: 'https://f258b9a9.sibforms.com/serve/MUIFAEmxSa9o_9aDnvyLKJg9i2-LRw6sbm1eG5kCVP3Je0dN1MWyoILg1YFEkKaz1wo64nEX_8LG-MBTCSIMB6ebUQgn2U_jq4eoMtDo64MGRb059csfJt6RH6deTJQzcIRVOoeOVWbaKz9BNbTi7-YMsxCHySKhXixnBVXJK9OVRcVT5bTXjkk1HpGF-ODwNzxOZJmIASkKMwuSIg==',
