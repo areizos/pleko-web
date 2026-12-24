@@ -102,14 +102,17 @@
     b.addEventListener('click', function () { b.classList.toggle('is-open'); });
   });
   [].forEach.call(document.querySelectorAll('.flip'), function (b) {
-    b.addEventListener('click', function () { b.classList.toggle('is-on'); });
+    b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.classList.toggle('is-on')); });
   });
 
-  // J: one week, before and after. Heights in quarter-hours; 'y' = the block that stays human.
+  // J: one week, before and after. Numbers are quarter-hours; 'y' = the block that stays human (two quarters).
   var week = document.getElementById('week');
   if (week) {
     var days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
     var data = [[3, 2], [2], [3, 1, 'y'], [2, 2], [4]];
+    var total = 0;
+    data.forEach(function (d) { d.forEach(function (b) { total += b === 'y' ? 2 : b; }); });
+    var fmt = function (q) { var m = q * 15, hh = Math.floor(m / 60), mm = m % 60; return (hh ? hh + ' h ' : '') + (mm ? mm + ' min' : ''); };
     var row = function (label, after) {
       var h = '<div class="wk__row"><span class="wk__k">' + label + '</span>';
       data.forEach(function (d) {
@@ -120,27 +123,32 @@
         });
         h += '</div>';
       });
-      return h + '</div>';
+      return h + '<span class="wk__sum">' + fmt(after ? 2 : total) + '</span></div>';
     };
     week.innerHTML = row('Before', false) + row('After', true) +
-      '<div class="wk__row"><span></span>' + days.map(function (d) { return '<span class="wk__day">' + d + '</span>'; }).join('') + '</div>';
+      '<div class="wk__row"><span></span>' + days.map(function (d) { return '<span class="wk__day">' + d + '</span>'; }).join('') + '<span></span></div>' +
+      '<p class="wk__leg"><span><i></i>copied by hand</span><span><i class="gone"></i>now runs by itself</span><span><i class="you"></i>still yours: the weekly check</span></p>';
   }
 
-  // O: paper pile. About three minutes a time, 4.33 weeks in a month.
+  // O: paper pile. Times a week x minutes x 4.33 weeks in a month.
   var r = document.getElementById('pile-r');
   if (r) {
     var stack = document.getElementById('pile-s');
     var txt = document.getElementById('pile-t');
+    var out = document.getElementById('pile-o');
     var upd = function () {
       var n = +r.value, h = '';
+      var min = +document.querySelector('input[name="pm"]:checked').value;
       for (var i = 0; i < n; i++) {
-        h += '<i style="bottom:' + (i * 2.4) + 'px;left:' + ((i * 7) % 11 - 5 + 8) + 'px;transform:rotate(' + ((i * 13) % 9 - 4) + 'deg)"></i>';
+        h += '<i style="bottom:' + (i * 2.8) + 'px;left:' + ((i * 7) % 11 - 5 + 8) + 'px;transform:rotate(' + ((i * 13) % 9 - 4) + 'deg)"></i>';
       }
       stack.innerHTML = h;
-      var hours = Math.round(n * 3 * 4.33 / 6) / 10;
+      out.textContent = n;
+      var hours = Math.round(n * min * 4.33 / 6) / 10;
       txt.innerHTML = n === 0 ? 'Nothing to copy. Lucky you.' : 'That is about <b>' + hours + ' hours a month</b> of typing something that already exists.';
     };
     r.addEventListener('input', upd);
+    [].forEach.call(document.querySelectorAll('input[name="pm"]'), function (el) { el.addEventListener('change', upd); });
     upd();
   }
 })();
