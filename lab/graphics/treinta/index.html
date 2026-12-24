@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="robots" content="noindex, nofollow"/><title>pleko lab · 30 rough brand graphics</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4"/>
+<link rel="preload" href="/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="stylesheet" href="/style.css?v=75"/>
+<style>
+body{padding:var(--space-6) var(--space-5) var(--space-7)}
+.r{max-width:68rem;margin:0 auto}
+.r h1{font-family:var(--font-display);font-size:var(--text-7);line-height:1.1;margin:0 0 var(--space-4)}
+.r h2{font-family:var(--font-display);font-size:var(--text-6);line-height:1.25;margin:var(--space-7) 0 var(--space-4)}
+.r>p{max-width:42rem;color:var(--color-text-muted);margin:0 0 var(--space-4);line-height:1.6}
+.bar{position:sticky;top:var(--space-3);z-index:2;display:flex;justify-content:flex-end;pointer-events:none}
+.bar button{pointer-events:auto;font:inherit;font-size:var(--text-2);padding:var(--space-2) var(--space-4);border-radius:999px;border:1px solid var(--color-primary);background:var(--color-background);color:var(--color-primary);cursor:pointer}
+.bar button:hover{background:var(--color-primary);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-5)}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.sk{margin:0;background:#fff;border:1px solid var(--color-border,#bdc9c8);border-radius:var(--radius-lg);overflow:hidden}
+.sk canvas{display:block;width:100%;aspect-ratio:480/300;background:var(--color-background)}
+.sk figcaption{padding:var(--space-3) var(--space-4) var(--space-4);border-top:1px solid var(--color-outline-variant)}
+.sk b{display:block;font-family:var(--font-display);font-size:var(--text-4);font-weight:600;line-height:1.25;color:var(--color-text)}
+.sk b i{font-style:normal;color:var(--color-primary);margin-right:var(--space-1)}
+.sk span{display:block;font-size:var(--text-2);line-height:1.5;color:var(--color-text-muted);margin-top:var(--space-1)}
+</style></head><body><div class="r">
+<p class="section-label">pleko lab · brand graphics · 24 Dec 2026</p>
+<h1>Thirty rough sketches, <em class="voice">none with a screen</em></h1>
+<p>Quick moving sketches of the 30 ideas, numbered as in the list. They are rough on purpose: the point is to see which ideas have life before any of them gets polished. Teal lines on paper, and the orange dot marks what is live. People who switch off motion see one still frame of each.</p>
+<div class="bar"><button type="button" id="sk-toggle">Pause all</button></div>
+
+<h2>Machines you can follow with your eyes</h2>
+<div class="grid" data-g="0"></div>
+<h2>Nature</h2>
+<div class="grid" data-g="1"></div>
+<h2>Maps and small worlds</h2>
+<div class="grid" data-g="2"></div>
+<h2>Shapes and physics</h2>
+<div class="grid" data-g="3"></div>
+</div>
+<script src="sketches.js?v=1"></script>
+</body></html>
