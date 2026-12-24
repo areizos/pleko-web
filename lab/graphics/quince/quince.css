@@ -168,3 +168,57 @@ svg{display:block;width:100%;height:auto}
 
 @media(max-width:700px){.slip{font-size:var(--text-1);padding-left:var(--space-5)}.inuse{overflow-x:auto}.inuse svg{min-width:32rem}body{padding:var(--space-5) var(--space-4) var(--space-7)}.q{padding:var(--space-4)}.q__stage{padding:var(--space-4)}}
 @media(prefers-reduced-motion:reduce){.aura{animation:none;opacity:.25;transform:scale(2.2)}.peel__top,.flip,.draft__c{transition:none}}
+
+/* ---- v2: F to O worked up ---- */
+.cap{font-family:var(--font-mono);font-size:12px;letter-spacing:.05em;fill:var(--color-label)}
+.box--open rect{fill:#fff;stroke:var(--color-outline-variant);stroke-dasharray:2 6}
+.box--open text{fill:var(--color-label)}
+.cmp{max-width:40rem}
+.cmp__k{position:absolute;top:var(--space-3);font-family:var(--font-mono);font-size:var(--text-1);letter-spacing:.05em;text-transform:uppercase;color:var(--color-label);background:#fff;border:1px solid var(--color-border);border-radius:999px;padding:var(--space-1) var(--space-3);pointer-events:none}
+.cmp__k--l{left:var(--space-3)}.cmp__k--r{right:var(--space-3)}
+.cmp__h{position:absolute;top:50%;left:var(--p);width:2.5rem;height:2.5rem;margin:-1.25rem 0 0 -1.25rem;border-radius:50%;background:var(--color-primary);display:grid;place-items:center;pointer-events:none;z-index:1}
+.cmp__h svg{width:1.5rem;height:1.5rem;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.notes{max-width:40rem}
+.peel{max-width:26rem;aspect-ratio:420/200;background:var(--color-accent-soft)}
+.peel__top{align-items:flex-start;justify-content:center;clip-path:polygon(0 0,100% 0,100% 78%,88% 100%,0 100%)}
+.peel__top small:last-child{margin-top:var(--space-3);font-family:var(--font-mono);font-size:var(--text-1);letter-spacing:.05em;text-transform:uppercase}
+.peel__ear{position:absolute;right:0;bottom:0;width:12%;height:22%;background:linear-gradient(135deg,#fff 0 50%,transparent 50%);filter:drop-shadow(-2px -2px 3px rgba(0,101,101,.25));transition:opacity var(--quick)}
+.peel:hover .peel__ear,.peel:focus-visible .peel__ear,.peel.is-open .peel__ear{opacity:0}
+.peel:hover .peel__top,.peel:focus-visible .peel__top,.peel.is-open .peel__top{clip-path:polygon(0 0,34% 0,0 70%,0 70%,0 100%)}
+.ledger__job{margin:0 0 var(--space-4);font-family:var(--font-mono);font-size:var(--text-1);letter-spacing:.1em;text-transform:uppercase;color:var(--color-label)}
+.ledger__you{background:#fff;border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-4)}
+.ledger__you li{font-weight:600}
+.ledger__h .dot{fill:var(--color-signal);stroke:none}
+.ledger__f{margin:var(--space-4) 0 0;font-family:var(--font-display);font-size:var(--text-4);line-height:1.5}
+.wk__sum{font-family:var(--font-display);font-size:var(--text-4);font-weight:600;align-self:center;text-align:right;white-space:nowrap}
+.wk__row{grid-template-columns:4rem repeat(5,minmax(0,1fr)) 5.5rem}
+.wk__leg{display:flex;flex-wrap:wrap;gap:var(--space-4);margin:0;font-size:var(--text-2);color:var(--color-text-muted)}
+.wk__leg i{display:inline-block;width:1rem;height:.75rem;border-radius:var(--radius-sm);background:var(--color-outline-variant);margin-right:var(--space-2);vertical-align:-1px}
+.wk__leg i.gone{background:none;border:1px dashed var(--color-outline-variant)}.wk__leg i.you{background:var(--color-primary)}
+.made{padding:var(--space-5) var(--space-4) var(--space-4);border-radius:var(--radius-sm);position:relative}
+.made::before{content:"";position:absolute;left:var(--space-4);right:var(--space-4);top:var(--space-3);border-top:2px dashed var(--color-primary)}
+.made__t{margin:0 0 var(--space-3);font-family:var(--font-display);font-size:var(--text-4);font-weight:600}
+.made dl{margin:0 0 var(--space-3)}
+.made .made__one{grid-template-columns:1fr}
+.made .made__one dd{font-weight:400;color:var(--color-text-muted)}
+.made__f{margin:0;padding-top:var(--space-3);border-top:1px solid var(--color-primary);font-family:var(--font-mono);font-size:var(--text-1);letter-spacing:.05em;text-transform:uppercase;color:var(--color-label)}
+.flip:focus-visible{outline:2px solid var(--color-primary);outline-offset:4px;border-radius:var(--radius-md)}
+.flip__f::after{content:"";position:absolute;right:0;bottom:0;width:1.5rem;height:1.5rem;background:linear-gradient(135deg,transparent 0 50%,var(--color-accent-soft) 50%);border-bottom-right-radius:var(--radius-md)}
+.person{grid-template-columns:12rem minmax(0,1fr);gap:var(--space-5)}
+.person__q{margin:0 0 var(--space-4);font-family:var(--font-display);font-size:var(--text-5);line-height:1.5;max-width:30rem}
+.person__th{max-width:30rem}
+.prov{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4)}
+.prov div{background:#fff;border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-4)}
+.prov p{margin:var(--space-3) 0 0;font-size:var(--text-2);line-height:1.5;color:var(--color-text-muted)}
+.pile{grid-template-columns:minmax(0,1fr) 10rem;align-items:end;gap:var(--space-5)}
+.pile__q{display:grid;gap:var(--space-3);justify-items:start}
+.pile__n{margin:0;font-family:var(--font-mono);font-size:var(--text-2);color:var(--color-label)}
+.pile__m{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-4);font-size:var(--text-2)}
+.pile__m legend{padding:0;margin-bottom:var(--space-2);color:var(--color-text-muted)}
+.pile__m input{accent-color:var(--color-primary);width:auto}
+.pile__stack{width:9rem;height:12rem}
+.pile__stack i{width:8rem;height:1.5rem;background:#fff linear-gradient(var(--color-outline-variant),var(--color-outline-variant)) 12px 50%/55% 1px no-repeat}
+.pile__stack i:last-child{border-color:var(--color-primary)}
+@media(max-width:700px){.prov{grid-template-columns:1fr}.pile{grid-template-columns:1fr}.person{grid-template-columns:1fr}.person .frame{max-width:10rem}.wk__row{grid-template-columns:3.5rem repeat(5,minmax(0,1fr))}.wk__sum{grid-column:1/-1;text-align:left}.cmp__k{font-size:var(--text-1)}}
+@media(prefers-reduced-motion:reduce){.peel__ear{transition:none}}
+@media(max-width:700px){.made dl div{grid-template-columns:1fr auto}.made dl div dd:nth-child(2){grid-column:1/-1;grid-row:2}.made .made__one{grid-template-columns:1fr}.pile__stack{height:6rem}}
