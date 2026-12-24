@@ -117,9 +117,10 @@
           <ul class="demo__legend">
             <li><span class="demo__badge demo__badge--live">En directo</span> funciona de verdad, aquí mismo.</li>
             <li><span class="demo__badge demo__badge--sim">Ejemplo</span> puedes hacer clic, pero con datos de ejemplo.</li>
+            <li><span class="demo__badge demo__badge--real">Real</span> pasó tal cual lo ves.</li>
           </ul>
           <p class="demo__private">Lo que escribes en estas demos no sale de tu navegador: no se envía ni se guarda en ningún sitio.</p>
-          <nav class="demo__nav" aria-label="Demos"><a href="#demo-piezas">Conecta las piezas</a><a href="#demo-datos">Detector de datos sensibles</a><a href="#demo-citas">Recepcionista de citas</a></nav>
+          <nav class="demo__nav" aria-label="Demos"><a href="#demo-piezas">Conecta las piezas</a><a href="#demo-datos">Detector de datos sensibles</a><a href="#demo-citas">Recepcionista de citas</a><a href="#registro">El registro</a></nav>
         </div>
       </div>
     </section>
@@ -146,7 +147,7 @@
             <div class="piezas__result"></div>
           </div>
         </div>
-        <p class="demo__how"><strong>Cómo está hecho:</strong> Con herramientas como n8n o Make, cada pieza es un paso. Aquí ves ejemplos con datos inventados; en tu negocio serían tus formularios, tu correo y tus apps de verdad. Las piezas en gris no encajan con lo que has elegido antes.</p>
+        <p class="demo__how"><strong>Cómo está hecho:</strong> Con herramientas como n8n o Make, cada pieza es un paso. Aquí ves ejemplos con datos inventados; en tu negocio serían tus formularios, tu correo y tus apps de verdad. Las piezas en gris no encajan con lo que has elegido antes. <a href="#registro">Mira una que funciona de verdad</a></p>
       </div>
     </section>
     <section class="subpage-block subpage-block--alt demo" id="demo-datos">
@@ -170,7 +171,7 @@
             <p class="detect__anon"></p>
           </div>
         </div>
-        <p class="demo__how"><strong>Cómo está hecho:</strong> Reglas que reconocen DNI y NIE (comprobando la letra), IBAN, teléfonos, emails, tarjetas (con su dígito de control) y nombres comunes. Todo ocurre en tu navegador. Ninguna detección es perfecta, por eso una persona revisa siempre lo importante.</p>
+        <p class="demo__how"><strong>Cómo está hecho:</strong> Reglas que reconocen DNI y NIE (comprobando la letra), IBAN, teléfonos, emails, tarjetas (con su dígito de control) y nombres comunes. Todo ocurre en tu navegador. Ninguna detección es perfecta, por eso una persona revisa siempre lo importante. <a href="#registro">Mira una que funciona de verdad</a></p>
       </div>
     </section>
     <section class="subpage-block demo" id="demo-citas" data-steps="[{&quot;key&quot;: &quot;servicio&quot;, &quot;q&quot;: &quot;¡Hola! Soy el asistente de Peluquería Tijeras. ¿Qué te hacemos?&quot;, &quot;options&quot;: [&quot;Corte&quot;, &quot;Color&quot;, &quot;Peinado&quot;]}, {&quot;key&quot;: &quot;dia&quot;, &quot;q&quot;: &quot;Perfecto. ¿Qué día te va bien?&quot;, &quot;options&quot;: [&quot;Martes&quot;, &quot;Miércoles&quot;, &quot;Jueves&quot;]}, {&quot;key&quot;: &quot;hora&quot;, &quot;q&quot;: &quot;Tengo estos huecos libres. ¿Cuál prefieres?&quot;, &quot;options&quot;: [&quot;10:00&quot;, &quot;12:30&quot;, &quot;17:00&quot;]}]" data-done="¡Hecho! Te espero el {dia} a las {hora} para {servicio}. Te mandaré un recordatorio el día antes." data-reminder="Hola 👋 Te recuerdo tu cita de {servicio} mañana a las {hora}. Responde SÍ para confirmar o CAMBIAR si te viene mal.">
@@ -195,7 +196,30 @@
             </div>
           </div>
         </div>
-        <p class="demo__how"><strong>Cómo está hecho:</strong> En un salón de verdad, el asistente lee los huecos libres del calendario, guarda la cita y programa el recordatorio. Aquí todo es de ejemplo: no se reserva nada.</p>
+        <p class="demo__how"><strong>Cómo está hecho:</strong> En un salón de verdad, el asistente lee los huecos libres del calendario, guarda la cita y programa el recordatorio. Aquí todo es de ejemplo: no se reserva nada. <a href="#registro">Mira una que funciona de verdad</a></p>
+      </div>
+    </section>
+    <section class="subpage-block subpage-block--alt demo" id="registro">
+      <div class="wrap">
+        <div class="section-head section-head--sub">
+          <span class="demo__badge demo__badge--real">Real</span>
+          <h2 class="h3-display">El registro</h2>
+          <p class="lead">Las últimas ejecuciones de una de mis propias automatizaciones. Cada mañana a las 08:00 lee mi correo y me manda un resumen por Telegram.</p>
+        </div>
+        <div class="slip" role="img" aria-label="Recibo con seis ejecuciones reales del resumen matinal del correo, todas correctas">
+          <p class="slip__h">Resumen matinal del correo</p>
+          <p class="slip__s">De Gmail a Telegram · cada día 08:00</p>
+          <ul class="slip__rows">
+            <li class="is-new"><span>jue 24 dic</span><span>08:00</span><span>1,0 s</span><span class="ok">ok</span></li>
+            <li><span>mié 23 dic</span><span>08:00</span><span>1,6 s</span><span class="ok">ok</span></li>
+            <li><span>mar 22 dic</span><span>08:00</span><span>1,4 s</span><span class="ok">ok</span></li>
+            <li><span>lun 21 dic</span><span>08:00</span><span>6,3 s</span><span class="ok">ok</span></li>
+            <li><span>dom 20 dic</span><span>08:00</span><span>2,7 s</span><span class="ok">ok</span></li>
+            <li><span>sáb 19 dic</span><span>08:00</span><span>1,6 s</span><span class="ok">ok</span></li>
+          </ul>
+          <p class="slip__f">6 de 6 correctas. Si una fallara, también saldría aquí.</p>
+        </div>
+        <p class="demo__how"><strong>Cómo está hecho:</strong> Gmail, n8n y Telegram. Copio estas líneas a mano desde n8n cada semana. Última revisión: 24 dic 2026.</p>
       </div>
     </section>
     <section class="subpage-block">
