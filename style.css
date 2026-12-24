@@ -747,7 +747,7 @@ section {
 /* ---------- 02 Services --------------------------------------------------- */
 /* ---------- Diagnostic band (lead questionnaire) ----------------------
    Pale mint strip between the pain points and the services: a short pitch
-   on the left and the button that opens the Tally questionnaire.
+   on the left and the button that opens the 2-minute form.
    ------------------------------------------------------------------------ */
 .diagnostic {
   background: var(--color-accent-soft);

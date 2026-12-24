@@ -185,16 +185,15 @@
     <section class="pains pains--diagnostic">
       <div class="wrap pains__inner">
         <!-- Diagnostic box (lead questionnaire), joined to the pain points.
-             The button opens the Tally form in a popup (site.js loads Tally);
-             without the script it is a plain link to the form. -->
+             The button opens pleko's own 2-minute form (needs check, ?lite=1). -->
         <div id="diagnostic" class="diagnostic diagnostic--box">
           <div class="diagnostic__inner">
             <div class="diagnostic__copy">
               <p class="section-label">Free test · 2&nbsp;min</p>
               <h2 class="h2">How many hours are slipping away every week?</h2>
-              <p class="lead">Answer 7 quick questions and see right away how many hours a year you could get back. Then I'll write to you with 2 or 3 concrete ideas for your case, no strings attached.</p>
+              <p class="lead">Tell me what you still do by hand and what costs you the most time. At the end you have your list in order, with a copy by email, and we can go through it on a free 20-minute call.</p>
             </div>
-            <a href="https://tally.so/r/QKgAok" data-tally-form="QKgAok" class="btn btn--primary">Take the test <span class="arrow" aria-hidden="true">→</span></a>
+            <a href="/en/needs-check/?lite=1" data-needs-check class="btn btn--primary">Take the test <span class="arrow" aria-hidden="true">→</span></a>
             <!-- Quick hours calculator: hidden until site.js runs it. 46 working weeks; hourly value slider starts at 50 € (Alex, 2026-12-10). -->
             <div class="calc" hidden aria-label="Quick hours calculator" role="group" data-locale="en-GB">
               <div class="calc__field">
@@ -221,7 +220,7 @@
               <p class="calc__result" aria-live="polite">
                 <span class="calc__figure"><output class="calc__total" for="calc-hours calc-people">184</output> <span>hours a year</span></span>
                 <span class="calc__figure"><output class="calc__money" for="calc-hours calc-people calc-rate">€9,200</output> <span>a year in lost time</span></span>
-                <span class="calc__note">Estimate based on 46 working weeks. €50 an hour is only a starting point: set what an hour of yours is worth. The test tells you how much of it can be automated.</span>
+                <span class="calc__note">Estimate based on 46 working weeks. €50 an hour is only a starting point: set what an hour of yours is worth.</span>
               </p>
             </div>
           </div>
@@ -315,7 +314,7 @@
       });
     };
   </script>
-    <script src="/site.js?v=18" defer></script>
+    <script src="/site.js?v=19" defer></script>
   <script src="/corner-card.js?v=11" defer></script>
 </body>
 </html>
