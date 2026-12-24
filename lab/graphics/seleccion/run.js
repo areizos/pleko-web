@@ -6,19 +6,19 @@
   let playing = !reduce, t0 = performance.now(), paused = 0, pauseAt = 0, holdP = null;
   const items = [], host = document.getElementById('sk-grid');
   function render(it, p) {
-    const c = it.ctx; c.setTransform(it.s, 0, 0, it.s, 0, 0); c.clearRect(0, 0, W, H);
+    const c = it.ctx; c.setTransform(it.s, 0, 0, it.s, 0, 0); c.clearRect(0, 0, it.w, it.h);
     c.globalAlpha = it.sk.fade ? Math.min(1, K.seg(p, 0, .03), 1 - K.seg(p, .965, 1)) : 1;
     c.lineCap = 'round'; c.lineJoin = 'round'; c.setLineDash([]); c.lineDashOffset = 0;
     c.save(); it.sk.draw(c, p); c.restore();
   }
-  function size(it) { const w = it.cv.clientWidth || W, d = Math.min(2, window.devicePixelRatio || 1); it.cv.width = Math.round(w * d); it.cv.height = Math.round(w * d * H / W); it.s = it.cv.width / W; }
+  function size(it) { const w = it.cv.clientWidth || it.w, d = Math.min(2, window.devicePixelRatio || 1); it.cv.width = Math.round(w * d); it.cv.height = Math.round(w * d * it.h / it.w); it.s = it.cv.width / it.w; }
   K.S.sort((a, b) => a.n - b.n).forEach(sk => {
-    const fig = document.createElement('figure'); fig.className = 'sk'; fig.id = 's' + sk.n;
-    const cv = document.createElement('canvas'); cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', sk.name + '. ' + sk.says);
+    const fig = document.createElement('figure'); fig.className = 'sk' + (sk.wide ? ' sk--wide' : ''); fig.id = 's' + (sk.tag || sk.n);
+    const cv = document.createElement('canvas'); if (sk.w) cv.style.aspectRatio = sk.w + ' / ' + sk.h; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', sk.name + '. ' + sk.says);
     const cap = document.createElement('figcaption'), b = document.createElement('b'), i = document.createElement('i'), sp = document.createElement('span');
-    i.textContent = sk.n; b.appendChild(i); b.appendChild(document.createTextNode(' ' + sk.name)); sp.textContent = sk.says;
+    i.textContent = sk.tag || sk.n; b.appendChild(i); b.appendChild(document.createTextNode(' ' + sk.name)); sp.textContent = sk.says;
     cap.appendChild(b); cap.appendChild(sp); fig.appendChild(cv); fig.appendChild(cap); host.appendChild(fig);
-    items.push({ sk, cv, ctx: cv.getContext('2d'), vis: false, s: 1 });
+    items.push({ sk, cv, ctx: cv.getContext('2d'), vis: false, s: 1, w: sk.w || W, h: sk.h || H });
   });
   const still = () => items.forEach(it => render(it, it.sk.still));
   function frame(now, all) { const t = (now - t0 - paused) / 1000; items.forEach(it => { if (it.vis || all) render(it, (t % it.sk.dur) / it.sk.dur); }); }
