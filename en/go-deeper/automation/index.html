@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fcf9f8" />
+  <title>What is automation? A plain explanation | pleko</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="What automation is, how it works and where it breaks, with a real example. No jargon, and no AI needed to understand it." />
+  <link rel="canonical" href="https://pleko.es/en/go-deeper/automation/" />
+
+  <!-- Open Graph: controls how this page looks when shared on LinkedIn, Slack, etc. -->
+  <meta property="og:title" content="What is automation? A plain explanation | pleko" />
+  <meta property="og:description" content="What automation is, how it works and where it breaks, with a real example. No jargon, and no AI needed to understand it." />
+  <meta property="og:image" content="https://pleko.es/og/home-en.png?v=3" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="pleko: I automate and simplify your repetitive work. Automation and AI for people and businesses." />
+  <meta property="og:url" content="https://pleko.es/en/go-deeper/automation/" />
+  <meta property="og:site_name" content="pleko.es" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Favicons: the pleko "p" mark (teal p with a burnt orange dot on a cream tile) -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=4" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png?v=4" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4" />
+
+  <!-- Language versions of this page, so search engines pair them up. -->
+  <link rel="alternate" hreflang="es" href="https://pleko.es/a-fondo/automatizacion/" />
+  <link rel="alternate" hreflang="en" href="https://pleko.es/en/go-deeper/automation/" />
+  <link rel="alternate" hreflang="x-default" href="https://pleko.es/a-fondo/automatizacion/" />
+
+  <!-- Fonts (Inter + Literata) are served from pleko.es itself: see /fonts/ and the
+       @font-face rules at the top of style.css. The two used above the fold load first. -->
+  <link rel="preload" href="/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link rel="stylesheet" href="/style.css?v=75" />
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="1256b5eb-6801-4aba-b1ee-9b3b61d7affc"></script>
+</head>
+<body>
+  <a class="skip-link" href="#top">Skip to content</a>
+
+  <!-- ============ MENU BAR ============
+       Sticks to the top of the window while scrolling (position: sticky in style.css). -->
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a href="/en/" class="brand" aria-label="pleko, home">
+        <img src="/pleko-logo.svg?v=2" alt="pleko" class="brand__logo" width="314" height="116" />
+      </a>
+      <nav class="menu" aria-label="Menu">
+        <a href="/en/services/">Services</a>
+        <a href="/en/#how-i-work">How I work</a>
+        <a href="/en/about/">About</a>
+        <a href="/en/faq/">FAQ</a>
+        <details class="menu-more">
+          <summary>Resources</summary>
+          <div class="menu-more__panel">
+            <a href="/en/blog/">Blog</a>
+            <a href="/en/ai-glossary/">AI glossary</a>
+            <a href="/en/ai-with-judgement/">AI with judgement</a>
+          </div>
+        </details>
+      </nav>
+      <a href="/en/#book" class="btn btn--primary header-cta" tabindex="-1" aria-hidden="true">Book a call</a>
+      <div class="lang-toggle" aria-label="Language">
+        <a href="/a-fondo/automatizacion/">ES</a>
+        <a href="/en/go-deeper/automation/" aria-current="page">EN</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <article class="post">
+      <div class="wrap">
+        <header class="post__head">
+          <p class="section-label"><a href="/en/go-deeper/">Go deeper</a> · 1 of 4</p>
+          <h1 class="h2">Automation: the same steps, <em class="voice">without you doing them</em>.</h1>
+          <p class="lead">An automation is a set of steps you would otherwise do by hand, written down once so a tool does them the same way every time. There is no thinking involved, and that is the point.</p>
+        </header>
+        <div class="post__body">
+          <h2>In one minute</h2>
+          <ul><li>An automation is a recipe: when this happens, do that, then that.</li><li>It decides nothing. It follows the steps you agreed, every time.</li><li>It works best on work that is frequent, dull and always the same shape.</li></ul>
+          <h2>How it works</h2>
+          <p>Every automation has three parts.</p>
+          <p>Something starts it. That is the <a href="/en/ai-glossary/#t-trigger">trigger</a>: a form is sent, an email arrives, or the clock reaches 08:00.</p>
+          <p>Then come the steps, one after another: copy this, create that, send the other. Together they are the <a href="/en/ai-glossary/#t-workflow">workflow</a>.</p>
+          <p>And the tools need a way to pass information to each other. That is an <a href="/en/ai-glossary/#t-integracion">integration</a>, and it usually goes through a door called an <a href="/en/ai-glossary/#t-api">API</a>.</p>
+          <p>Here is an everyday case. Someone fills in the contact form on a website. Before anyone has read it, the enquiry is saved in the client list and the owner gets a message on their phone. Nobody did either by hand.</p>
+          <p>There is no AI in that. Nothing is being understood or written. A form arrives and two things happen. Most useful automations are this plain, and plain is what makes them reliable.</p>
+          <h2>What it is good at</h2>
+          <ul><li><strong>Work that repeats.</strong> Every enquiry, every invoice, every Monday.</li><li><strong>Moving information between tools,</strong> so nobody copies and pastes.</li><li><strong>Remembering.</strong> Follow-ups, reminders, the payment nobody chased.</li><li><strong>Telling you.</strong> A summary each morning, and an alert when something needs you.</li></ul>
+          <h2>Where it breaks</h2>
+          <p>An automation does exactly what it was told, including when that is wrong. Three honest limits:</p>
+          <ul><li><strong>It can’t handle surprises.</strong> If a client answers with a question where a yes was expected, a plain automation is stuck. Reading a messy email takes the next piece, AI.</li><li><strong>It copies your mess.</strong> Automate a muddled process and you get the muddle, faster. That is why I simplify first and automate second.</li><li><strong>It can stop without telling anyone.</strong> A tool changes, a password expires, and the steps no longer run. So every flow I build warns you when it fails.</li></ul>
+          <p>It also needs looking after. Not much, but never nothing.</p>
+          <h2>Words you’ll hear</h2>
+          <p><a href="/en/ai-glossary/#t-trigger">Trigger</a> · <a href="/en/ai-glossary/#t-workflow">Workflow</a> · <a href="/en/ai-glossary/#t-integracion">Integration</a> · <a href="/en/ai-glossary/#t-api">API</a> · <a href="/en/ai-glossary/#t-webhook">Webhook</a> · <a href="/en/ai-glossary/#t-low-code">Low-code / no-code</a> · <a href="/en/ai-glossary/#t-fuente-unica">Single source of truth</a></p>
+          <p>Each one has a one-line meaning in the <a href="/en/ai-glossary/">AI glossary</a>.</p>
+          <h2>Where this fits in your business</h2>
+          <p>Look for a job that passes three tests:</p>
+          <ol><li>You do it at least once a week.</li><li>It is the same steps each time.</li><li>It doesn’t need your judgement, only your time.</li></ol>
+          <p>The usual suspects: the quote after a call, the invoice once the job is done, the payment reminder, and putting a new enquiry where you will see it.</p>
+          <p><strong>Something to try this week.</strong> For five working days, make a mark on paper each time you copy something from one place to another. The places with the most marks are where to start.</p>
+          <h2>Next</h2>
+          <p>Automation follows steps. It cannot read a messy email or write a reply. For that you need the next piece: <a href="/en/go-deeper/ai/"><strong>AI, explained <span class="arrow" aria-hidden="true">→</span></strong></a></p>
+          <p>If you would rather look at your own work together, <a href="/en/#book">get in touch</a>.</p>
+        </div>
+        <p class="subpage-note"><a href="/en/go-deeper/">← Go deeper</a></p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <span>&copy; <span id="year"></span> pleko</span>
+      <nav class="footer-links" aria-label="Links">
+        <a href="/en/faq/">FAQ</a>
+        <a href="/en/services/pricing/">Services and pricing</a>
+        <a href="https://www.linkedin.com/in/areizos/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="/en/blog/">Blog</a>
+        <a href="/en/privacy/">Privacy</a>
+        <a href="/en/legal-notice/">Legal notice</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // Small touch of JS: keep the copyright year correct without editing it by hand.
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+  <!--
+    Cal.com embed — this is Cal.com's own standard snippet (copied as-is from
+    their embed instructions, not something hand-written), it just loads
+    their booking widget script. Any element with data-cal-link (the
+    booking button in the contact section) opens the calendar in a pop-up,
+    themed with pleko's teal.
+  -->
+  <script type="text/javascript">
+    (function (C, A, L) {
+      let p = function (a, ar) { a.q.push(ar); };
+      let d = C.document;
+      C.Cal = C.Cal || function () {
+        let cal = C.Cal;
+        let ar = arguments;
+        if (!cal.loaded) {
+          cal.ns = {};
+          cal.q = cal.q || [];
+          d.head.appendChild(d.createElement("script")).src = A;
+          cal.loaded = true;
+        }
+        if (ar[0] === L) {
+          const api = function () { p(api, arguments); };
+          const namespace = ar[1];
+          api.q = api.q || [];
+          if (typeof namespace === "string") {
+            cal.ns[namespace] = cal.ns[namespace] || api;
+            p(cal.ns[namespace], ar);
+            p(cal, ["initNamespace", namespace]);
+          } else p(cal, ar);
+          return;
+        }
+        p(cal, ar);
+      };
+    })(window, "https://app.cal.com/embed/embed.js", "init");
+
+    // Started by site.js once the page has loaded, or as soon as someone
+    // heads for the booking button, so it doesn't slow the first paint.
+    window.plekoLoadCal = function () {
+      window.plekoLoadCal = function () {}; // only once
+      Cal("init", { origin: "https://cal.com" });
+      Cal("ui", {
+        styles: { branding: { brandColor: "#006565" } },
+        hideEventTypeDetails: false,
+        layout: "month_view",
+      });
+    };
+  </script>
+    <script src="/site.js?v=18" defer></script>
+  <script src="/corner-card.js?v=11" defer></script>
+</body>
+</html>
