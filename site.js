@@ -176,57 +176,13 @@
     });
   }
 
-  /* ---------- Booking calendar and questionnaire load when needed --------
-     Cal.com and Tally are fetched after the page has finished loading, or
-     straight away if someone heads for one of their buttons first. */
+  /* ---------- Booking calendar loads when needed -------------------------
+     Cal.com is fetched after the page has finished loading, or straight
+     away if someone heads for one of its buttons first. */
   var calButtons = document.querySelectorAll('[data-cal-link]');
   function loadCal() {
     if (typeof window.plekoLoadCal === 'function') window.plekoLoadCal();
   }
-
-  var tallyState = 'idle'; // idle → loading → ready
-  var tallyWaiting = [];
-  function loadTally(callback) {
-    if (callback) tallyWaiting.push(callback);
-    if (tallyState === 'ready') return flushTally();
-    if (tallyState === 'loading') return;
-    tallyState = 'loading';
-    var s = document.createElement('script');
-    s.src = 'https://tally.so/widgets/embed.js';
-    s.async = true;
-    s.onload = function () { tallyState = 'ready'; flushTally(); };
-    s.onerror = function () { tallyState = 'failed'; flushTally(); };
-    document.head.appendChild(s);
-  }
-  function flushTally() {
-    var waiting = tallyWaiting;
-    tallyWaiting = [];
-    waiting.forEach(function (fn) { fn(); });
-  }
-
-  // The questionnaire buttons are plain links to the form; with Tally loaded
-  // they open it in a pop-up over the page instead.
-  document.querySelectorAll('[data-tally-form]').forEach(function (link) {
-    link.addEventListener('click', function (event) {
-      if (event.metaKey || event.ctrlKey || event.shiftKey) return; // new tab: let the link work
-      event.preventDefault();
-      var open = function () {
-        if (window.Tally && typeof window.Tally.openPopup === 'function') {
-          window.Tally.openPopup(link.getAttribute('data-tally-form'), {
-            layout: 'modal',
-            width: 640,
-            hiddenFields: utm
-          });
-        } else {
-          window.location.href = link.href;
-        }
-      };
-      loadTally(open);
-    });
-    ['pointerenter', 'focus', 'touchstart'].forEach(function (type) {
-      link.addEventListener(type, function () { loadTally(); }, { passive: true, once: true });
-    });
-  });
 
   calButtons.forEach(function (btn) {
     ['pointerenter', 'focus', 'touchstart'].forEach(function (type) {
@@ -264,7 +220,6 @@
   function afterLoad() {
     whenIdle(function () {
       if (calButtons.length) loadCal();
-      if (document.querySelector('[data-tally-form]')) loadTally();
     });
   }
   if (document.readyState === 'complete') afterLoad();
@@ -447,7 +402,7 @@
   function tagLink(a) {
     var host = '';
     try { host = new URL(a.href).hostname; } catch (e) { return; }
-    if (!/(^|\.)(cal\.com|tally\.so|typeform\.com)$/.test(host)) return;
+    if (!/(^|\.)(cal\.com|typeform\.com)$/.test(host)) return;
     var url = new URL(a.href);
     UTM_KEYS.forEach(function (k) { if (utm[k] && !url.searchParams.has(k)) url.searchParams.set(k, utm[k]); });
     a.href = url.toString();
@@ -541,7 +496,7 @@
       return;
     }
 
-    var name = (el.hasAttribute('data-tally-form') || href.indexOf('buy.stripe.com/') !== -1) ? 'click-diagnostico' :
+    var name = (el.hasAttribute('data-needs-check') || href.indexOf('buy.stripe.com/') !== -1) ? 'click-diagnostico' :
       href.indexOf('wa.me/') !== -1 ? 'click-whatsapp' :
       (el.hasAttribute('data-cal-link') || href.indexOf('mailto:') === 0 || href.indexOf('#reserva') !== -1 || href.indexOf('#book') !== -1) ? 'click-contacto' : '';
     if (name) umTrack(name, { location: placeOf(el) });
