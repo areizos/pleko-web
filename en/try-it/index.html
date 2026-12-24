@@ -38,7 +38,7 @@
   <link rel="preload" href="/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin />
 
-  <link rel="stylesheet" href="/style.css?v=75" />
+  <link rel="stylesheet" href="/style.css?v=76" />
     <!-- Structured data for search engines. -->
   <script type="application/ld+json">
 {
@@ -117,9 +117,10 @@
           <ul class="demo__legend">
             <li><span class="demo__badge demo__badge--live">Live</span> it really runs, right here.</li>
             <li><span class="demo__badge demo__badge--sim">Example</span> you can click through it, but with sample data.</li>
+            <li><span class="demo__badge demo__badge--real">Real</span> it happened, exactly as shown.</li>
           </ul>
           <p class="demo__private">What you type into these demos never leaves your browser: it isn't sent or stored anywhere.</p>
-          <nav class="demo__nav" aria-label="Demos"><a href="#demo-piezas">Connect the pieces</a><a href="#demo-datos">Sensitive-data detector</a><a href="#demo-citas">Booking receptionist</a></nav>
+          <nav class="demo__nav" aria-label="Demos"><a href="#demo-piezas">Connect the pieces</a><a href="#demo-datos">Sensitive-data detector</a><a href="#demo-citas">Booking receptionist</a><a href="#run-log">Run log</a></nav>
         </div>
       </div>
     </section>
@@ -146,7 +147,7 @@
             <div class="piezas__result"></div>
           </div>
         </div>
-        <p class="demo__how"><strong>How it's built:</strong> In tools like n8n or Make, each piece is one step. These examples use made-up data; in your business they would be your real forms, email and apps. Greyed-out pieces don't fit what you picked before.</p>
+        <p class="demo__how"><strong>How it's built:</strong> In tools like n8n or Make, each piece is one step. These examples use made-up data; in your business they would be your real forms, email and apps. Greyed-out pieces don't fit what you picked before. <a href="#run-log">See one that runs for real</a></p>
       </div>
     </section>
     <section class="subpage-block subpage-block--alt demo" id="demo-datos">
@@ -170,7 +171,7 @@
             <p class="detect__anon"></p>
           </div>
         </div>
-        <p class="demo__how"><strong>How it's built:</strong> Rules that recognise Spanish ID numbers (checking the letter), IBANs, phone numbers, emails, cards (with their check digit) and common first names. It all happens in your browser. No detection is perfect, which is why a person always checks what matters.</p>
+        <p class="demo__how"><strong>How it's built:</strong> Rules that recognise Spanish ID numbers (checking the letter), IBANs, phone numbers, emails, cards (with their check digit) and common first names. It all happens in your browser. No detection is perfect, which is why a person always checks what matters. <a href="#run-log">See one that runs for real</a></p>
       </div>
     </section>
     <section class="subpage-block demo" id="demo-citas" data-steps="[{&quot;key&quot;: &quot;servicio&quot;, &quot;q&quot;: &quot;Hi! I&#x27;m the Tijeras salon assistant. What can we do for you?&quot;, &quot;options&quot;: [&quot;Cut&quot;, &quot;Colour&quot;, &quot;Styling&quot;]}, {&quot;key&quot;: &quot;dia&quot;, &quot;q&quot;: &quot;Great. Which day suits you?&quot;, &quot;options&quot;: [&quot;Tuesday&quot;, &quot;Wednesday&quot;, &quot;Thursday&quot;]}, {&quot;key&quot;: &quot;hora&quot;, &quot;q&quot;: &quot;These slots are free. Which one would you like?&quot;, &quot;options&quot;: [&quot;10:00&quot;, &quot;12:30&quot;, &quot;17:00&quot;]}]" data-done="Done! See you on {dia} at {hora} for your {servicio}. I&#x27;ll send you a reminder the day before." data-reminder="Hi 👋 Just a reminder of your {servicio} tomorrow at {hora}. Reply YES to confirm or CHANGE if it no longer suits you.">
@@ -195,7 +196,30 @@
             </div>
           </div>
         </div>
-        <p class="demo__how"><strong>How it's built:</strong> In a real salon, the assistant reads the free slots from the calendar, saves the booking and schedules the reminder. Here everything is sample data: nothing gets booked.</p>
+        <p class="demo__how"><strong>How it's built:</strong> In a real salon, the assistant reads the free slots from the calendar, saves the booking and schedules the reminder. Here everything is sample data: nothing gets booked. <a href="#run-log">See one that runs for real</a></p>
+      </div>
+    </section>
+    <section class="subpage-block subpage-block--alt demo" id="run-log">
+      <div class="wrap">
+        <div class="section-head section-head--sub">
+          <span class="demo__badge demo__badge--real">Real</span>
+          <h2 class="h3-display">The run log</h2>
+          <p class="lead">The last runs of one of my own automations. Every morning at 08:00 it reads my inbox and sends me a summary on Telegram.</p>
+        </div>
+        <div class="slip" role="img" aria-label="Receipt listing six real runs of the morning email digest, all successful">
+          <p class="slip__h">Morning email digest</p>
+          <p class="slip__s">Gmail to Telegram · every day 08:00</p>
+          <ul class="slip__rows">
+            <li class="is-new"><span>Thu 24 Dec</span><span>08:00</span><span>1.0 s</span><span class="ok">ran</span></li>
+            <li><span>Wed 23 Dec</span><span>08:00</span><span>1.6 s</span><span class="ok">ran</span></li>
+            <li><span>Tue 22 Dec</span><span>08:00</span><span>1.4 s</span><span class="ok">ran</span></li>
+            <li><span>Mon 21 Dec</span><span>08:00</span><span>6.3 s</span><span class="ok">ran</span></li>
+            <li><span>Sun 20 Dec</span><span>08:00</span><span>2.7 s</span><span class="ok">ran</span></li>
+            <li><span>Sat 19 Dec</span><span>08:00</span><span>1.6 s</span><span class="ok">ran</span></li>
+          </ul>
+          <p class="slip__f">6 of 6 ran. A failed run would be printed here too.</p>
+        </div>
+        <p class="demo__how"><strong>How it's built:</strong> Gmail, n8n and Telegram. These lines are copied by hand from n8n each week. Last checked 24 Dec 2026.</p>
       </div>
     </section>
     <section class="subpage-block">
