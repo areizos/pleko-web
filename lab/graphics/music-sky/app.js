@@ -437,10 +437,14 @@ function fade(a,to,done){var st=a.volume,t0=performance.now();(function f(){var 
 function hush(){if(aud){var o=aud;aud=null;fade(o,0,function(){o.pause()})}sndFor=null;if(playing&&playing.pv){playing.pv=false;playing=null}}
 function sing(s){
   var key=s.n+' '+s.tr[0][0];sndFor=s;
-  function start(u){if(sndFor!==s||!snd)return;if(!u){return}var o=new Audio(u);o.volume=0;o.play().then(function(){if(sndFor!==s||!snd){o.pause();return}aud=o;fade(o,.7);playing=s;s.pv=true;
-    $('hint').textContent='♪ '+s.tr[0][0]+' · '+s.n+' · preview from Apple Music';$('hint').classList.remove('off')}).catch(function(){})}
+  function start(v){if(sndFor!==s||!snd||!v)return;var o=new Audio(v[0]);o.volume=0;o.play().then(function(){if(sndFor!==s||!snd){o.pause();return}aud=o;fade(o,.7);playing=s;s.pv=true;
+    $('hint').textContent='♪ '+v[1]+' · '+s.n+' · preview from Apple Music';$('hint').classList.remove('off')}).catch(function(){})}
   if(key in prev){start(prev[key]);return}
-  fetch('https://itunes.apple.com/search?media=music&entity=song&limit=1&term='+encodeURIComponent(key)).then(function(r){return r.json()}).then(function(j){prev[key]=j.results&&j.results[0]?j.results[0].previewUrl:null;start(prev[key])}).catch(function(){prev[key]=null});
+  fetch('https://itunes.apple.com/search?media=music&entity=song&limit=8&term='+encodeURIComponent(key)).then(function(r){return r.json()}).then(function(j){
+    var lo=function(t){return String(t||'').toLowerCase()},an=lo(s.n),tn=lo(s.tr[0][0]);
+    var same=(j.results||[]).filter(function(x){return x.previewUrl&&(lo(x.artistName).indexOf(an)>=0||an.indexOf(lo(x.artistName))>=0)});
+    var hit=same.filter(function(x){return lo(x.trackName).indexOf(tn)===0})[0]||same[0];
+    prev[key]=hit?[hit.previewUrl,hit.trackName]:null;start(prev[key])}).catch(function(){prev[key]=null});
 }
 function soundTick(now){
   if(!snd||now-sndT<400)return;sndT=now;
