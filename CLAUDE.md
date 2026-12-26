@@ -41,7 +41,7 @@ Static bilingual site (Spanish at `/`, English at `/en/`) on GitHub Pages.
 - Since 26 Dec 2026 (Alex: use them on top of the colours we already have). **Plum** `#8A3A73`, soft `#DDBFD3`. **Honey** `#D9A21B`, soft `#F3DFAC`.
 - Teal still leads and burnt orange keeps its own rules. Plum and honey are for telling things apart: charts, categories, illustrations, moving graphics. One colour, one meaning per screen.
 - Plum can carry text on light backgrounds. Honey is for shapes only, never text: it is too faint on white.
-- They do not go on the logo, main buttons or links. Live pages keep their look until Alex OKs a change.
+- They do not go on the logo, main buttons or links. Since 26 Dec 2026 (evening) Alex wants them on pleko.es too: use `--color-plum`, `--color-plum-soft`, `--color-honey`, `--color-honey-soft` from `style.css`. A change to a live page is still shown to Alex before and after.
 
 ## The calm rhythm (motion)
 
