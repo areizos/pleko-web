@@ -494,6 +494,36 @@ function clockCard(){
   });draw();
 }
 $('bclock').addEventListener('click',clockCard);
+/* ask my music: a question goes to a small AI flow that knows only the totals on this page */
+var ASK='https://n8n-t5ly.srv2030958.hstgr.cloud/webhook/pleko-music-sky-ask';
+function askCard(){
+  sel=null;
+  openCard(function(b){
+    b.appendChild(el('p','g','Ask my music'));
+    b.appendChild(el('h2',null,'Ask it anything'));
+    var f=el('form','match'),inp=el('input');inp.type='text';inp.maxLength=200;inp.placeholder='Who did Alex play most in 2019?';inp.setAttribute('aria-label','Your question');inp.autocomplete='off';f.appendChild(inp);
+    var trap=el('input');trap.type='text';trap.name='web';trap.tabIndex=-1;trap.autocomplete='off';trap.setAttribute('aria-hidden','true');trap.style.cssText='position:absolute;left:-9999px;height:0;width:0;border:0;padding:0';f.appendChild(trap);
+    var go2=el('button','pill dark','Ask');go2.type='submit';f.appendChild(go2);b.appendChild(f);
+    var eg=el('p');['What plays at 3 in the morning?','Which year was the quietest?','Who came back after years away?'].forEach(function(t,i){if(i)eg.appendChild(document.createTextNode(' · '));var l=el('a',null,t);l.href='#';l.addEventListener('click',function(e){e.preventDefault();inp.value=t;send()});eg.appendChild(l)});b.appendChild(eg);
+    var res=el('div');res.setAttribute('aria-live','polite');b.appendChild(res);
+    b.appendChild(el('p','it','An AI answers from the totals on this page and nothing else. It can be wrong. Your question is sent to it and not saved. pleko ⚡ Alex’s assistant (automatic message)'));
+    var busyQ=false;
+    function send(){var q=inp.value.trim();if(busyQ||q.length<4)return;busyQ=true;go2.disabled=true;res.textContent='';res.appendChild(el('p',null,'Looking…'));
+      fetch(ASK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:q,web:trap.value})}).then(function(r){return r.json()}).then(function(j){
+        res.textContent='';res.appendChild(el('h3',null,q));var p=el('p',null,String(j.answer||''));p.style.fontSize='18px';res.appendChild(p);
+        var hit=(j.artists||[]).map(function(n){return byName[n]}).filter(Boolean);
+        if(hit.length){var ol=el('ol');hit.forEach(function(s){var li=el('li'),nm=el('span','nm'),bt=el('a',null,s.n);bt.href='#';bt.addEventListener('click',function(e){e.preventDefault();select(s,true)});nm.appendChild(bt);nm.appendChild(el('small',null,(s.g==='?'?'Not sorted yet':gal[s.g].name)+' · '+fmt(s.h)+' hours'));li.appendChild(nm);ol.appendChild(li)});res.appendChild(ol)}
+        endGrow();if(gp)setGp(false);if(lost)setLost(false);if(night)setNight(false);
+        $('card').classList.add('on');
+        if(j.year&&j.year!==year){year=j.year;$('year').value=j.year;$('yr').textContent=j.year===2008?'iTunes years':j.year;$('ysub').textContent=(j.year===2008?'before streaming':eraOf(j.year))+' · '+fmt(meta.years[j.year]||0)+' hours';$('key').style.visibility='visible'}
+        if(hit.length){var s0=hit[0],z=Math.min(2.4,(W<760?40:60)/Math.max(radius(s0),8));hover=s0;go(z,s0.x,s0.yy+(W<760&&!d3?H*.2/z:0),true,s0.z)}
+        draw();kick();
+      }).catch(function(){res.textContent='';res.appendChild(el('p',null,'No answer came back. Try again in a moment.'))}).then(function(){busyQ=false;go2.disabled=false});
+    }
+    f.addEventListener('submit',function(e){e.preventDefault();send()});
+  });draw();
+}
+$('bask').addEventListener('click',askCard);
 $('bmore').addEventListener('click',function(){var l=this.parentNode.classList.toggle('less');this.textContent=l?'More':'Less';this.setAttribute('aria-expanded',l?'false':'true')});
 /* the opening film: under a minute, then the sky is yours */
 function filmStep(){
