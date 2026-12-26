@@ -95,8 +95,8 @@ h1 em{font-style:italic}
 .steps b{display:block;font-family:var(--serif);font-weight:500;font-size:20px;line-height:1.25;color:var(--ink)}
 .card .steps li span{font-size:14px;color:#33504f;display:block;white-space:normal}
 .card input[type=range]{accent-color:#006565}
-#bmore{display:none}
-@media (max-width:760px){#bmore{display:inline-block}.acts.less .pill:nth-child(n+5):not(#bmore){display:none}}
+.acts.less .pill:nth-child(n+7):not(#bmore){display:none}
+@media (max-width:760px){.acts.less .pill:nth-child(n+5):not(#bmore){display:none}}
 .tour{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);width:min(560px,calc(100% - 24px));background:var(--paper);color:var(--ink);border-radius:16px;padding:16px 16px 12px;box-shadow:0 12px 32px rgba(0,40,40,.35);display:none}
 .tour.on{display:block}
 .tour p{margin:0 0 12px;font-family:var(--serif);font-size:18px;line-height:1.5}
@@ -132,15 +132,15 @@ h1 em{font-style:italic}
     <button class="pill" id="bfilm">Play the film</button>
     <button class="pill" id="bask">Ask my music</button>
     <button class="pill" id="btour">Take the tour</button>
-    <button class="pill" id="bgrow" aria-pressed="false">Watch it grow</button>
     <button class="pill" id="b3d" aria-pressed="false">3D</button>
+    <button class="pill" id="bsound" aria-pressed="false">Sound</button>
+    <button class="pill" id="bmatch">Find your star</button>
+    <button class="pill" id="bgrow" aria-pressed="false">Watch it grow</button>
     <button class="pill" id="blost" aria-pressed="false">Lost loves</button>
     <button class="pill" id="bnight" aria-pressed="false">Night and day</button>
     <button class="pill" id="bclock">Around the clock</button>
     <button class="pill" id="bgp" aria-pressed="false">Guilty pleasures</button>
-    <button class="pill" id="bsound" aria-pressed="false">Sound</button>
     <button class="pill" id="bcorner">Songs from here</button>
-    <button class="pill" id="bmatch">Find your star</button>
     <button class="pill" id="bpic">Save a picture</button>
     <button class="pill" id="bhow">How this was made</button>
     <button class="pill" id="bmore" aria-expanded="false">More</button>
@@ -180,6 +180,6 @@ h1 em{font-style:italic}
   </div>
 </div>
 
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>
