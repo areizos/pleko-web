@@ -57,6 +57,8 @@
   var days = [].slice.call(week.querySelectorAll('.lv-day'));
   var timers = [], paused = false, visible = false, m = 41, done = 0, saved = 0;
   function svg(k) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + IC[k] + '</svg>'; }
+  /* What a row is about: money, people or the rest. Coloured only when the laptop has the class lv--kinds. */
+  function KIND(k) { return /^(mail|cam|pay)$/.test(k) ? 'money' : /^(chat|bell|form|user)$/.test(k) ? 'people' : 'work'; }
   function num(h) { var s = String(h); return en ? s : s.replace('.', ','); }
   function meter() {
     var p = done / EV.length; ring.style.setProperty('--p', p * 100); ring.classList.toggle('zero', done === 0);
@@ -89,7 +91,7 @@
   function clearDays() { days.forEach(function (x, k) { x.classList.remove('now'); got[k] = 0; bar(k, false); }); }
   function row(e, state) {
     var r = document.createElement('div'); r.className = 'lv-row ' + state;
-    r.innerHTML = '<span class="lv-ic">' + svg(e[0]) + '</span><div><b></b><small></small></div><span class="lv-st"></span>';
+    r.innerHTML = '<span class="lv-ic lv-ic--' + KIND(e[0]) + '">' + svg(e[0]) + '</span><div><b></b><small></small></div><span class="lv-st"></span>';
     r.querySelector('b').textContent = state === 'ok' && e[7] ? e[7] : e[5]; r.querySelector('small').textContent = e[6];
     r.querySelector('.lv-st').textContent = state === 'ok' ? (e[3] ? T.yes : T.done) : T.work;
     return r;

@@ -128,6 +128,10 @@
   --color-border: #e3e8e7;             /* hairline dividers between sections and cards */
   --color-dark: #0b3d3d;               /* dark teal — closing booking band */
   --color-signal: #cc5500;             /* burnt orange — tiny details only (section dots), never buttons */
+  /* Plum and honey (26 Dec 2026): to tell things apart in charts and illustrations. One colour, one
+     meaning per screen. Never on the logo, main buttons or links. Honey is for shapes, never text. */
+  --color-plum: #8a3a73;  --color-plum-soft: #ddbfd3;
+  --color-honey: #d9a21b; --color-honey-soft: #f3dfac;
 
   /* Type */
   --font-sans: "Source Sans 3", "Source Sans 3 Fallback", ui-sans-serif, system-ui, sans-serif;

@@ -25,6 +25,8 @@
 .lv-row b{display:block;font-size:13px;font-weight:600;color:#0b3d3d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lv-row small{display:block;font-size:11px;color:#6b7d7a;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lv-ic{flex:none;width:28px;height:28px;border-radius:7px;background:#e1f5ee;display:grid;place-items:center}
+.lv--kinds .lv-ic--money{background:#f3dfac}.lv--kinds .lv-ic--money svg{stroke:#0b3d3d}
+.lv--kinds .lv-ic--people{background:#ddbfd3}.lv--kinds .lv-ic--people svg{stroke:#8a3a73}
 .lv-ic svg{width:16px;height:16px;stroke:#006565;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .lv-st{position:relative;flex:none;font-size:10.5px;font-weight:600;padding:3px 8px;border-radius:99px;background:#f1f1ef;color:#7a7f7e;white-space:nowrap;border:1px solid transparent;transition:background .5s,color .5s,border-color .5s,transform .2s}
 .lv-row.on{border-color:#006565;box-shadow:0 0 0 3px #8ff6d0}
