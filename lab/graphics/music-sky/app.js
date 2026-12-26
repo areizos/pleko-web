@@ -3,6 +3,8 @@
 var cv=document.getElementById('sky'),cx=cv.getContext('2d');
 var W=0,H=0,DPR=1,S=1,TX=0,TY=0,meta=null,stars=[],byName={},sel=null,hover=null,year=0,gal={},lost=false,night=false,playing=null,noPics=false,dust=[];
 var d3=false,yaw=0,pitch=0,PV=[0,0,0],order=[],lastTouch=0,lastT=0,MID=[0,0];
+var grow=0,you=null,snd=false,aud=null,sndFor=null,sndWait=null,sndT=0,prev={};
+var SPD={m:.5,f:.6,j:.7,t:.7,r:.8,s:.9,a:1,l:1.1,p:1.3,e:1.4,d:1.6,h:1.8};
 var GZ={a:0,e:-300,p:250,d:-150,h:350,t:-350,s:200,r:-250,f:300,m:-450,j:450,l:-100};
 var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var $=function(i){return document.getElementById(i)};
@@ -51,7 +53,7 @@ function zoomAt(f,px,py){
   TX=px-(px-TX)*f;TY=py-(py-TY)*f;S=n;fly=null;draw();
 }
 function project(){
-  var i,o,list=stars.concat(meta.gal);
+  var i,o,list=stars.concat(meta.gal);if(you)list.push(you);
   if(!d3){for(i=0;i<list.length;i++){o=list[i];o.sx=o.x*S+TX;o.sy=(o.yy!=null?o.yy:o.y)*S+TY;o.sk=S;o.fade=1}order=stars;return}
   var cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),Dw=1100/S+300,oy=(W<760&&$('card').classList.contains('on'))?-H*.2:0;
   for(i=0;i<list.length;i++){o=list[i];
@@ -64,6 +66,7 @@ function project(){
 }
 function hoursIn(s){return year?(s.y[year]||0):s.h}
 function radius(s){
+  if(grow){var gy=Math.floor(grow),c=s.cum[gy]||0,c0=s.cum[gy-1]||0;c=c0+(c-c0)*(grow-gy);return c>0?Math.max(1.2,s.r*Math.sqrt(c/s.h)):0}
   if(!year)return s.r;
   var h=s.y[year]||0;
   return h?3+2.6*Math.sqrt(h):Math.max(2.5,s.r*.3);
@@ -103,10 +106,12 @@ function draw(now){
   for(i=0;i<order.length;i++){s=order[i];if(!s.sk)continue;
     r=radius(s)*s.sk;x=s.sx;y=s.sy;
     if(x<-r-80||x>W+r+80||y<-r-40||y>H+r+40)continue;
+    if(grow&&!r)continue;
     var hy=hoursIn(s),un=s.g==='?',a,fill;
     if(night){fill=s.nt==null?'rgba('+PAPER+',.1)':s.nt>=meta.night+.08?'rgba(221,191,211,.95)':s.nt<=meta.night-.08?'rgba(243,223,172,.95)':'rgba('+PAPER+',.3)'}
     else if(lost){fill=s.lost?'rgba(221,191,211,'+(.9+.1*Math.sin(tw+s.ph))+')':'rgba('+PAPER+',.1)'}
-    else if(!year){a=un?.3:.86+.12*Math.sin(tw+s.ph);fill='rgba('+(un?MINT:PAPER)+','+a+')'}
+    else if(grow){var nw=(s.y[Math.floor(grow)]||0)>s.h*.12;fill=nw?'rgba(240,162,74,.95)':'rgba('+(s.g==='?'?MINT:PAPER)+','+(s.g==='?'?.3:.85)+')'}
+    else if(!year){a=un?.3:.8+.2*Math.sin(tw*s.sp+s.ph);if(!un&&!still)r*=1+.05*Math.sin(tw*s.sp+s.ph);fill='rgba('+(un?MINT:PAPER)+','+a+')'}
     else if(s.f>year){fill='rgba('+PAPER+',.1)'}
     else if(hy){a=.8+.2*Math.sin(tw+s.ph);fill='rgba(240,162,74,'+a+')'}
     else fill='rgba('+MINT+',.3)';
@@ -115,14 +120,16 @@ function draw(now){
     cx.globalAlpha=s.fade;cx.fillStyle=fill;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill();cx.globalAlpha=1;
     // artist photo inside the biggest stars, once you are close
     var pic=null;
-    if(s.id&&r>26&&!lost&&!night&&!noPics&&!(year&&s.f>year)){pic=thumb('artist',s.id);
+    if(s.id&&r>26&&!grow&&!lost&&!night&&!noPics&&!(year&&s.f>year)){pic=thumb('artist',s.id);
       if(pic){cx.save();cx.beginPath();cx.arc(x,y,r-2,0,7);cx.clip();cx.globalAlpha=year&&!hy?.45:1;cx.drawImage(pic,x-r,y-r,r*2,r*2);cx.restore()}}
     if(year&&s.f===year){cx.strokeStyle='#D9A21B';cx.lineWidth=2;cx.beginPath();cx.arc(x,y,r+4,0,7);cx.stroke();cx.lineWidth=1}
     if(s===playing){var pr=r+7+(still?0:3*Math.sin(now/1000*Math.PI));cx.strokeStyle='#F0A24A';cx.lineWidth=3;cx.beginPath();cx.arc(x,y,pr,0,7);cx.stroke();cx.lineWidth=1}
     if(!year&&!lost&&!night&&s===meta.top){cx.fillStyle='#cc5500';cx.beginPath();cx.arc(x+r*.72,y-r*.72,Math.max(2.5,Math.min(6,r*.14)),0,7);cx.fill()}
     if(s===sel||s===hover){cx.strokeStyle='rgba('+PAPER+',.95)';cx.lineWidth=1.5;cx.beginPath();cx.arc(x,y,r+7,0,7);cx.stroke();cx.lineWidth=1}
     var show=s===sel||s===hover||(night?s.nt!=null&&Math.abs(s.nt-meta.night)>=.08&&r>5.5:lost?s.lost&&r>4:(year?(hy&&r>5.5):(r>(un?7:5.5))));
+    if(grow)show=r>9*Math.min(1,s.sk/S*1.2)&&r>6;
     if(show)labels.push([s,x,y,r,hy,!!pic]);
+    if(grow){continue}
     // albums when close: covers if Spotify gave one, dots if not
     if(s.al.length&&r>40&&!lost&&(!year||hy)){
       for(k=0;k<s.al.length;k++){
@@ -182,6 +189,12 @@ function draw(now){
       cx.fillStyle='rgba('+PAPER+','+ga+')';cx.fillText(q.t,q.x,q.y+1)});
   }
 }
+function drawYou(now){
+  if(!you||!you.sk)return;var x=you.sx,y=you.sy,r=Math.max(7,9*you.sk),p=still?0:2*Math.sin(now/3000*Math.PI);
+  cx.fillStyle='#D9A21B';cx.beginPath();cx.arc(x,y,r,0,7);cx.fill();
+  cx.strokeStyle='#F3DFAC';cx.lineWidth=2;cx.beginPath();cx.arc(x,y,r+6+p,0,7);cx.stroke();cx.lineWidth=1;
+  cx.font='600 15px "Source Sans 3",system-ui,sans-serif';cx.textAlign='center';cx.textBaseline='top';cx.fillStyle='#F3DFAC';cx.fillText('You',x,y+r+10);
+}
 function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath()}
 
 var idle=false;
@@ -194,10 +207,13 @@ function loop(now){
     if(t>=1)fly=null;
   }
   else if(d3&&!still&&lastT&&now-lastTouch>4000&&ti<0&&!$('card').classList.contains('on'))yaw+=(now-lastT)*.00005;
+  if(grow&&lastT){grow+=(now-lastT)/1700;var gyr=Math.floor(grow);if(grow>=2027){endGrow()}else if(gyr!==growShown){growShown=gyr;$('yr').textContent=gyr===2008?'iTunes years':gyr;$('ysub').textContent=(gyr===2008?'before streaming':eraOf(gyr))+' · '+fmt(meta.cum[gyr])+' hours so far';$('year').value=gyr}}
   lastT=now;
-  draw(now);
-  if(!still||fly)requestAnimationFrame(loop);else idle=true;
+  draw(now);drawYou(now);soundTick(now);
+  if(!still||fly||grow)requestAnimationFrame(loop);else idle=true;
 }
+var growShown=0;
+function endGrow(){if(!grow)return;grow=0;growShown=0;$('bgrow').setAttribute('aria-pressed','false');$('bgrow').textContent='Watch it grow';setYear(2007,true)}
 function kick(){if(still&&idle){idle=false;requestAnimationFrame(loop)}}
 
 function pick(px,py){
@@ -209,7 +225,8 @@ function pick(px,py){
 
 /* the card: one artist, the songs of a year, or how this was made */
 function openCard(build){var b=$('cbody');b.textContent='';build(b);$('card').classList.add('on');$('card').scrollTop=0;$('hint').classList.add('off')}
-function closeCard(){$('card').classList.remove('on');$('cbody').textContent='';sel=null;playing=null;draw()}
+function setLink(s){try{history.replaceState(null,'',s?'?a='+encodeURIComponent(s.n).replace(/%20/g,'+'):location.pathname)}catch(e){}}
+function closeCard(){setLink(null);$('card').classList.remove('on');$('cbody').textContent='';sel=null;playing=null;draw()}
 function play(id,title,artist){
   var p=$('player');if(!p)return;p.textContent='';playing=byName[artist]||sel||null;
   var f=el('iframe');f.src=SP+'embed/track/'+id+'?utm_source=generator';f.title='Spotify player: '+title;f.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';f.loading='lazy';
@@ -222,7 +239,7 @@ function songRow(name,id,sub,right){
   if(sub)n.appendChild(el('small',null,sub));li.appendChild(n);
   if(right)li.appendChild(el('span',null,right));return li;
 }
-function select(s,flyTo){
+function select(s,flyTo){setLink(s);
   if(!s){closeCard();return}
   sel=s;
   openCard(function(b){
@@ -243,6 +260,7 @@ function select(s,flyTo){
     if(s.lost)notes.push('A lost love: last on repeat in '+(s.last===2008?'the iTunes years':s.last)+'.');
     if(notes.length)b.appendChild(el('p','it',notes.join(' ')));
     var sv=el('button','pill dark','Save a picture');sv.addEventListener('click',function(){sharePic(s.n+' in Alex’s music sky',fmt(s.h)+' hours · '+fmt(s.p)+' plays')});b.appendChild(sv);
+    var cl=el('button','pill dark','Copy link');cl.style.marginLeft='8px';cl.addEventListener('click',function(){var t=this;if(navigator.clipboard)navigator.clipboard.writeText(location.href).then(function(){t.textContent='Link copied';setTimeout(function(){t.textContent='Copy link'},2000)})});b.appendChild(cl);
     var pl=el('div');pl.id='player';pl.style.marginTop='16px';b.appendChild(pl);
     if(s.tr.length){b.appendChild(el('h3',null,'Most played songs'));var ol=el('ol');
       s.tr.forEach(function(t){var hit=meta.hits[s.n+'|'+t[0]];ol.appendChild(songRow(t[0],t[1],null,hit?hit+' plays':null))});b.appendChild(ol)}
@@ -284,21 +302,27 @@ function howMade(){
 function matchCard(){
   sel=null;
   openCard(function(b){
-    b.appendChild(el('p','g','Do we match?'));
+    b.appendChild(el('p','g','Find your star'));
     b.appendChild(el('h2',null,'Name three artists you love'));
     var f=el('form','match'),ins=[];
     for(var i=0;i<3;i++){var inp=el('input');inp.type='text';inp.setAttribute('list','names');inp.setAttribute('aria-label','Artist '+(i+1));inp.placeholder='Artist '+(i+1);inp.autocomplete='off';ins.push(inp);f.appendChild(inp)}
     var go2=el('button','pill dark','Look in the sky');go2.type='submit';f.appendChild(go2);b.appendChild(f);
     var res=el('div');b.appendChild(res);
     f.addEventListener('submit',function(e){e.preventDefault();res.textContent='';var hit=0,asked=0,ol=el('ol');
-      ins.forEach(function(inp){var v=inp.value.trim().toLowerCase();if(!v)return;asked++;
+      var found=[];ins.forEach(function(inp){var v=inp.value.trim().toLowerCase();if(!v)return;asked++;
         var s=stars.filter(function(s){return s.n.toLowerCase()===v})[0]||stars.filter(function(s){return s.n.toLowerCase().indexOf(v)===0})[0];
         var li=el('li'),n=el('span','nm');
-        if(s){hit++;var bt=el('a',null,s.n);bt.href='#';bt.addEventListener('click',function(ev){ev.preventDefault();select(s,true)});n.appendChild(bt);n.appendChild(el('small',null,(s.g==='?'?'Not sorted yet':gal[s.g].name)+' · '+fmt(s.h)+' hours'));li.appendChild(n);li.appendChild(el('span',null,'Yes'))}
+        if(s){hit++;found.push(s);var bt=el('a',null,s.n);bt.href='#';bt.addEventListener('click',function(ev){ev.preventDefault();select(s,true)});n.appendChild(bt);n.appendChild(el('small',null,(s.g==='?'?'Not sorted yet':gal[s.g].name)+' · '+fmt(s.h)+' hours'));li.appendChild(n);li.appendChild(el('span',null,'Yes'))}
         else{n.textContent=inp.value.trim();n.appendChild(el('small',null,'Not among my '+stars.length+' most played'));li.appendChild(n);li.appendChild(el('span',null,'No'))}
         ol.appendChild(li)});
       if(!asked)return;
       res.appendChild(el('h3',null,hit+' of '+asked+' in my sky'));res.appendChild(ol);
+      if(found.length){var wx=0,wy=0,wz=0,gc={};found.forEach(function(s){wx+=s.x;wy+=s.yy;wz+=s.z;if(s.g!=='?')gc[s.g]=(gc[s.g]||0)+1});
+        you={x:wx/found.length,yy:wy/found.length+(found.length===1?found[0].r+26:0),z:wz/found.length};
+        var best=null,bd=1e9;meta.gal.forEach(function(g){var d=Math.hypot(g.x-you.x,g.y-you.yy);if(d<bd){bd=d;best=g}});
+        res.appendChild(el('p',null,'You have a star now, the honey one marked “You”. It sits between your artists, closest to '+best.name+'.'));
+        endGrow();if(year)setYear(2007,true);
+        var z=Math.min(2.2,Math.max(S,.9));go(z,you.x,you.yy+(W<760&&!d3?H*.2/z:0),true,you.z);kick()}
       res.appendChild(el('p','it',hit===asked?'We would get on.':hit?'Some common ground.':'Different skies. Tell me what I am missing.'));
     });
   });draw();
@@ -380,6 +404,49 @@ function setNight(on){night=on;$('bnight').setAttribute('aria-pressed',on?'true'
 function setLost(on){lost=on;$('blost').setAttribute('aria-pressed',on?'true':'false');if(on){if(night)setNight(false);stop();endTour();if(year)setYear(2007,true);shoots=[];closeCard();fit(true);kick()}draw()}
 $('blost').addEventListener('click',function(){setLost(!lost)});
 $('bhow').addEventListener('click',howMade);
+function cornerSongs(){
+  var seen=stars.filter(function(s){return s.sk&&s.tr&&s.tr.length&&s.tr[0][1]&&s.sx>0&&s.sx<W&&s.sy>0&&s.sy<H&&s.fade>.3});
+  seen.sort(function(a,b){return radius(b)*b.sk-radius(a)*a.sk});seen=seen.slice(0,12);sel=null;
+  openCard(function(b){
+    b.appendChild(el('p','g','From what is on screen now'));
+    b.appendChild(el('h2',null,'Songs from this corner'));
+    b.appendChild(el('p',null,seen.length?'My most played song from each of the '+seen.length+' biggest stars in view. Move the sky and ask again for a different mix.':'No stars in view. Zoom out a little and try again.'));
+    var pl=el('div');pl.id='player';b.appendChild(pl);
+    var ol=el('ol');seen.forEach(function(s){ol.appendChild(songRow(s.tr[0][0],s.tr[0][1],s.n,''))});b.appendChild(ol);
+  });draw();
+}
+$('bcorner').addEventListener('click',cornerSongs);
+$('bgrow').addEventListener('click',function(){
+  if(grow){endGrow();return}
+  closeCard();endTour();stop();if(lost)setLost(false);if(night)setNight(false);setYear(2007,true);fit(false);
+  grow=2008;growShown=0;lastT=0;this.setAttribute('aria-pressed','true');this.textContent='Stop';$('key').style.visibility='hidden';kick();
+});
+/* sound: a 30 second preview fades in when a star sits in the middle of the screen */
+function fade(a,to,done){var st=a.volume,t0=performance.now();(function f(){var t=Math.min(1,(performance.now()-t0)/900);a.volume=st+(to-st)*t;if(t<1)requestAnimationFrame(f);else if(done)done()})()}
+function hush(){if(aud){var o=aud;aud=null;fade(o,0,function(){o.pause()})}sndFor=null;if(playing&&playing.pv){playing.pv=false;playing=null}}
+function sing(s){
+  var key=s.n+' '+s.tr[0][0];sndFor=s;
+  function start(u){if(sndFor!==s||!snd)return;if(!u){return}var o=new Audio(u);o.volume=0;o.play().then(function(){if(sndFor!==s||!snd){o.pause();return}aud=o;fade(o,.7);playing=s;s.pv=true;
+    $('hint').textContent='♪ '+s.tr[0][0]+' · '+s.n+' · preview from Apple Music';$('hint').classList.remove('off')}).catch(function(){})}
+  if(key in prev){start(prev[key]);return}
+  fetch('https://itunes.apple.com/search?media=music&entity=song&limit=1&term='+encodeURIComponent(key)).then(function(r){return r.json()}).then(function(j){prev[key]=j.results&&j.results[0]?j.results[0].previewUrl:null;start(prev[key])}).catch(function(){prev[key]=null});
+}
+function soundTick(now){
+  if(!snd||now-sndT<400)return;sndT=now;
+  var best=null,bd=1e9;
+  if(!grow)for(var i=0;i<stars.length;i++){var s=stars[i];if(!s.sk||!s.tr||!s.tr.length)continue;var r=radius(s)*s.sk;if(r<24)continue;var d=Math.hypot(s.sx-W/2,s.sy-H/2);if(d<Math.max(r*1.6,140)&&d<bd){bd=d;best=s}}
+  if(best===sndFor){sndWait=null;return}
+  if(best!==sndWait){sndWait=best;sndWait_t=now;return}
+  if(now-sndWait_t<700)return;
+  hush();$('hint').classList.add('off');if(best)sing(best);
+}
+var sndWait_t=0;
+$('bsound').addEventListener('click',function(){
+  snd=!snd;this.setAttribute('aria-pressed',snd?'true':'false');this.textContent=snd?'Sound on':'Sound';
+  if(!snd){hush();$('hint').classList.add('off')}
+  else{$('hint').textContent='Fly close to a big star to hear it.';$('hint').classList.remove('off');setTimeout(function(){if(!aud)$('hint').classList.add('off')},5000)}
+  kick();
+});
 $('b3d').addEventListener('click',function(){
   d3=!d3;this.setAttribute('aria-pressed',d3?'true':'false');fly=null;
   if(d3){yaw=.45;pitch=-.3;lastTouch=performance.now()-3000;$('hint').textContent='Drag to look around. Scroll or pinch to fly in.'}
@@ -430,8 +497,8 @@ fetch('data.json?v=3').then(function(r){return r.json()}).then(function(d){
   meta=d[0];stars=d.slice(1);
   meta.gal.forEach(function(g){gal[g.k]=g});
   meta.hits={};meta.shoot.forEach(function(x){meta.hits[x[0]+'|'+x[1]]=x[2]});
-  meta.gal.forEach(function(g){g.z=GZ[g.k]||0});
-  stars.forEach(function(s,i){s.ph=(i*2.399)%6.283;byName[s.n]=s;var hz=((i*7919)%1000)/1000-.5;s.z=s.g==='?'?hz*1700:(GZ[s.g]||0)+hz*380+(s.g2?((GZ[s.g2]||0)-(GZ[s.g]||0))*.14:0);
+  meta.gal.forEach(function(g){g.z=GZ[g.k]||0});meta.cum={};var run=0;for(var yy0=2008;yy0<=2026;yy0++){run+=meta.years[yy0]||0;meta.cum[yy0]=run}
+  stars.forEach(function(s,i){s.ph=(i*2.399)%6.283;byName[s.n]=s;s.sp=SPD[s.g]||1;s.cum={};var c=0;for(var q=2008;q<=2026;q++){c+=s.y[q]||0;s.cum[q]=c}var hz=((i*7919)%1000)/1000-.5;s.z=s.g==='?'?hz*1700:(GZ[s.g]||0)+hz*380+(s.g2?((GZ[s.g2]||0)-(GZ[s.g]||0))*.14:0);
     var last=0;for(var y in s.y)if(s.y[y]>=1&&+y>last)last=+y;s.last=last;
     s.lost=s.h>=15&&last>0&&last<=2022});
   meta.top=stars[0];
@@ -444,6 +511,7 @@ fetch('data.json?v=3').then(function(r){return r.json()}).then(function(d){
   size();fit(false);setYear(2007,true);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){draw()});
   requestAnimationFrame(loop);
+  var qa=new URLSearchParams(location.search).get('a');if(qa&&byName[qa])setTimeout(function(){select(byName[qa],true)},600);
   setTimeout(function(){$('hint').classList.add('off')},7000);
 }).catch(function(){$('stats').textContent='The music data did not load. Reload the page to try again.'});
 addEventListener('resize',function(){size();if(meta)fit(false)});
