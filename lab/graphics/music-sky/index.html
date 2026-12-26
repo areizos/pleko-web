@@ -81,6 +81,11 @@ h1 em{font-style:italic}
 .card li img{width:32px;height:32px;border-radius:6px;background:rgba(0,101,101,.12);flex:none;object-fit:cover}
 .pl{width:28px;height:28px;flex:none;border-radius:999px;border:1px solid var(--teal);background:transparent;color:var(--teal);font-size:12px;line-height:1;cursor:pointer;padding:0 0 0 2px}
 .pl:hover{background:var(--teal);color:var(--paper)}
+.pill.dark{border-color:var(--teal);color:var(--teal);background:transparent}
+.pill.dark:hover{background:var(--teal);color:var(--paper)}
+.match{display:flex;flex-direction:column;gap:8px;margin:0 0 8px}
+.match input{height:40px;border-radius:12px;border:1px solid rgba(18,48,47,.3);background:#fff;color:var(--ink);font:inherit;font-size:16px;padding:0 12px}
+.match .pill{align-self:flex-start}
 #player:empty{display:none}
 #player{margin:0 0 12px}
 #player iframe{width:100%;height:80px;border:0;border-radius:12px;display:block}
@@ -123,6 +128,9 @@ h1 em{font-style:italic}
   <div class="acts">
     <button class="pill" id="btour">Take the tour</button>
     <button class="pill" id="blost" aria-pressed="false">Lost loves</button>
+    <button class="pill" id="bnight" aria-pressed="false">Night and day</button>
+    <button class="pill" id="bmatch">Do we match?</button>
+    <button class="pill" id="bpic">Save a picture</button>
     <button class="pill" id="bhow">How this was made</button>
   </div>
 </header>
@@ -160,6 +168,6 @@ h1 em{font-style:italic}
   </div>
 </div>
 
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
