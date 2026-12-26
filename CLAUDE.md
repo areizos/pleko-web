@@ -36,6 +36,13 @@ Static bilingual site (Spanish at `/`, English at `/en/`) on GitHub Pages.
 - **Animations may use more orange** (Alex, 24 Dec 2026: "Don't be afraid of orange in animations"). In a moving graphic orange can appear several times and as a fill on small moving parts (marbles, pulses, live paths, flags). The one-dot rule above still holds for static icons, the logo, labels, buttons and text.
 - **The aura** (`.aura` in `style.css`): a soft orange glow behind one icon dot, breathing on a 6 s cycle, to say "look here first". Maximum ONE per screen. Markup: `<circle class="aura" cx cy r="1.6"/>` right before that icon's `.dot`, same `cx`/`cy`. Live on the first homepage service card (ES + EN). Ask Alex before adding it anywhere else. Options compared at `/lab/graphics/aura/` (C chosen).
 
+## Plum and honey (added colours)
+
+- Since 26 Dec 2026 (Alex: use them on top of the colours we already have). **Plum** `#8A3A73`, soft `#DDBFD3`. **Honey** `#D9A21B`, soft `#F3DFAC`.
+- Teal still leads and burnt orange keeps its own rules. Plum and honey are for telling things apart: charts, categories, illustrations, moving graphics. One colour, one meaning per screen.
+- Plum can carry text on light backgrounds. Honey is for shapes only, never text: it is too faint on white.
+- They do not go on the logo, main buttons or links. Live pages keep their look until Alex OKs a change.
+
 ## The calm rhythm (motion)
 
 - Since 13 Dec 2026 anything that moves by itself loops on a 6 s beat (`--beat`) or a whole multiple (12 s): the aura, hero layers (`hero-live.css`, `unisono.js`), laptop ring and live dot, `gx-pulse` live dots, `pf-drift`. No faster ambient loops.
