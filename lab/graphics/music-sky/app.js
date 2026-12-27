@@ -416,6 +416,12 @@ function setGp(on){gp=on;$('bgp').setAttribute('aria-pressed',on&&on!=='live'?'t
 function setLost(on){if(on&&gp)setGp(false);lost=on;$('blost').setAttribute('aria-pressed',on?'true':'false');if(on){if(night)setNight(false);stop();endTour();if(year)setYear(2007,true);shoots=[];closeCard();fit(true);kick()}draw()}
 $('blost').addEventListener('click',function(){setLost(!lost)});
 $('bhow').addEventListener('click',howMade);
+function floorCard(){openCard(function(b){b.appendChild(el('div','lab','Seen live'));b.appendChild(el('h2',null,'On the dance floor'));
+  b.appendChild(el('p','it','DJ sets I danced to and would again. Most of them on a Sunday afternoon in a Barcelona park.'));
+  var ol=el('ol','live');(meta.floor||[]).forEach(function(c){var li=el('li'),nm=el('span','nm'),s=byName[c[1]];
+    if(s){var bt=el('a',null,c[1]);bt.href='#';bt.addEventListener('click',function(e){e.preventDefault();select(s,true)});nm.appendChild(bt)}else nm.appendChild(document.createTextNode(c[1]));
+    var w=[c[0],c[2]].filter(Boolean).join(' · ');if(w)nm.appendChild(el('small',null,w));li.appendChild(nm);ol.appendChild(li)});b.appendChild(ol)})}
+$('bfloor').addEventListener('click',floorCard);
 function cornerSongs(){
   var seen=stars.filter(function(s){return s.sk&&s.tr&&s.tr.length&&s.tr[0][1]&&s.sx>0&&s.sx<W&&s.sy>0&&s.sy<H&&s.fade>.3});
   seen.sort(function(a,b){return radius(b)*b.sk-radius(a)*a.sk});seen=seen.slice(0,12);sel=null;
@@ -593,7 +599,7 @@ $('tnext').addEventListener('click',function(){if(ti>=TOUR.length-1){endTour();r
 $('tback').addEventListener('click',function(){if(ti>0){ti--;showStop()}});
 $('tend').addEventListener('click',endTour);
 
-fetch('data.json?v=6').then(function(r){return r.json()}).then(function(d){
+fetch('data.json?v=7').then(function(r){return r.json()}).then(function(d){
   meta=d[0];stars=d.slice(1);
   meta.gal.forEach(function(g){gal[g.k]=g});
   meta.hits={};meta.shoot.forEach(function(x){meta.hits[x[0]+'|'+x[1]]=x[2]});
