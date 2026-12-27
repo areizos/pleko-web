@@ -13,6 +13,17 @@ var fmt=function(n){return Math.round(n).toLocaleString('en-GB')};
 var PAPER='246,241,231',MINT='191,227,214';
 var SP='https://open.spotify.com/';
 var ERAS=[[2009,2012,'First streams'],[2013,2015,'Voices and house'],[2016,2018,'Quieter years'],[2019,2021,'The RY X years'],[2022,2022,'Guitar and piano'],[2023,2024,'Peak listening'],[2025,2026,'Pop comes back']];
+// One colour per artist (Alex, 27 Dec 2026: "like glitter graffiti", taken from their own photos and covers).
+// data.json carries s.c = [main, second] measured by colours.py; GH is only the fallback for the few with no picture.
+var GH={a:295,p:335,h:30,s:12,f:90,e:215,r:260,l:0,d:52,j:235,t:190,m:165};
+function hsl2rgb(h,s,l){h/=360;var q=l<.5?l*(1+s):l+s-l*s,p2=2*l-q;function f(t){t=(t+1)%1;return t<1/6?p2+(q-p2)*6*t:t<.5?q:t<2/3?p2+(q-p2)*(2/3-t)*6:p2}return [f(h+1/3),f(h),f(h-1/3)].map(function(v){return Math.round(v*255)}).join(',')}
+function hex3(c){return parseInt(c.slice(0,2),16)+','+parseInt(c.slice(2,4),16)+','+parseInt(c.slice(4,6),16)}
+function colourOf(s,i){
+  var k=0,n=s.n;for(var q=0;q<n.length;q++)k=(k*31+n.charCodeAt(q))%9973;var u=k/9973,v=((k*7)%97)/97;
+  var h=s.g==='?'?u*360:(GH[s.g]+(u-.5)*46+360)%360;if(h>160&&h<200)h=s.g==='?'?(h+60)%360:h; // keep clear of the teal background
+  return hsl2rgb(h,.78+.2*v,(h>160&&h<200?.74:.6)+.12*v)}
+// glitter: a four-point glint
+function glint(x,y,z,al){if(al<=.02||z<.6)return;cx.globalAlpha=al;cx.fillStyle='#fff';cx.beginPath();cx.moveTo(x,y-z);cx.quadraticCurveTo(x,y,x+z,y);cx.quadraticCurveTo(x,y,x,y+z);cx.quadraticCurveTo(x,y,x-z,y);cx.quadraticCurveTo(x,y,x,y-z);cx.fill();cx.globalAlpha=1}
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 function link(href,text,cls){var a=el('a',cls,text);a.href=href;a.target='_blank';a.rel='noopener';return a}
 
@@ -100,7 +111,7 @@ function draw(now){
     g=gal[s.g2];var on=(sel===s||hover===s);
     if(year&&!(s.y[year]))continue;if(lost&&!s.lost)continue;
     if(!s.sk)continue;x=s.sx;y=s.sy;var gx=g.sx,gy=g.sy;
-    cx.strokeStyle=on?'rgba(240,162,74,.9)':'rgba('+MINT+',.13)';
+    cx.strokeStyle=on?'rgba('+s.c+',.95)':'rgba('+s.c+',.2)';
     cx.beginPath();cx.moveTo(x,y);cx.quadraticCurveTo((x+gx)/2+(gy-y)*.12,(y+gy)/2-(gx-x)*.12,gx,gy);cx.stroke();
   }
   var labels=[];
@@ -112,14 +123,17 @@ function draw(now){
     if(night){fill=s.nt==null?'rgba('+PAPER+',.1)':s.nt>=meta.night+.08?'rgba(221,191,211,.95)':s.nt<=meta.night-.08?'rgba(243,223,172,.95)':'rgba('+PAPER+',.3)'}
     else if(gp){fill=(gp==='live'?s.live:s.gp)?'rgba(217,162,27,'+(.85+.15*Math.sin(tw*1.5+s.ph))+')':'rgba('+PAPER+',.1)'}
     else if(lost){fill=s.lost?'rgba(221,191,211,'+(.9+.1*Math.sin(tw+s.ph))+')':'rgba('+PAPER+',.1)'}
-    else if(grow){var nw=(s.y[Math.floor(grow)]||0)>s.h*.12;fill=nw?'rgba(240,162,74,.95)':'rgba('+(s.g==='?'?MINT:PAPER)+','+(s.g==='?'?.3:.85)+')'}
-    else if(!year){a=un?.3:.8+.2*Math.sin(tw*s.sp+s.ph);if(!un&&!still)r*=1+.05*Math.sin(tw*s.sp+s.ph);fill='rgba('+(un?MINT:PAPER)+','+a+')'}
+    else if(grow){var nw=(s.y[Math.floor(grow)]||0)>s.h*.12;fill='rgba('+s.c+','+(nw?1:s.g==='?'?.45:.8)+')'}
+    else if(!year){a=un?.3:.8+.2*Math.sin(tw*s.sp+s.ph);if(!un&&!still)r*=1+.05*Math.sin(tw*s.sp+s.ph);fill='rgba('+s.c+','+(un?.55:a)+')'}
     else if(s.f>year){fill='rgba('+PAPER+',.1)'}
-    else if(hy){a=.8+.2*Math.sin(tw+s.ph);fill='rgba(240,162,74,'+a+')'}
+    else if(hy){a=.8+.2*Math.sin(tw+s.ph);fill='rgba('+s.c+','+a+')'}
     else fill='rgba('+MINT+',.3)';
     r=Math.max(r,un?1:1.4);
-    if(year&&hy&&r>3){var gr=cx.createRadialGradient(x,y,r*.6,x,y,r*2.1);gr.addColorStop(0,'rgba(204,85,0,.45)');gr.addColorStop(1,'rgba(204,85,0,0)');cx.fillStyle=gr;cx.beginPath();cx.arc(x,y,r*2.1,0,7);cx.fill()}
+    if(year&&hy&&r>3){var gr=cx.createRadialGradient(x,y,r*.6,x,y,r*2.1);gr.addColorStop(0,'rgba('+s.c+',.45)');gr.addColorStop(1,'rgba('+s.c+',0)');cx.fillStyle=gr;cx.beginPath();cx.arc(x,y,r*2.1,0,7);cx.fill()}
+    var col=!night&&!gp&&!lost&&!(year&&(s.f>year||!hy));
+    if(col&&r>2.5){cx.globalAlpha=(s.c2===s.c?.16:.34)*s.fade;cx.fillStyle='rgb('+s.c2+')';cx.beginPath();cx.arc(x,y,r*1.55,0,7);cx.fill();cx.globalAlpha=1}
     cx.globalAlpha=s.fade;cx.fillStyle=fill;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill();cx.globalAlpha=1;
+    if(col&&r>2.5){var ng=r>14?3:r>6?2:1;for(var gi=0;gi<ng;gi++){var ga=s.ph*3+gi*2.4,gt=still?.6:Math.max(0,Math.sin(tw*(1.1+gi*.37)+s.ph*5+gi*2));glint(x+Math.cos(ga)*r*(.45+.2*gi),y+Math.sin(ga)*r*(.45+.2*gi),Math.max(1.6,Math.min(9,r*.42))*gt,gt*gt*.95*s.fade)}}
     // artist photo inside the biggest stars, once you are close
     var pic=null;
     if(s.id&&r>26&&!grow&&!lost&&!night&&!noPics&&!(year&&s.f>year)){pic=thumb('artist',s.id);
@@ -598,12 +612,12 @@ $('tnext').addEventListener('click',function(){if(ti>=TOUR.length-1){endTour();r
 $('tback').addEventListener('click',function(){if(ti>0){ti--;showStop()}});
 $('tend').addEventListener('click',endTour);
 
-fetch('data.json?v=7').then(function(r){return r.json()}).then(function(d){
+fetch('data.json?v=8').then(function(r){return r.json()}).then(function(d){
   meta=d[0];stars=d.slice(1);
   meta.gal.forEach(function(g){gal[g.k]=g});
   meta.hits={};meta.shoot.forEach(function(x){meta.hits[x[0]+'|'+x[1]]=x[2]});
   meta.gal.forEach(function(g){g.z=GZ[g.k]||0});meta.cum={};var run=0;for(var yy0=2008;yy0<=2026;yy0++){run+=meta.years[yy0]||0;meta.cum[yy0]=run}
-  stars.forEach(function(s,i){s.ph=(i*2.399)%6.283;byName[s.n]=s;s.sp=SPD[s.g]||1;s.gp=GP.indexOf(s.n)>=0;s.cum={};var c=0;for(var q=2008;q<=2026;q++){c+=s.y[q]||0;s.cum[q]=c}var hz=((i*7919)%1000)/1000-.5;s.z=s.g==='?'?hz*1700:(GZ[s.g]||0)+hz*380+(s.g2?((GZ[s.g2]||0)-(GZ[s.g]||0))*.14:0);
+  stars.forEach(function(s,i){s.ph=(i*2.399)%6.283;byName[s.n]=s;s.sp=SPD[s.g]||1;s.gp=GP.indexOf(s.n)>=0;var cc=s.c;s.c=cc?hex3(cc[0]):colourOf(s,i);s.c2=cc&&cc[1]?hex3(cc[1]):s.c;s.cum={};var c=0;for(var q=2008;q<=2026;q++){c+=s.y[q]||0;s.cum[q]=c}var hz=((i*7919)%1000)/1000-.5;s.z=s.g==='?'?hz*1700:(GZ[s.g]||0)+hz*380+(s.g2?((GZ[s.g2]||0)-(GZ[s.g]||0))*.14:0);
     var last=0;for(var y in s.y)if(s.y[y]>=1&&+y>last)last=+y;s.last=last;
     s.lost=s.h>=15&&last>0&&last<=2022});
   meta.top=stars[0];
