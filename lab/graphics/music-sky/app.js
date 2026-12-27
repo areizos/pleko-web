@@ -417,7 +417,6 @@ function setLost(on){if(on&&gp)setGp(false);lost=on;$('blost').setAttribute('ari
 $('blost').addEventListener('click',function(){setLost(!lost)});
 $('bhow').addEventListener('click',howMade);
 function floorCard(){openCard(function(b){b.appendChild(el('div','lab','Seen live'));b.appendChild(el('h2',null,'On the dance floor'));
-  b.appendChild(el('p','it','DJ sets I danced to and would again. Most of them on a Sunday afternoon in a Barcelona park.'));
   var ol=el('ol','live');(meta.floor||[]).forEach(function(c){var li=el('li'),nm=el('span','nm'),s=byName[c[1]];
     if(s){var bt=el('a',null,c[1]);bt.href='#';bt.addEventListener('click',function(e){e.preventDefault();select(s,true)});nm.appendChild(bt)}else nm.appendChild(document.createTextNode(c[1]));
     var w=[c[0],c[2]].filter(Boolean).join(' · ');if(w)nm.appendChild(el('small',null,w));li.appendChild(nm);ol.appendChild(li)});b.appendChild(ol)})}
