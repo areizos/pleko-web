@@ -262,7 +262,7 @@ function select(s,flyTo){setLink(s);
     if(s.nt!=null)notes.push(Math.round(s.nt*100)+'% of the listening is after 22:00 (my average is '+Math.round(meta.night*100)+'%).');
     if(s.lost)notes.push('A lost love: last on repeat in '+(s.last===2008?'the iTunes years':s.last)+'.');
     if(notes.length)b.appendChild(el('p','it',notes.join(' ')));
-    if(s.live){b.appendChild(el('h3',null,'Seen live'));var lo=el('ol','live');s.live.forEach(function(c){var li=el('li'),n=el('span','nm');n.textContent=c[1]||'Yes, I was there';if(c[0])n.appendChild(el('small',null,c[0]));li.appendChild(n);lo.appendChild(li)});b.appendChild(lo)}
+    if(s.live)[['Seen live',function(c){return !c[2]}],['On the dance floor',function(c){return c[2]}]].forEach(function(k){var ls=s.live.filter(k[1]);if(!ls.length)return;b.appendChild(el('h3',null,k[0]));var lo=el('ol','live');ls.forEach(function(c){var li=el('li'),n=el('span','nm');n.textContent=c[1]||'Yes, I was there';if(c[0])n.appendChild(el('small',null,c[0]));li.appendChild(n);lo.appendChild(li)});b.appendChild(lo)})
     var sv=el('button','pill dark','Save a picture');sv.addEventListener('click',function(){sharePic(s.n+' in Alex’s music sky',fmt(s.h)+' hours · '+fmt(s.p)+' plays')});b.appendChild(sv);
     var cl=el('button','pill dark','Copy link');cl.style.marginLeft='8px';cl.addEventListener('click',function(){var t=this;if(navigator.clipboard)navigator.clipboard.writeText(location.href).then(function(){t.textContent='Link copied';setTimeout(function(){t.textContent='Copy link'},2000)})});b.appendChild(cl);
     var pl=el('div');pl.id='player';pl.style.marginTop='16px';b.appendChild(pl);
@@ -593,7 +593,7 @@ $('tnext').addEventListener('click',function(){if(ti>=TOUR.length-1){endTour();r
 $('tback').addEventListener('click',function(){if(ti>0){ti--;showStop()}});
 $('tend').addEventListener('click',endTour);
 
-fetch('data.json?v=5').then(function(r){return r.json()}).then(function(d){
+fetch('data.json?v=6').then(function(r){return r.json()}).then(function(d){
   meta=d[0];stars=d.slice(1);
   meta.gal.forEach(function(g){gal[g.k]=g});
   meta.hits={};meta.shoot.forEach(function(x){meta.hits[x[0]+'|'+x[1]]=x[2]});
