@@ -62,7 +62,7 @@ h1 em{font-style:italic}
 .bars i.now{background:var(--signal);opacity:1}
 .it{font-size:12px;color:#4a6362;margin:8px 0 0}
 .bars-x{display:flex;justify-content:space-between;font-size:12px;color:#4a6362}
-.sig{position:fixed;right:28px;bottom:104px;width:76px;opacity:.8;transition:opacity .2s;z-index:3}.sig:hover,.sig:focus-visible{opacity:1}.sig img{display:block;width:100%;height:auto}
+.sig{position:fixed;right:28px;bottom:104px;width:76px;opacity:.8;transition:opacity .2s}.sig:hover,.sig:focus-visible{opacity:1}.sig img{display:block;width:100%;height:auto}
 @media (max-width:760px){.sig{bottom:auto;top:12px;right:14px;width:56px}}
 .foot{position:fixed;left:24px;bottom:96px;font-size:12px;color:var(--mint);max-width:420px;pointer-events:none}
 .hint{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);font-size:14px;color:var(--paper);background:rgba(0,82,82,.82);border-radius:999px;padding:8px 16px;transition:opacity var(--enter);pointer-events:none;white-space:nowrap}
@@ -117,7 +117,7 @@ h1 em{font-style:italic}
   .time .when{min-width:0;flex:1}
   .time input{flex:1 0 100%;order:3}
   .key{order:4;gap:12px;flex-wrap:wrap}
-  .foot{display:none} .hint{bottom:150px}
+  .foot{display:none} .hint{bottom:150px;white-space:normal;width:max-content;max-width:calc(100% - 96px);box-sizing:border-box;border-radius:16px;text-align:center}
   .card{left:12px;right:12px;top:auto;bottom:132px;width:auto;max-height:52%}
 }
 @media (prefers-reduced-motion:reduce){.card,.hint,.btn{transition:none}}
@@ -143,6 +143,7 @@ h1 em{font-style:italic}
     <button class="pill" id="bclock">Around the clock</button>
     <button class="pill" id="bgp" aria-pressed="false">Guilty pleasures</button>
     <button class="pill" id="blive" aria-pressed="false">Seen live</button>
+    <button class="pill" id="bsz" aria-pressed="false">Shazammed</button>
     <button class="pill" id="bfloor">Dance floor</button>
     <button class="pill" id="bcorner">Songs from here</button>
     <button class="pill" id="bpic">Save a picture</button>
@@ -185,6 +186,6 @@ h1 em{font-style:italic}
   </div>
 </div>
 
-<script src="app.js?v=19"></script>
+<script src="app.js?v=20"></script>
 </body>
 </html>

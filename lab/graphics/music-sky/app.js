@@ -147,7 +147,7 @@ function draw(now){
     if(grow&&!r)continue;
     var hy=hoursIn(s),un=s.g==='?',a,fill;
     if(night){fill=s.nt==null?'rgba('+PAPER+',.1)':s.nt>=meta.night+.08?'rgba(221,191,211,.95)':s.nt<=meta.night-.08?'rgba(243,223,172,.95)':'rgba('+PAPER+',.3)'}
-    else if(gp){fill=(gp==='live'?s.live:s.gp)?'rgba(217,162,27,'+(.85+.15*Math.sin(tw*1.5+s.ph))+')':'rgba('+PAPER+',.1)'}
+    else if(gp){fill=(gp==='live'?s.live:gp==='sz'?s.sz:s.gp)?'rgba(217,162,27,'+(.85+.15*Math.sin(tw*1.5+s.ph))+')':'rgba('+PAPER+',.1)'}
     else if(lost){fill=s.lost?'rgba(221,191,211,'+(.9+.1*Math.sin(tw+s.ph))+')':'rgba('+PAPER+',.1)'}
     else if(grow){var nw=(s.y[Math.floor(grow)]||0)>s.h*.12;fill='rgba('+s.c+','+(nw?1:s.g==='?'?.45:.8)+')'}
     else if(!year){a=un?.3:.8+.2*Math.sin(tw*s.sp+s.ph);if(!un&&!still)r*=1+.05*Math.sin(tw*s.sp+s.ph);fill='rgba('+s.c+','+(un?.55:a)+')'}
@@ -168,7 +168,7 @@ function draw(now){
     if(s===playing){var pr=r+7+(still?0:3*Math.sin(now/1000*Math.PI));cx.strokeStyle='#F0A24A';cx.lineWidth=3;cx.beginPath();cx.arc(x,y,pr,0,7);cx.stroke();cx.lineWidth=1}
     if(!year&&!lost&&!night&&s===meta.top){cx.fillStyle='#cc5500';cx.beginPath();cx.arc(x+r*.72,y-r*.72,Math.max(2.5,Math.min(6,r*.14)),0,7);cx.fill()}
     if(s===sel||s===hover){cx.strokeStyle='rgba('+PAPER+',.95)';cx.lineWidth=1.5;cx.beginPath();cx.arc(x,y,r+7,0,7);cx.stroke();cx.lineWidth=1}
-    var show=s===sel||s===hover||(gp?(gp==='live'?s.live:s.gp):night?s.nt!=null&&Math.abs(s.nt-meta.night)>=.08&&r>5.5:lost?s.lost&&r>4:(year?(hy&&r>5.5):(r>(un?7:5.5))));
+    var show=s===sel||s===hover||(gp?(gp==='live'?s.live:gp==='sz'?s.sz:s.gp):night?s.nt!=null&&Math.abs(s.nt-meta.night)>=.08&&r>5.5:lost?s.lost&&r>4:(year?(hy&&r>5.5):(r>(un?7:5.5))));
     if(grow)show=r>9*Math.min(1,s.sk/S*1.2)&&r>6;
     if(show)labels.push([s,x,y,r,hy,!!pic]);
     if(grow){continue}
@@ -318,6 +318,7 @@ function select(s,flyTo){setLink(s);
     if(s.lost)notes.push('A lost love: last on repeat in '+(s.last===2008?'the iTunes years':s.last)+'.');
     if(notes.length)b.appendChild(el('p','it',notes.join(' ')));
     if(s.live)[['Seen live',function(c){return !c[2]}],['On the dance floor',function(c){return c[2]}]].forEach(function(k){var ls=s.live.filter(k[1]);if(!ls.length)return;b.appendChild(el('h3',null,k[0]));var lo=el('ol','live');ls.forEach(function(c){var li=el('li'),n=el('span','nm');n.textContent=c[1]||'Yes, I was there';if(c[0])n.appendChild(el('small',null,c[0]));li.appendChild(n);lo.appendChild(li)});b.appendChild(lo)})
+    if(s.sz){b.appendChild(el('h3',null,'Shazammed'));var lz=el('ol','live');s.sz.forEach(function(c){var li=el('li'),n=el('span','nm');n.textContent=c[0];n.appendChild(el('small',null,String(c[1])));li.appendChild(n);lz.appendChild(li)});b.appendChild(lz)}
     var sv=el('button','pill dark','Save a picture');sv.addEventListener('click',function(){sharePic(s.n+' in Alex’s music sky',fmt(s.h)+' hours · '+fmt(s.p)+' plays')});b.appendChild(sv);
     var cl=el('button','pill dark','Copy link');cl.style.marginLeft='8px';cl.addEventListener('click',function(){var t=this;if(navigator.clipboard)navigator.clipboard.writeText(location.href).then(function(){t.textContent='Link copied';setTimeout(function(){t.textContent='Copy link'},2000)})});b.appendChild(cl);
     var pl=el('div');pl.id='player';pl.style.marginTop='16px';b.appendChild(pl);
@@ -465,9 +466,9 @@ $('play').addEventListener('click',function(){
 
 // lost loves
 function setNight(on){if(on&&gp)setGp(false);night=on;$('bnight').setAttribute('aria-pressed',on?'true':'false');if(on){if(lost)setLost(false);stop();endTour();if(year)setYear(2007,true);shoots=[];closeCard();fit(true);kick();$('ysub').textContent='Plum: more late-night than usual. Honey: more daytime.'}else if(meta)setYear(+$('year').value,true);draw()}
-function setGp(on){gp=on;$('bgp').setAttribute('aria-pressed',on&&on!=='live'?'true':'false');$('blive').setAttribute('aria-pressed',on==='live'?'true':'false');
-  if(on){if(lost)setLost(false);if(night)setNight(false);stop();endTour();endGrow();if(year)setYear(2007,true);closeCard();if(on==='live')fit(true);else{var g=gal.p;go(Math.min(W,H)/560,g.x,g.y,true,g.z)}
-    $('hint').textContent=on==='live'?'The ones I have stood in front of. The list is still growing.':'The ones I sing along to when nobody is listening.';$('hint').classList.remove('off');setTimeout(function(){$('hint').classList.add('off')},6000);kick()}
+function setGp(on){gp=on;$('bgp').setAttribute('aria-pressed',on===true?'true':'false');$('bsz').setAttribute('aria-pressed',on==='sz'?'true':'false');$('blive').setAttribute('aria-pressed',on==='live'?'true':'false');
+  if(on){if(lost)setLost(false);if(night)setNight(false);stop();endTour();endGrow();if(year)setYear(2007,true);closeCard();if(on==='live'||on==='sz')fit(true);else{var g=gal.p;go(Math.min(W,H)/560,g.x,g.y,true,g.z)}
+    $('hint').textContent=on==='live'?'The ones I have stood in front of. The list is still growing.':on==='sz'?'I have Shazammed about '+Math.round(meta.sz[0]/50)*50+' songs. These artists made it onto my sky.':'The ones I sing along to when nobody is listening.';$('hint').classList.remove('off');setTimeout(function(){$('hint').classList.add('off')},6000);kick()}
   draw()}
 function setLost(on){if(on&&gp)setGp(false);lost=on;$('blost').setAttribute('aria-pressed',on?'true':'false');if(on){if(night)setNight(false);stop();endTour();if(year)setYear(2007,true);shoots=[];closeCard();fit(true);kick()}draw()}
 $('blost').addEventListener('click',function(){setLost(!lost)});
@@ -532,7 +533,7 @@ function set3d(on,quiet){
   fit(false);kick();
 }
 $('b3d').addEventListener('click',function(){set3d(!d3)});
-$('bgp').addEventListener('click',function(){setGp(gp&&gp!=='live'?false:true)});$('blive').addEventListener('click',function(){setGp(gp==='live'?false:'live')});
+$('bgp').addEventListener('click',function(){setGp(gp===true?false:true)});$('bsz').addEventListener('click',function(){setGp(gp==='sz'?false:'sz')});$('blive').addEventListener('click',function(){setGp(gp==='live'?false:'live')});
 /* around the clock: what plays at each hour (Spotify years, Madrid time) */
 function clockCard(){
   sel=null;var C=meta.clock,mx=0,pk=0;C.forEach(function(c,i){if(c[0]>mx){mx=c[0];pk=i}});
@@ -654,7 +655,7 @@ $('tnext').addEventListener('click',function(){if(ti>=TOUR.length-1){endTour();r
 $('tback').addEventListener('click',function(){if(ti>0){ti--;showStop()}});
 $('tend').addEventListener('click',endTour);
 
-fetch('data.json?v=9').then(function(r){return r.json()}).then(function(d){
+fetch('data.json?v=10').then(function(r){return r.json()}).then(function(d){
   meta=d[0];stars=d.slice(1);
   meta.gal.forEach(function(g){gal[g.k]=g});
   meta.hits={};meta.shoot.forEach(function(x){meta.hits[x[0]+'|'+x[1]]=x[2]});
