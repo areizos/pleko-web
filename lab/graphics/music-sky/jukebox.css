@@ -1,0 +1,39 @@
+/* The pleko jukebox. Loaded with jukebox.js. */
+.jb{flex:1;min-height:0;display:flex;flex-direction:column}
+.jb button{font:inherit;cursor:pointer}
+.jb :focus-visible{outline:3px solid var(--paper);outline-offset:2px}
+.jb-bar{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline;margin:4px 0 12px;min-height:32px}
+.jb-tr{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:14px;color:var(--mint)}
+.jb-tr button{border:0;background:none;padding:4px 0;color:var(--mint);text-decoration:underline;text-underline-offset:3px}
+.jb-tr b{font-weight:600;color:var(--paper)}
+.jb-d{margin:0;font-size:16px;color:var(--paper)}
+.jb-st{position:relative;flex:1;min-height:0}
+.jb-cv{position:absolute;left:0;top:0;width:100%;display:block;touch-action:manipulation}
+.jb-cab{position:absolute;top:0}
+.jb-cab svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.jb-glow{opacity:.55;transition:opacity .4s}
+.jb-on .jb-glow{opacity:1}
+.jb-tube{animation:jbt 12s ease-in-out infinite}
+@keyframes jbt{50%{filter:hue-rotate(-28deg) brightness(1.12)}}
+.jb-pn{position:absolute;z-index:2;left:14.5%;right:14.5%;top:63%;height:27.6%;display:grid;grid-auto-rows:minmax(0,38px);align-content:center;gap:3px;outline:none}
+.jb-pn.two{grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,28px)}
+.jb .jb-s{display:flex;align-items:stretch;min-width:0;padding:0;border:0;border-radius:3px;overflow:hidden;text-align:left;color:#1b1b1b;background:#FBF4DF;box-shadow:0 1px 0 rgba(0,0,0,.4);line-height:1.1}
+.jb-s i{flex:none;width:24px;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px;color:#062E2E;background:var(--c)}
+.jb-s span{flex:1;min-width:0;padding:0 8px;display:flex;flex-direction:column;justify-content:center;border-left:2px solid #b3261e}
+.jb-s b,.jb-s small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jb-s b{font-size:14px;font-weight:600}.jb-s small{font-size:12px;line-height:1.25;color:#5b4a35}
+.jb-pn.two b{font-size:12px}.jb-pn.two span{padding:0 4px}.jb-pn.two i{width:20px;font-size:12px}
+@media (hover:hover){.jb-s:hover{background:#fff}}
+.jb .jb-x{align-items:center;justify-content:center;font-size:14px;font-weight:600;background:#CFE6DD}
+.jb-ky{position:absolute;z-index:2;left:6%;right:6%;top:93%;height:5.6%;display:flex;gap:8px;justify-content:center}
+.jb .jb-k{flex:1;border:1px solid #6b7b7c;border-bottom-width:3px;border-radius:6px;padding:0 4px;background:linear-gradient(#fff,#d5dedd);color:#062E2E;font-size:14px;font-weight:600;line-height:1;white-space:nowrap}
+.jb .jb-k:active{border-bottom-width:1px;transform:translateY(2px)}
+.jb .jb-k:disabled{opacity:.45;cursor:default}
+.jb .jb-r{background:linear-gradient(#e2412f,#a81f12);color:#fff;border-color:#6e120a}
+.jb-pl{position:absolute;right:0;bottom:0;width:min(480px,54%);z-index:2}
+.jb-pl iframe{display:block;width:100%;border:0;border-radius:12px}
+.jb-pl p,.jb-pl small{margin:4px 0 0;font-size:12px;color:var(--mint)}
+.jb-one{overflow:auto}
+.jb-one .jb-st,.jb-one .jb-bar{flex:none}
+.jb-one .jb-pl{position:relative;width:100%;margin-top:12px}
+@media (prefers-reduced-motion:reduce){.jb-tube{animation:none}.jb-glow{transition:none}}
