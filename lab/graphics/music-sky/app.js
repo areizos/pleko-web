@@ -106,32 +106,23 @@ function launch(){
   });
 }
 
-/* Background options to compare (28 Dec 2026): ?bg=A glow, B sky globe, C floor grid, D light band. They follow the camera. */
-var BG=(new URLSearchParams(location.search).get('bg')||'').toUpperCase(),grain=null;
+/* Background (Alex chose A + B, 28 Dec 2026): a soft glow plus the faint lines of a sky globe. Both follow the camera. */
 function bgRot(x,y,z,ya,pi){var cy=Math.cos(ya),sy=Math.sin(ya),cp=Math.cos(pi),sp=Math.sin(pi),x1=x*cy+z*sy,z1=-x*sy+z*cy;return [x1,y*cp-z1*sp,y*sp+z1*cp]}
 function bgLine(pts,ya,pi,F,al){var on=false;cx.beginPath();for(var i=0;i<pts.length;i++){var q=bgRot(pts[i][0],pts[i][1],pts[i][2],ya,pi);if(q[2]<.08){on=false;continue}var X=W/2+q[0]/q[2]*F,Y=H/2+q[1]/q[2]*F;if(on)cx.lineTo(X,Y);else cx.moveTo(X,Y);on=true}cx.strokeStyle='rgba(143,246,208,'+al+')';cx.stroke()}
 function drawBg(){
-  var ya=d3?yaw:-TX/1400,pi=d3?pitch:TY/1400,F=Math.max(W,H)*.75,i,j,g,pts;
-  if(BG==='A'){var gx=W/2-Math.sin(ya)*W*.55,gy=H/2+Math.sin(pi)*H*.6,R=Math.max(W,H)*.8;
-    g=cx.createRadialGradient(gx,gy,0,gx,gy,R);g.addColorStop(0,'rgba(40,170,160,.55)');g.addColorStop(.5,'rgba(20,130,125,.2)');g.addColorStop(1,'rgba(0,101,101,0)');cx.fillStyle=g;cx.fillRect(0,0,W,H);
-    gx=W-gx;gy=H-gy;g=cx.createRadialGradient(gx,gy,0,gx,gy,R);g.addColorStop(0,'rgba(0,60,62,.5)');g.addColorStop(1,'rgba(0,60,62,0)');cx.fillStyle=g;cx.fillRect(0,0,W,H)}
-  else if(BG==='B'){cx.lineWidth=1;
-    for(i=0;i<12;i++){pts=[];for(j=-80;j<=80;j+=5){var lo=i*Math.PI/6,la=j*Math.PI/180;pts.push([Math.cos(la)*Math.sin(lo),Math.sin(la),Math.cos(la)*Math.cos(lo)])}bgLine(pts,ya,pi,F,.1)}
-    for(i=-60;i<=60;i+=30){pts=[];for(j=0;j<=360;j+=5){la=i*Math.PI/180;lo=j*Math.PI/180;pts.push([Math.cos(la)*Math.sin(lo),Math.sin(la),Math.cos(la)*Math.cos(lo)])}bgLine(pts,ya,pi,F,i?.1:.2)}}
-  else if(BG==='C'){cx.lineWidth=1;var h=.55,n=14,st=.5;
-    for(i=-n;i<=n;i++){pts=[];for(j=-n;j<=n;j++)pts.push([i*st,h,j*st]);bgLine(pts,ya,pi+.25,F,.12);pts=[];for(j=-n;j<=n;j++)pts.push([j*st,h,i*st]);bgLine(pts,ya,pi+.25,F,.12)}
-    g=cx.createLinearGradient(0,H*.35,0,H*.6);g.addColorStop(0,'rgba(0,101,101,1)');g.addColorStop(1,'rgba(0,101,101,0)');cx.fillStyle=g;cx.fillRect(0,0,W,H*.6)}
-  else if(BG==='D'){
-    if(!grain){grain=document.createElement('canvas');grain.width=grain.height=256;var gc=grain.getContext('2d');for(i=0;i<5200;i++){gc.fillStyle='rgba(143,246,208,'+(.05+.25*Math.random())+')';gc.fillRect(Math.random()*256,Math.random()*256,1,1)}}
-    cx.save();cx.translate(W/2,H/2+Math.sin(pi)*H*.45);cx.rotate(.5+ya*.6);var L=Math.max(W,H)*1.6,T=Math.min(W,H)*.42;
-    g=cx.createLinearGradient(0,-T,0,T);g.addColorStop(0,'rgba(60,190,175,0)');g.addColorStop(.5,'rgba(60,190,175,.32)');g.addColorStop(1,'rgba(60,190,175,0)');cx.fillStyle=g;cx.fillRect(-L,-T,L*2,T*2);
-    cx.globalAlpha=.5;var pt=cx.createPattern(grain,'repeat');cx.translate(-(ya*500)%256,0);cx.fillStyle=pt;cx.fillRect(-L,-T*.8,L*2,T*1.6);cx.restore();cx.globalAlpha=1}
+  var ya=d3?yaw:-TX/1400,pi=d3?pitch:TY/1400,F=Math.max(W,H)*.75,i,j,g,pts,lo,la;
+  var gx=W/2-Math.sin(ya)*W*.55,gy=H/2+Math.sin(pi)*H*.6,R=Math.max(W,H)*.8;
+  g=cx.createRadialGradient(gx,gy,0,gx,gy,R);g.addColorStop(0,'rgba(40,170,160,.4)');g.addColorStop(.5,'rgba(20,130,125,.15)');g.addColorStop(1,'rgba(0,101,101,0)');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  gx=W-gx;gy=H-gy;g=cx.createRadialGradient(gx,gy,0,gx,gy,R);g.addColorStop(0,'rgba(0,60,62,.38)');g.addColorStop(1,'rgba(0,60,62,0)');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  cx.lineWidth=1;
+  for(i=0;i<12;i++){pts=[];for(j=-80;j<=80;j+=5){lo=i*Math.PI/6;la=j*Math.PI/180;pts.push([Math.cos(la)*Math.sin(lo),Math.sin(la),Math.cos(la)*Math.cos(lo)])}bgLine(pts,ya,pi,F,.1)}
+  for(i=-60;i<=60;i+=30){pts=[];for(j=0;j<=360;j+=5){la=i*Math.PI/180;lo=j*Math.PI/180;pts.push([Math.cos(la)*Math.sin(lo),Math.sin(la),Math.cos(la)*Math.cos(lo)])}bgLine(pts,ya,pi,F,i?.1:.2)}
 }
 function draw(now){
   now=now||performance.now();
   cx.setTransform(DPR,0,0,DPR,0,0);
   cx.fillStyle='#006565';cx.fillRect(0,0,W,H);
-  if(BG)drawBg();
+  drawBg();
   if(!meta)return;
   var tw=still?0:now/6000*Math.PI*2,i,k,s,x,y,r,g;
   // far dust, moves slower than the stars
