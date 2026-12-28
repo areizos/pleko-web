@@ -35,7 +35,7 @@ function make(){
     o[2].forEach(function(i,j){var b=item('',j);b.appendChild(sleeve(i));b.appendChild(el('b',null,S[i].n));g.appendChild(b)})}
   else{var s=S[o];g=el('div','sh-in sh-r');sc.setAttribute('aria-label',s.n);g.appendChild(sleeve(o,true));var d=el('div');d.appendChild(el('h3',null,s.n));d.appendChild(el('p',null,title(3)+(s.f?', with me since '+(s.f===2007?Math.floor(s.b):s.f)+'.':'.')));
     var pl=el('div','sh-pl');if(s.tr&&s.tr.length){var ol=el('ol');s.tr.forEach(function(t){var li=el('li'),b=btn('',function(){A.embed(pl,'spotify:track:'+t[1],t[0],152)});b.textContent=t[0];b.setAttribute('aria-label','Play '+t[0]);li.appendChild(b);ol.appendChild(li)});d.appendChild(ol)}d.appendChild(pl);
-    var a=el('div','acts');[['See the star',function(){A.star(s)}],['When I listened',function(){A.one(s)}]].forEach(function(q){var b=btn('pill',q[1]);b.textContent=q[0];a.appendChild(b)});d.appendChild(a);g.appendChild(d)}
+    var a=el('div','acts');[['About the artist',function(){A.star(s)}],['When I listened',function(){A.one(s)}]].forEach(function(q){var b=btn('pill',q[1]);b.textContent=q[0];a.appendChild(b)});d.appendChild(a);g.appendChild(d)}
   sc.appendChild(g);return sc}
 function crumbs(){trail.textContent='';for(var k=0;k<=path.length;k++){if(k)trail.appendChild(document.createTextNode('›'));if(k===path.length){var b=el('b',null,title(k));b.setAttribute('aria-current','true');trail.appendChild(b)}else(function(k){var b=btn('',function(){back(k)});b.textContent=title(k);trail.appendChild(b)})(k)}}
 /* the zoom: the thing you touched grows until it fills the room, and the next room appears inside it */
