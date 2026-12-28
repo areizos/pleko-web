@@ -87,6 +87,6 @@ return {el:root,
   show:function(k){ready();on=true;kind=k;root.style.display='';shop.style.display=k==='shop'?'':'none';tp.style.display=k==='tapes'?'':'none';if(k==='shop'){if(!scene)swap(null,true,false)}else shelve()},
   hide:function(){if(on)A.quiet();on=false;root.style.display='none'},
   back:function(){return kind==='shop'?back(path.length-1):put()},
-  text:function(k){return k==='tapes'?'Thirteen playlists, only songs I really play. Pull one off the shelf and press play.':'You don’t need to know any genres. Every step goes one level deeper: a corner, a crate, a divider, a record, a song.'},
-  foot:function(k){return k==='tapes'?'The player is Spotify’s and loads only when you press play. Without a Spotify account you may hear short previews.':'Sorted by Claude, so a few may stand in the wrong crate. '+D.loose+' more artists are still waiting for a crate. Artist pictures come from Deezer, songs from Spotify.'}};
+  text:function(k){return k==='tapes'?'Thirteen playlists, only songs I really play. Pull one off the shelf'+(A.lite?'.':' and press play.'):'You don’t need to know any genres. Every step goes one level deeper: a corner, a crate, a divider, a record, a song.'},
+  foot:function(k){return k==='tapes'&&A.lite?'On a computer you can listen to these tapes right here.':k==='tapes'?'The player is Spotify’s and loads only when you press play. Without a Spotify account you may hear short previews.':'Sorted by Claude, so a few may stand in the wrong crate. '+D.loose+' more artists are still waiting for a crate. Artist pictures come from Deezer, songs from Spotify.'}};
 };
