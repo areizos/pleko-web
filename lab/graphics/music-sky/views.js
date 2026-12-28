@@ -117,7 +117,7 @@ function drawCame(now){
   var t=still?9:(now-t0)/1000,ph=W<620,len=(RX-LX)*1.6;cx.lineCap='round';
   items.forEach(function(o,i){var k=ease((t-(o.f-2009)*.07)/1.1);if(k<=0)return;cx.globalAlpha=hov<0?.8:i===hov?1:.12;cx.strokeStyle=o.c;cx.lineWidth=(1.2+o.h/30)*(i===hov?1.25:1);cx.setLineDash(k<1?[len*k,len*2]:[]);curve(o);cx.stroke()});cx.setLineDash([]);cx.globalAlpha=1;
   for(var y=2008;y<=2026;y++){text(y,LX-10,lay.y0(y),12,MINT,'right',400);if(!ph)text(y,RX+10,lay.y0(y),12,MINT,'left',400)}
-  if(!ph){['Year I','Shazammed','it'].forEach(function(s,i){text(s,0,H/2-24+i*24,20,PAPER,'left',400,1)})}
+  if(!ph){['Year I','Shazammed','it'].forEach(function(s,i){text(s,0,H/2-24+i*22,W<1300?16:20,PAPER,'left',400,1)})}
   if(t>1.2)items.forEach(function(o,i){if(hov>=0?i===hov:o.tag){font(ph?12:14,700);var n=o.s.n,m=ph?116:154;while(cx.measureText(n).width>m&&n.length>4)n=n.slice(0,-2).trim()+'…';text(n,RX+(ph?10:50),o.B,ph?12:14,PAPER,'left',700)}});
   return t<2.6}
 /* ---------- who overtook whom (the all-time chart, year by year) and how they became my favourites (hours adding up) ---------- */
