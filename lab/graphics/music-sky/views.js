@@ -43,7 +43,7 @@ function layHoney(){
     for(i=0;i<n;i++){var q=wy(T.wk[i]);if(q[0]<0)continue;put(i,x0+(q[1]+(q[0]%2)*.5)*dx,y0+q[0]*dy,Math.max(r,dy*.56),false,T.w.t[i]/mx)}}
   else{dx=(W-34)/YR.length;r=dx/1.5;dy=(H-24)/53.6;x0=36+dx/2;y0=dy/2+18;lay.cols=YR.map(function(y,k){return ["’"+String(y.y).slice(2),x0+k*dx]});lay.rows=MN.map(function(m,k){return [m,y0+(k*4.35+1.5)*dy]});lay.lx=28;lay.ly=8;
     for(i=0;i<n;i++){q=wy(T.wk[i]);if(q[0]<0)continue;put(i,x0+q[0]*dx,y0+(q[1]+(q[0]%2)*.5)*dy,dy*.57,true,T.w.t[i]/mx)}}
-  function put(i,x,y,R,flat,v){var s=by==='m'?T.m:T.w,t=s.top[i][0],h=s.t[i];items.push({x:x,y:y,R:R,r:Math.sqrt(v)*R*(by==='m'?.86:.98),c:colOf(t==null?-1:t),flat:flat,i:i,label:by==='m'?ML[+T.mk[i].slice(5)-1]+' '+T.mk[i].slice(0,4):'Week of '+wkName(i)+' '+T.wk[i].slice(0,4),say:h?[hrs(h),t!=null?'Number one: '+nameOf(t):'']:['Nothing on Spotify'],o:i/n})}
+  function put(i,x,y,R,flat,v){var s=by==='m'?T.m:T.w,t=s.top[i][0],h=s.t[i];items.push({x:x,y:y,R:R,r:Math.sqrt(v)*R*(by==='m'?.86:.98),c:colOf(t==null?-1:t),flat:flat,i:i,label:by==='m'?ML[+T.mk[i].slice(5)-1]+' '+T.mk[i].slice(0,4):'Week of '+wkName(i)+' '+T.wk[i].slice(0,4),say:h?[hrs(h),t!=null?'Number one: '+nameOf(t):'']:['No music'],o:i/n})}
 }
 var lay={};
 function drawHoney(now){
@@ -88,7 +88,7 @@ function drawWorld(now){
 var riv=null;
 function smooth(v){var o=[],K=4;for(var i=0;i<v.length;i++){var s=0,c=0;for(var z=-K;z<=K;z++)if(v[i+z]!=null){var w=K+1-Math.abs(z);s+=v[i+z]*w;c+=w}o.push(s/c)}return o}
 function layRiver(){
-  var L=[],n=T.mk.length,a=12,i,left=6,right=6,top=10,bot=H-26; // from 2010: before that there is almost nothing
+  var L=[],n=T.mk.length,a=0,i,left=6,right=6,top=10,bot=H-26;
   GK.forEach(function(g){if(st.g&&g!==st.g)return;var S=V.sub.map(function(s,k){return [s,k]}).filter(function(q){return q[0][0]===g});S.sort(function(x,y){return (x[0][1]==='The rest')-(y[0][1]==='The rest')});
     if(st.deep||st.g)S.forEach(function(q,k){var m=S.length>1?k/(S.length-1):0;L.push({g:g,name:q[0][1]==='The rest'?'Other '+(GN[g]||g).toLowerCase():q[0][1],v:q[0][2],c:k%2?mix(GC[g],false,.1+m*.24):mix(GC[g],true,.04+m*.38),lead:q[0][3]})});
     else L.push({g:g,name:GN[g],v:T.m.g[g],c:GC[g],gt:T.m.gt[g]})});
@@ -108,22 +108,22 @@ function drawRiver(now){
 /* ---------- what came of it ---------- */
 var LX=0,RX=0;
 function layCame(){
-  var ph=W<620,L=[],y0=function(y){return 14+(y-2009)/17*(H-30)};LX=ph?40:150;RX=W-(ph?128:210);
-  stars.forEach(function(s){if(!s.sz||!s.sz.length)return;var q=s.sz.slice().sort(function(a,b){return a[1]-b[1]})[0],b=0,by=0;for(var y in s.y)if(+y>2008&&s.y[y]>b){b=s.y[y];by=+y}if(by)L.push({s:s,f:+q[1],song:q[0],b:by,h:s.h,c:'rgb('+s.c+')'})});
-  L.sort(function(a,b){return a.h-b.h});function spread(k,K){var m={};L.forEach(function(o){(m[o[k]]=m[o[k]]||[]).push(o)});for(var y in m){m[y].sort(function(a,b){return (k==='f'?a.b-b.b:a.f-b.f)});m[y].forEach(function(o,i){o[K]=y0(+y)+((i+1)/(m[y].length+1)-.5)*(H-30)/17*.84})}}spread('f','A');spread('b','B');
+  var ph=W<620,L=[],y0=function(y){return 14+(y-2008)/18*(H-30)};LX=ph?40:150;RX=W-(ph?128:210);
+  stars.forEach(function(s){if(!s.sz||!s.sz.length)return;var q=s.sz.slice().sort(function(a,b){return a[1]-b[1]})[0],b=0,by=0;for(var y in s.y)if(+y>2007&&s.y[y]>b){b=s.y[y];by=+y}if(by)L.push({s:s,f:+q[1],song:q[0],b:by,h:s.h,c:'rgb('+s.c+')'})});
+  L.sort(function(a,b){return a.h-b.h});function spread(k,K){var m={};L.forEach(function(o){(m[o[k]]=m[o[k]]||[]).push(o)});for(var y in m){m[y].sort(function(a,b){return (k==='f'?a.b-b.b:a.f-b.f)});m[y].forEach(function(o,i){o[K]=y0(+y)+((i+1)/(m[y].length+1)-.5)*(H-30)/18*.84})}}spread('f','A');spread('b','B');
   var used=[];L.slice().reverse().forEach(function(o){if(used.every(function(u){return Math.abs(u-o.B)>15})){used.push(o.B);o.tag=true}});items=L;lay={y0:y0}}
 function curve(o){cx.beginPath();cx.moveTo(LX,o.A);var m=(RX-LX)*.45;cx.bezierCurveTo(LX+m,o.A,RX-m,o.B,RX,o.B)}
 function drawCame(now){
   var t=still?9:(now-t0)/1000,ph=W<620,len=(RX-LX)*1.6;cx.lineCap='round';
   items.forEach(function(o,i){var k=ease((t-(o.f-2009)*.07)/1.1);if(k<=0)return;cx.globalAlpha=hov<0?.8:i===hov?1:.12;cx.strokeStyle=o.c;cx.lineWidth=(1.2+o.h/30)*(i===hov?1.25:1);cx.setLineDash(k<1?[len*k,len*2]:[]);curve(o);cx.stroke()});cx.setLineDash([]);cx.globalAlpha=1;
-  for(var y=2009;y<=2026;y++){text(y,LX-10,lay.y0(y),12,MINT,'right',400);if(!ph)text(y,RX+10,lay.y0(y),12,MINT,'left',400)}
+  for(var y=2008;y<=2026;y++){text(y,LX-10,lay.y0(y),12,MINT,'right',400);if(!ph)text(y,RX+10,lay.y0(y),12,MINT,'left',400)}
   if(!ph){['Year I','Shazammed','it'].forEach(function(s,i){text(s,0,H/2-24+i*24,20,PAPER,'left',400,1)})}
   if(t>1.2)items.forEach(function(o,i){if(hov>=0?i===hov:o.tag){font(ph?12:14,700);var n=o.s.n,m=ph?116:154;while(cx.measureText(n).width>m&&n.length>4)n=n.slice(0,-2).trim()+'…';text(n,RX+(ph?10:50),o.B,ph?12:14,PAPER,'left',700)}});
   return t<2.6}
 /* ---------- who overtook whom (the all-time chart, year by year) and how they became my favourites (hours adding up) ---------- */
 var CUM=null,OV=null,CL=null;
 function sums(){if(CUM)return;CUM=[];for(var k in T.a){var v=T.a[k],m=new Array(T.mk.length).fill(0),s=0;for(var i=0;i<v.length;i+=2)m[v[i]]=v[i+1];CUM.push({s:stars[k],c:colOf(+k),m:m.map(function(x){return s+=x})})}CUM.sort(function(a,b){return b.m[b.m.length-1]-a.m[a.m.length-1]})}
-function layOver(){sums();var ph=W<620,N=12,Y0=2012,yy=[],i;for(var y=Y0;y<=YR[YR.length-1].y;y++){for(i=T.mk.length-1;T.mk[i].slice(0,4)>String(y);i--);yy.push([y,i])}
+function layOver(){sums();var ph=W<620,N=12,Y0=2009,yy=[],i;for(var y=Y0;y<=YR[YR.length-1].y;y++){for(i=T.mk.length-1;T.mk[i].slice(0,4)>String(y);i--);yy.push([y,i])}
   if(!OV){OV=yy.map(function(q){return CUM.slice().sort(function(a,b){return b.m[q[1]]-a.m[q[1]]})})}
   var L=CUM.filter(function(o){return OV.some(function(R){return R.indexOf(o)<N})}),x0=ph?8:134,x1=W-(ph?138:190),rh=(H-34)/N;L.forEach(function(o){o.rk=OV.map(function(R){return R.indexOf(o)});o.end=o.rk[o.rk.length-1]});L.sort(function(a,b){return b.end-a.end});
   items=L;lay={yy:yy,N:N,x0:x0,x1:x1,rh:rh,mx:CUM[0].m[T.mk.length-1],x:function(i){return x0+i/(yy.length-1)*(x1-x0)},y:function(k){return rh*(Math.min(k,N+.4)+.5)}}}
@@ -135,7 +135,7 @@ function drawOver(now){var g=lay,t=still?1:ease((now-t0)/2400),n=g.yy.length,ph=
     if(o.end<g.N&&t>.96){var y=g.y(o.end),r=Math.min(15,g.rh*.42);bubble(g.x1,y,r,o.c);text(o.end+1,g.x1,y,Math.min(13,r),ink(o.c),'center',700);text(cut(o.s.n,ph?110:158,ph?12:15,700),g.x1+r+8,y,ph?12:15,PAPER,'left',700)}});cx.globalAlpha=1;
   g.yy.forEach(function(q,i){if(i%(ph?4:2)===0)text(q[0],g.x(i)+(i?0:ph?12:0),H-12,12,MINT,'center',400)});return t<1}
 function cut(n,m,s,w){font(s,w);while(cx.measureText(n).width>m&&n.length>4)n=n.replace('…','').slice(0,-1).trim()+'…';return n}
-function layClimb(){sums();var ph=W<620,a=12,n=T.mk.length-a,L=CUM.slice(0,ph?12:16),mx=L[0].m[T.mk.length-1],x0=40,x1=W-(ph?126:190),bot=H-28,y=function(v){return bot-v/mx*(bot-22)};
+function layClimb(){sums();var ph=W<620,a=0,n=T.mk.length-a,L=CUM.slice(0,ph?12:16),mx=L[0].m[T.mk.length-1],x0=40,x1=W-(ph?126:190),bot=H-28,y=function(v){return bot-v/mx*(bot-22)};
   for(var c0=null,c1=0,ii=a;ii<T.mk.length;ii++){var bb=CUM[0];CUM.forEach(function(o){if(o.m[ii]>bb.m[ii])bb=o});c1=bb===c0?c1+1:1;c0=bb;if(c1===6&&bb.m[ii]>300&&L.indexOf(bb)<0)L.push(bb)} // anyone who once led is drawn too
   items=L;L.forEach(function(o){o.ly=y(o.m[T.mk.length-1])});var s=ph?14:17,p=-99;L.slice().reverse();var S=L.slice().sort(function(a,b){return a.ly-b.ly});S.forEach(function(o){o.ly=Math.max(o.ly,p+s);p=o.ly});for(var i=S.length-1,q=bot;i>=0;i--){S[i].ly=Math.min(S[i].ly,q);q=S[i].ly-s}
   // who was in front, and for how long: only leads of half a year or more get a label
@@ -147,7 +147,7 @@ function drawClimb(now){var g=lay,t=still?1:Math.min(1,(now-t0)/3200),e=t<.5?2*t
   for(i=g.a;i<n;i++)if(T.mk[i].slice(5)==='01'&&(+T.mk[i].slice(0,4)-2010)%(ph?4:2)===0)text(T.mk[i].slice(0,4),g.x(i),H-12,12,MINT,'center',400);
   var said=[];cx.lineCap=cx.lineJoin='round';items.slice().reverse().forEach(function(o){var q=items.indexOf(o),on=hov===q;cx.globalAlpha=hov>=0?(on?1:.16):q<6?1:.6;cx.strokeStyle=o.c;cx.lineWidth=on?6:q<6?4.5:2.5;cx.beginPath();for(i=g.a;i<=to;i++)cx.lineTo(g.x(i),g.y(o.m[i]));var f=Math.floor(to),h=o.m[f]+((o.m[f+1]||o.m[f])-o.m[f])*(to-f);cx.lineTo(g.x(to),g.y(h));cx.stroke();bubble(g.x(to),g.y(h),on?9:q<6?7:5,o.c);
     if(t<1&&q<6&&h>60&&said.every(function(u){return Math.abs(u-g.y(h))>14})&&said.push(g.y(h)))text(o.s.n,g.x(to)+13,g.y(h),13,PAPER,'left',700);if(t>=1){if(Math.abs(o.ly-g.y(h))>3){cx.lineWidth=1;cx.beginPath();cx.moveTo(g.x1+7,g.y(h));cx.lineTo(g.x1+20,o.ly);cx.stroke()}text(cut(o.s.n,ph?98:160,ph?12:14,q<6?700:500),g.x1+24,o.ly,ph?12:14,PAPER,'left',q<6?700:500)}});cx.globalAlpha=1;
-  if(!ph&&hov<0)g.ld.forEach(function(d,k){if(d.i>to)return;var x=g.x(d.i),y=g.y(d.o.m[d.i]),u=d.U;cx.strokeStyle='rgba(246,241,231,.6)';cx.lineWidth=1;cx.beginPath();cx.moveTo(x,y-8);cx.lineTo(x,u+10);cx.stroke();text(d.o.s.n+(k?' takes over':' leads'),x+4,u,13,PAPER,'right',700);text(ML[+T.mk[d.i].slice(5)-1]+' '+T.mk[d.i].slice(0,4),x+4,u-16,12,MINT,'right',400)});
+  if(!ph&&hov<0)g.ld.forEach(function(d,k){if(d.i>to)return;var x=g.x(d.i),y=g.y(d.o.m[d.i]),u=d.U;cx.strokeStyle='rgba(246,241,231,.6)';cx.lineWidth=1;cx.beginPath();cx.moveTo(x,y-8);cx.lineTo(x,u+10);cx.stroke();var al=x<200?'left':'right',lx=x<200?x-4:x+4;text(d.o.s.n+(k?' takes over':' leads'),lx,u,13,PAPER,al,700);text(ML[+T.mk[d.i].slice(5)-1]+' '+T.mk[d.i].slice(0,4),lx,u-16,12,MINT,al,400)});
   return t<1}
 /* ---------- one artist as a record: a groove per year, January at the notch ---------- */
 var spin=!still,ang=0,lastT=0,over=false;
@@ -163,12 +163,74 @@ function drawDisc(now){var g=lay,s=g&&g.s;if(!s||!A.art())return false;var t=sti
   cx.fillStyle='rgba(255,255,255,.07)';[-.9,2.24].forEach(function(a){cx.beginPath();cx.moveTo(x,y);cx.arc(x,y,g.R-2,a,a+.42);cx.fill()});
   cx.fillStyle=c1;cx.beginPath();cx.arc(x,y,g.lab,0,TAU);cx.fill();var k=ink(c1);named(s.n,x,y-g.lab*.42,g.lab*.62,k,22,9);cx.fillStyle='#071d22';cx.beginPath();cx.arc(x,y,4,0,TAU);cx.fill();if(g.lab>40){text(g.y0+' inside',x,y+g.lab*.34,12,k,'center',400);text(g.y1+' outside',x,y+g.lab*.34+16,12,k,'center',400)}
   return t<3||(spin&&!over)}
+/* ---------- who I met each year: a festival poster, one line per year ---------- */
+function posterRow(){return W<620?58:42}
+function posterH(){return Object.keys(V.po).length*posterRow()+16}
+function layPoster(){
+  var ph=W<620,Y=Object.keys(V.po),rh=(H-16)/Y.length,x0=ph?46:76,mx=0;items=[];lay={rows:[]};
+  Y.forEach(function(y){mx=Math.max(mx,V.po[y][0][1])});
+  Y.forEach(function(y,r){var x=x0,ln=0,base=8+rh*(r+(ph?.42:.68));lay.rows.push({y:y,base:base,r:r});
+    V.po[y].some(function(q,k){var big=!k,s=big?(ph?18:22)+q[1]/mx*(ph?8:16):Math.max(12,Math.min(ph?14:19,(ph?10:11)+q[1]*.6)),t=nameOf(q[0]);font(s,big?500:600,big);var w=cx.measureText(t).width;
+      if(x+w>W-6&&!big){if(!ph||ln)return true;ln=1;x=x0;if(x+w>W-6)return true}
+      items.push({a:q[0],t:t,yr:y,s:s,big:big,r:r,x:x-4,w:w+8,y:base+ln*21-s*.8,h:s*1.15,tx:x,by:base+ln*21,c:mix(colOf(q[0]),true,.22),dot:x>x0});x+=w+(ph?14:24)})})}
+function drawPoster(now){var t=still?99:(now-t0)/1000,ph=W<620,x0=ph?46:76;cx.textBaseline='alphabetic';
+  lay.rows.forEach(function(q){cx.globalAlpha=Math.min(1,Math.max(0,(t-q.r*.06)*4));font(ph?13:15,500,1);cx.fillStyle=MINT;cx.textAlign='right';cx.fillText(q.y,x0-(ph?10:20),q.base)});
+  items.forEach(function(o,i){var k=ease((t-o.r*.06-(o.big?0:.18))/.5),a=k*(hov<0||hov===i?1:.7);if(k<=0)return;cx.globalAlpha=a;font(o.s,o.big?500:600,o.big);cx.textAlign='left';cx.fillStyle=o.c;cx.fillText(o.t,o.tx,o.by+(1-k)*14);
+    if(hov===i)cx.fillRect(o.tx,o.by+5,o.w-8,2);
+    if(o.dot){cx.fillStyle=PAPER;cx.globalAlpha=a*.5;cx.beginPath();cx.arc(o.tx-(ph?7:12),o.by-5,ph?1.4:2,0,TAU);cx.fill()}});cx.globalAlpha=1;
+  return t<lay.rows.length*.06+.8}
+/* ---------- what I play at each hour: an old radio that opens on the show for the time in Barcelona ---------- */
+var SH=[['Breakfast',7,10,'#f0a95c'],['The morning desk',10,13,'#fbcf6d'],['After lunch',13,17,'#f9b957'],['Golden hour',17,21,'#d9706a'],['The late show',21,24,'#7a5bd0'],['Past midnight',0,7,'#4a55c4']],rad={h:0,n:0,drag:false};
+function showAt(h){for(var i=0;i<6;i++)if(h>=SH[i][1]&&h<SH[i][2])return i;return 5}
+function hh(h){return ('0'+h).slice(-2)+':00'}
+function clock(){return new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'Europe/Madrid'}).format(new Date())}
+function nowH(){return +clock().slice(0,2)}
+function tune(h){rad.h=(h+24)%24;layRadio();hov=-1;tip.style.display='none';cv.setAttribute('aria-label','Radio, tuned to '+hh(rad.h)+', '+SH[showAt(rad.h)][0]+': '+V.ra[rad.h].map(nameOf).join(', ')+'. Use the arrow keys to turn the dial.');go()}
+function dialAt(q){var f=(q[0]-lay.sx)/lay.sw*24;return (Math.max(0,Math.min(23,Math.floor(f)))+7)%24}
+function layRadio(){
+  var ph=W<620,w=Math.min(W-4,1080),x=(W-w)/2,p=ph?12:24,h=Math.min(H-14,ph?640:560),y=(H-14-h)/2+1,g={ph:ph,x:x,y:y,w:w,h:h};items=[];
+  g.dx=x+p;g.dy=y+p;g.dw=w-2*p;g.dh=ph?64:78;g.sx=g.dx+(ph?14:30);g.sw=g.dw-(ph?28:60);
+  var bh=ph?82:44;g.by=y+h-p-bh;g.my=g.dy+g.dh+(ph?10:16);g.mh=g.by-(ph?10:16)-g.my;
+  if(ph){g.lh=Math.round(g.mh*.55);g.lw=g.dw;g.cx=x+w/2;g.cr=(g.mh-g.lh-10)/2;g.cy=g.my+g.lh+10+g.cr}else{g.lh=g.mh;g.cr=Math.min(g.mh/2,g.dw*.2);g.cx=g.dx+g.dw-g.cr-8;g.cy=g.my+g.mh/2;g.lw=g.dw-g.cr*2-32}
+  for(var i=0;i<24;i++)items.push({hr:(i+7)%24,x:g.sx+i/24*g.sw,y:g.dy,w:g.sw/24,h:g.dh});
+  SH.forEach(function(s,i){var n=ph?3:6,bw=(g.dw-(n-1)*8)/n;items.push({hr:s[1],show:i,x:g.dx+i%n*(bw+8),y:g.by+Math.floor(i/n)*43,w:bw,h:ph?38:bh})});
+  var N=V.ra[rad.h],k=Math.min(1,g.lh/300),big=(ph?30:46)*k;g.k=k;g.pad=ph?16:26;g.y1=g.my+(ph?14:20)*k+13;g.y2=g.y1+(ph?34:48)*k+6;g.y3=g.y2+(ph?26:38)*k;
+  while(big>18&&(font(big,700),cx.measureText(nameOf(N[0])).width>g.lw-2*g.pad))big-=2;g.big=big;g.y4=g.y3+big*.75+(ph?4:8);
+  font(big,700);items.push({a:N[0],lead:1,x:g.dx+g.pad-4,y:g.y4-big*.6,w:cx.measureText(nameOf(N[0])).width+8,h:big*1.2});
+  var ly=g.y4+big*.7+4,room=g.my+g.lh-10-ly,rows=Math.max(1,Math.min(3,Math.floor(room/21))),lh=Math.min(32,room/rows),cw=(g.lw-2*g.pad)/2;
+  N.slice(1,1+rows*2).forEach(function(a,i){items.push({a:a,x:g.dx+g.pad+i%2*cw,y:ly+Math.floor(i/2)*lh,w:cw-6,h:lh,s:ph?14:18})});lay=g}
+function box(x,y,w,h,r,c,s,l){cx.beginPath();cx.roundRect(x,y,w,h,r);if(c){cx.fillStyle=c;cx.fill()}if(s){cx.strokeStyle=s;cx.lineWidth=l||1;cx.stroke()}}
+function drawRadio(now){
+  var g=lay,d=rad.h-rad.n,i,x,t=still?1:ease((now-t0)/900);if(d>12)d-=24;if(d<-12)d+=24;var moving=Math.abs(d)>.01;rad.n=still||!moving?rad.h:(rad.n+d*.16+24)%24;
+  var S=showAt(rad.h),live=rad.h===nowH(),N=V.ra[rad.h],q=cx.createLinearGradient(0,g.y,0,g.y+g.h),INK='#3a1505';
+  box(g.x+g.w*.1,g.y+g.h-4,g.w*.08,14,4,'#3a1a0b');box(g.x+g.w*.82,g.y+g.h-4,g.w*.08,14,4,'#3a1a0b');
+  q.addColorStop(0,'#c9713a');q.addColorStop(1,'#8f431f');box(g.x,g.y,g.w,g.h,g.ph?22:36,q);box(g.x+6,g.y+6,g.w-12,g.h-12,g.ph?17:30,null,'rgba(255,225,180,.4)',1.5);
+  // the dial: 24 hours, a band per show
+  box(g.dx,g.dy,g.dw,g.dh,12,'#fbeecb');for(i=0;i<=24;i++){var b=i%3===0;x=g.sx+i/24*g.sw;cx.fillStyle='#5a2b12';cx.fillRect(x-(b?1.2:.6),g.dy+(g.ph?8:10),b?2.4:1.2,b?16:9);if(b)text(('0'+(i+7)%24).slice(-2),x,g.dy+(g.ph?34:39),g.ph?12:14,'#5a2b12','center',700)}
+  SH.forEach(function(s,k){cx.globalAlpha=k===S?1:.5;box(g.sx+(s[1]+17)%24/24*g.sw+2,g.dy+g.dh-(g.ph?16:20),(s[2]-s[1])/24*g.sw-4,g.ph?8:10,5,s[3])});cx.globalAlpha=1;
+  // the display
+  var dark=S>3;q=cx.createLinearGradient(g.dx,g.my,g.dx+g.lw,g.my+g.lh);q.addColorStop(0,dark?mix(SH[S][3],false,.62):mix(SH[S][3],true,.35));q.addColorStop(1,dark?mix(SH[S][3],false,.3):SH[S][3]);if(dark)INK='#FFF1D6';
+  box(g.dx,g.my,g.lw,g.lh,16,q);font(12,700);var bt=live?'ON AIR':'TUNED TO',bw=cx.measureText(bt).width+(live?34:20),px=g.dx+g.pad;box(px,g.y1-12,bw,24,12,live?'#c8201a':'#062E2E');
+  if(live){cx.globalAlpha=still?1:.65+.35*Math.cos((now-t0)/6000*TAU);cx.fillStyle='#fff';cx.beginPath();cx.arc(px+13,g.y1,4,0,TAU);cx.fill();cx.globalAlpha=1}
+  text(bt,px+(live?24:10),g.y1+1,12,'#fff','left',700);text((live?clock():hh(rad.h))+' in Barcelona',px+bw+10,g.y1+1,g.ph?13:15,INK,'left',600);
+  text(SH[S][0],px,g.y2,(g.ph?30:44)*Math.max(.7,g.k),INK,'left',500,1);text('At this hour I reach for',px,g.y3,g.ph?13:16,INK,'left',400);
+  items.forEach(function(o,k){if(o.a==null)return;var tx=o.lead?px:o.x+19,s=o.lead?g.big:o.s,yy=o.lead?g.y4:o.y+o.h/2,n=o.lead?nameOf(o.a):cut(nameOf(o.a),o.w-22,s,700);
+    if(!o.lead){cx.fillStyle=colOf(o.a);cx.strokeStyle=INK;cx.lineWidth=1;cx.beginPath();cx.arc(o.x+6,yy,6,0,TAU);cx.fill();cx.stroke()}
+    text(n,tx,yy,s,INK,'left',700);if(hov===k)cx.fillRect(tx,yy+s*.55,cx.measureText(n).width,2)});
+  // the speaker: 24 rays like a clock, one per hour, as long as that hour is busy
+  box(g.cx-g.cr,g.cy-g.cr,g.cr*2,g.cr*2,g.cr,'#5a2b12');var r0=g.cr*.56,cc=colOf(N[0]);cx.lineCap='round';
+  for(i=0;i<24;i++){var a=i/24*TAU-Math.PI/2,r1=r0+6,r2=r1+(.12+.88*V.rt[i]/100)*t*g.cr*.33,on=i===rad.h;cx.strokeStyle=on?'#ffcf6b':'rgba(255,214,150,.55)';cx.lineWidth=Math.max(3,g.cr*(on?.075:.05));cx.beginPath();cx.moveTo(g.cx+Math.cos(a)*r1,g.cy+Math.sin(a)*r1);cx.lineTo(g.cx+Math.cos(a)*r2,g.cy+Math.sin(a)*r2);cx.stroke()}
+  bubble(g.cx,g.cy,r0,cc);named(nameOf(N[0]),g.cx,g.cy,r0,ink(cc),g.ph?18:26,10);
+  // six buttons, one per show
+  items.forEach(function(o,k){if(o.show==null)return;var on=o.show===S,c=SH[o.show][3];box(o.x,o.y+(on?2:0),o.w,o.h-(on?2:4),10,on?PAPER:hov===k?mix(c,true,.2):c);if(!on)box(o.x+4,o.y+o.h-8,o.w-8,3,2,'rgba(60,20,5,.28)');text(cut(SH[o.show][0],o.w-10,g.ph?12:15,700),o.x+o.w/2,o.y+o.h/2-(on?-1:2),g.ph?12:15,on?'#062E2E':ink(c),'center',700)});
+  x=g.sx+(rad.n+17.5)%24/24*g.sw;cx.fillStyle='#e0261b';cx.fillRect(x-2,g.dy-2,4,g.dh+4);cx.beginPath();cx.arc(x,g.dy-2,6,0,TAU);cx.fill();
+  return moving||t<1||(live&&!still)}
 /* ---------- shared ---------- */
 function draw(now){raf=0;if(!on||!W)return;cx.setTransform(DPR,0,0,DPR,0,0);cx.clearRect(0,0,W,H);now=now||performance.now();
-  var more=view==='how'?drawHoney(now):view==='wo'?drawWorld(now):view==='gen'?drawRiver(now):view==='ov'?drawOver(now):view==='cl'?drawClimb(now):view==='art'?drawDisc(now):drawCame(now);if(more)go()}
+  var more=view==='how'?drawHoney(now):view==='wo'?drawWorld(now):view==='gen'?drawRiver(now):view==='ov'?drawOver(now):view==='cl'?drawClimb(now):view==='art'?drawDisc(now):view==='new'?drawPoster(now):view==='night'?drawRadio(now):drawCame(now);if(more)go()}
 function go(){if(!raf)raf=requestAnimationFrame(draw)}
-function size(){var p=wrap.getBoundingClientRect();W=p.width;H=p.height;if(!W||!H)return;if(view==='how'&&st.by==='w'&&W<620)H=Math.max(H,900);cv.style.height=H+'px';DPR=Math.min(2,devicePixelRatio||1);cv.width=W*DPR;cv.height=H*DPR;
-  if(view==='how')layHoney();else if(view==='wo'){makeWorld();if(foc){var f=foc;foc=null;world.forEach(function(o){if(o.name===(f.lv===1?f:f.up).name){if(f.lv===1)foc=o;else o.kids.forEach(function(m){if(m.i===f.i)foc=m})}});var z=foc||home;cam=foc?{x:foc.x,y:foc.y,k:Math.min(W,H)/2*.94/foc.r}:{x:home.x,y:home.y,k:home.k}}}else if(view==='gen')layRiver();else if(view==='ov')layOver();else if(view==='cl')layClimb();else if(view==='art')layDisc();else layCame();
+function size(){var p=wrap.getBoundingClientRect();W=p.width;H=p.height;if(!W||!H)return;if(view==='how'&&st.by==='w'&&W<620)H=Math.max(H,900);if(view==='new')H=Math.max(H,posterH());if(view==='night')H=Math.max(H,W<620?660:400);cv.style.height=H+'px';DPR=Math.min(2,devicePixelRatio||1);cv.width=W*DPR;cv.height=H*DPR;
+  if(view==='how')layHoney();else if(view==='wo'){makeWorld();if(foc){var f=foc;foc=null;world.forEach(function(o){if(o.name===(f.lv===1?f:f.up).name){if(f.lv===1)foc=o;else o.kids.forEach(function(m){if(m.i===f.i)foc=m})}});var z=foc||home;cam=foc?{x:foc.x,y:foc.y,k:Math.min(W,H)/2*.94/foc.r}:{x:home.x,y:home.y,k:home.k}}}else if(view==='gen')layRiver();else if(view==='ov')layOver();else if(view==='cl')layClimb();else if(view==='art')layDisc();else if(view==='new')layPoster();else if(view==='night')layRadio();else layCame();
   go()}
 function restart(){hov=-1;tip.style.display='none';wrap.scrollTop=0;t0=performance.now();size()}
 function pill(t,p,f){var b=el('button','pill',t);b.type='button';if(p!=null)b.setAttribute('aria-pressed',p?'true':'false');b.addEventListener('click',f);return b}
@@ -181,6 +243,7 @@ function controls(){
     GK.forEach(function(g){var b=pill('',st.g===g,function(){st.g=st.g===g?null:g;controls();A.say();restart()});b.className='pill vw-g';var i=el('i');i.style.background=GC[g];b.appendChild(i);b.appendChild(document.createTextNode(GN[g]));leg.appendChild(b)})}
   if(view==='art'){var s=A.art(),inp=el('input','tl-in');inp.type='search';inp.setAttribute('list','names');inp.placeholder='Type an artist';inp.setAttribute('aria-label','Artist to show');inp.value=s?s.n:'';var f=function(){var q=A.find(inp.value);if(q&&q!==A.art()){A.setArt(q);A.closeCard();controls();A.say();restart()}};inp.addEventListener('change',f);inp.addEventListener('input',f);bar.appendChild(inp);
     if(s)bar.appendChild(pill('See the star',null,function(){A.star(s)}));if(!still)bar.appendChild(pill(spin?'Stop the record':'Spin the record',null,function(){spin=!spin;controls();lastT=performance.now();go()}))}
+  if(view==='night')bar.appendChild(pill('Right now',null,function(){tune(nowH())}));
   bar.appendChild(pill('As a table',null,function(){A.table(view==='how'&&st.by==='w'?'w':'m')}))}
 function hit(x,y){var i,b=-1,d;
   if(view==='how'){items.forEach(function(o,k){if(Math.hypot(o.x-x,o.y-y)<o.R*.95)b=k});return b}
@@ -191,6 +254,7 @@ function hit(x,y){var i,b=-1,d;
   if(view==='ov'){if(x>lay.x1-14){var k=Math.floor(y/lay.rh);items.forEach(function(o,q){if(o.end===k&&k<lay.N)b=q});lay.at=lay.yy.length-1;return b}if(x<lay.x0-6){items.forEach(function(o,q){if(o.rk[0]===Math.floor(y/lay.rh))b=q});lay.at=0;return b}
     var f=(x-lay.x0)/(lay.x1-lay.x0)*(lay.yy.length-1),j=Math.max(0,Math.min(lay.yy.length-2,Math.floor(f))),u2=f-j,ez=u2*u2*(3-2*u2);d=lay.rh*.45;lay.at=Math.round(f);items.forEach(function(o,q){var e=Math.abs(lay.y(o.rk[j])*(1-ez)+lay.y(o.rk[j+1])*ez-y);if((o.rk[j]<lay.N||o.rk[j+1]<lay.N)&&e<d){d=e;b=q}});return b}
   if(view==='cl'){d=14;var mi=Math.max(lay.a,Math.min(T.mk.length-1,Math.round(lay.a+(x-lay.x0)/(lay.x1-lay.x0)*(T.mk.length-1-lay.a))));lay.at=mi;items.forEach(function(o,q){var e=Math.abs((x>lay.x1+10?o.ly:lay.y(o.m[mi]))-y);if(e<d){d=e;b=q}});return b}
+  if(view==='new'||view==='night'){items.forEach(function(o,k){if(x>=o.x&&x<=o.x+o.w&&y>=o.y&&y<=o.y+o.h)b=k});return b}
   if(view==='art'){var g=lay,dx=x-g.cx,dy=y-g.cy,rr=Math.hypot(dx,dy),an=((Math.atan2(dy,dx)-ang+Math.PI/2)%TAU+TAU)%TAU,yk=Math.floor((rr-g.r0)/g.step),mk=Math.floor(an/TAU*12);over=rr<g.R;if(yk<0)return -1;items.forEach(function(o,q){if(o.y===yk&&Math.round((o.a+Math.PI/2)/TAU*12)===mk)b=q});return b}
   if(x<LX-8)return -1;if(x>RX){d=12;items.forEach(function(o,k){if(o.tag&&Math.abs(o.B-y)<d){d=Math.abs(o.B-y);b=k}});return b}
   d=9;items.forEach(function(o,k){var lo=0,hi=1,m=.45;for(var z=0;z<14;z++){var t=(lo+hi)/2,u=1-t,xx=3*u*u*t*m+3*u*t*t*(1-m)+t*t*t;if(xx<(x-LX)/(RX-LX))lo=t;else hi=t}t=(lo+hi)/2;u=1-t;var yy=(u*u*u+3*u*u*t)*o.A+(3*u*t*t+t*t*t)*o.B,e=Math.abs(yy-y)-(.6+o.h/60);if(e<d){d=e;b=k}});return b}
@@ -199,6 +263,8 @@ function words(i){var o=items[i];if(!o)return null;
   if(view==='wo')return [o.n.lv===2?o.n.name+' '+o.n.up.name:o.n.name,hrs(o.n.v),'Number one: '+nameOf(o.n.top)];
   if(view==='gen'){var m=riv.mi==null?Math.round(o.at?o.at[0]:0):riv.mi,k=m+riv.a,a=[o.name,ML[+T.mk[k].slice(5)-1]+' '+T.mk[k].slice(0,4)+': '+(o.v[k]?hrs(o.v[k]):'nothing')];if(o.gt&&o.gt[k]>=0&&o.v[k]>=10)a.push('Most: '+nameOf(o.gt[k]));if(o.lead)a.push('Mostly '+o.lead.slice(0,3).map(nameOf).join(', '));return a}
   if(view==='art'){var kk=T.mk[o.i];return [ML[+kk.slice(5)-1]+' '+kk.slice(0,4),hrs(o.v)].concat(lay.gigs.some(function(q){return q[0]===kk})?['◆ Seen live']:[])}
+  if(view==='new')return [nameOf(o.a),'We met in '+o.yr].concat(typeof o.a==='number'?[Math.round(stars[o.a].h)+' hours since']:[]);
+  if(view==='night')return o.hr!=null?[o.show==null?hh(o.hr):hh(o.hr)+' to '+hh(SH[o.show][2]%24),SH[showAt(o.hr)][0]]:[stars[o.a].n,'Tap to see when I played them'];
   if(view==='ov'){var w=lay.at==null?lay.yy.length-1:lay.at,rk=o.rk[w],mo=lay.yy[w];return [o.s.n,rk<lay.N?'Number '+(rk+1)+' at the end of '+mo[0]:'Not in the top '+lay.N+' in '+mo[0],hrs(o.m[mo[1]])+' by then']}
   if(view==='cl'){var z=lay.at==null?T.mk.length-1:lay.at;return [o.s.n,hrs(o.m[z])+' by '+ML[+T.mk[z].slice(5)-1]+' '+T.mk[z].slice(0,4)]}
   return [o.s.n,'Shazammed '+o.song+' in '+o.f,'Played most in '+o.b+', '+Math.round(o.h)+' hours in all']}
@@ -208,11 +274,14 @@ function press(i){var o=items[i];if(!o){if(view==='wo'&&foc)flyTo(foc.lv===2?foc
   else if(view==='wo'){var n=o.n;if(n.lv===3)A.details('w',n.i);else flyTo(n)}
   else if(view==='gen'){if(!st.g){st.g=o.g;controls();A.say();restart()}else if(o.lead)A.genre(o.name,GN[o.g],o.lead,o.v)}
   else if(view==='art')A.details('m',o.i);
+  else if(view==='night'&&o.hr!=null)tune(o.hr);
+  else if(view==='new'||view==='night'){if(typeof o.a==='number')A.one(stars[o.a])}
   else A.one(o.s)}
 function pt(e){var q=cv.getBoundingClientRect();return [e.clientX-q.left,e.clientY-q.top]}
 var P={},moved=0,start=null;
-cv.addEventListener('pointerdown',function(e){var q=pt(e);P[e.pointerId]=q;if(Object.keys(P).length===1)moved=0;start=null;if(view==='wo'&&e.pointerType!=='mouse')try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+cv.addEventListener('pointerdown',function(e){var q=pt(e);P[e.pointerId]=q;if(Object.keys(P).length===1)moved=0;start=null;rad.drag=view==='night'&&q[1]>=lay.dy&&q[1]<=lay.dy+lay.dh;if(view==='wo'&&e.pointerType!=='mouse')try{cv.setPointerCapture(e.pointerId)}catch(_){}});
 cv.addEventListener('pointermove',function(e){var q=pt(e),o=P[e.pointerId],n=Object.keys(P);
+  if(o&&view==='night'&&rad.drag){var hd=dialAt(q);if(hd!==rad.h)tune(hd);return}
   if(o){moved+=Math.hypot(q[0]-o[0],q[1]-o[1]);if(view==='wo'){fly=null;if(n.length===2){var r=P[n[0]===String(e.pointerId)?n[1]:n[0]],d0=Math.hypot(o[0]-r[0],o[1]-r[1]),d1=Math.hypot(q[0]-r[0],q[1]-r[1]);zoom(d1/Math.max(1,d0),(q[0]+r[0])/2,(q[1]+r[1])/2)}else if(moved>6){cam.x-=(q[0]-o[0])/cam.k;cam.y-=(q[1]-o[1])/cam.k}go()}P[e.pointerId]=q;if(moved>6){hov=-1;tip.style.display='none';return}}
   if(e.pointerType==='touch')return;var i=hit(q[0],q[1]);cv.style.cursor=i>=0?'pointer':view==='wo'?'grab':'default';if(i!==hov||view==='gen'){hov=i;go()}show(i,q[0],q[1])});
 function up(e){delete P[e.pointerId]}cv.addEventListener('pointercancel',up);addEventListener('pointerup',up);
@@ -221,11 +290,12 @@ cv.addEventListener('click',function(e){if(moved>6){moved=0;return}var q=pt(e);h
 function zoom(f,x,y){var k=Math.max(home.k*.8,Math.min(home.k*400,cam.k*f));cam.x+=(x-W/2)*(1/cam.k-1/k);cam.y+=(y-H/2)*(1/cam.k-1/k);cam.k=k;if(f<1&&k<home.k*1.6){var z=Math.min(1,(1.6-k/home.k)*.5);cam.x+=(home.x-cam.x)*z;cam.y+=(home.y-cam.y)*z}var L=null;world.forEach(function(o){if(o.r*k>Math.min(W,H)*.36&&Math.hypot(o.x-cam.x,o.y-cam.y)<o.r){L=o;o.kids.forEach(function(m){if(m.r*k>Math.min(W,H)*.36&&Math.hypot(m.x-cam.x,m.y-cam.y)<m.r)L=m})}});if(L!==foc){foc=L;crumbs()}}
 cv.addEventListener('wheel',function(e){if(view!=='wo')return;e.preventDefault();fly=null;var q=pt(e);hov=-1;tip.style.display='none';zoom(Math.exp(-Math.max(-60,Math.min(60,e.deltaY))*.006),q[0],q[1]);go()},{passive:false});
 cv.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'||e.key==='ArrowDown'?1:e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:0,L=items.length;
-  if(d&&L){e.preventDefault();e.stopPropagation();if(view==='wo'){var K=items.map(function(o,i){return i}).filter(function(i){return foc?items[i].n.up===foc:items[i].n.lv===1}),z=K.indexOf(hov);if(!K.length)return;hov=K[(z+d+K.length)%K.length];show(hov,items[hov].x,items[hov].y)}else{hov=(hov+d+L)%L;var o=items[hov];if(view==='art'){spin=false;controls();var an=o.a+ang+TAU/24;show(hov,lay.cx+Math.cos(an)*o.r,lay.cy+Math.sin(an)*o.r);go();return}if(view==='gen')riv.mi=o.at?o.at[0]:0;if(view==='ov'||view==='cl'){lay.at=null;show(hov,W/2,view==='cl'?o.ly:lay.y(o.end))}else show(hov,view==='how'?o.x:view==='gen'?riv.x(riv.mi):W/2,view==='how'?o.y:view==='gen'?(o.at?o.at[1]:H/2):o.B)}go()}
+  if(d&&view==='night'){e.preventDefault();e.stopPropagation();tune(rad.h+d);return}
+  if(d&&L){e.preventDefault();e.stopPropagation();if(view==='wo'){var K=items.map(function(o,i){return i}).filter(function(i){return foc?items[i].n.up===foc:items[i].n.lv===1}),z=K.indexOf(hov);if(!K.length)return;hov=K[(z+d+K.length)%K.length];show(hov,items[hov].x,items[hov].y)}else{hov=(hov+d+L)%L;var o=items[hov];if(view==='art'){spin=false;controls();var an=o.a+ang+TAU/24;show(hov,lay.cx+Math.cos(an)*o.r,lay.cy+Math.sin(an)*o.r);go();return}if(view==='gen')riv.mi=o.at?o.at[0]:0;if(view==='ov'||view==='cl'){lay.at=null;show(hov,W/2,view==='cl'?o.ly:lay.y(o.end))}else if(view==='new'){wrap.scrollTop=Math.max(0,o.y-wrap.clientHeight/2);show(hov,o.x+o.w/2,o.y)}else show(hov,view==='how'?o.x:view==='gen'?riv.x(riv.mi):W/2,view==='how'?o.y:view==='gen'?(o.at?o.at[1]:H/2):o.B)}go()}
   else if(e.key==='Enter'&&hov>=0)press(hov);else if(e.key==='Backspace'&&view==='wo'&&foc){e.preventDefault();flyTo(foc.lv===2?foc.up:null)}});
 addEventListener('resize',function(){if(on)size()});
-var SAY={art:'One groove for every year, one step round for every month. It lights up where I played them, and January sits at the little notch.',ov:'My all-time chart, year by year. When two ribbons cross, one artist has passed the other. Thicker means more hours.',cl:'Every line adds up the hours I have given an artist since the first song. Steep means obsession, flat means we took a break.',how:'Every bubble is a year, a month or a week. Bigger means more hours, and it wears the colour of that time’s number one artist.',wo:'Every year is a world made of its months, and every month is made of its weeks. Tap to go in, tap outside to come back out.',sz:'On the left, the year I asked my phone what was playing. On the right, the year I played that artist most. Thick threads became real love stories.'};
+var SAY={'new':'Every year is a line on the poster. The headliner is the artist I met that year and went on to play most. The rest of the line-up gets smaller.',night:'A radio that only knows my music. It opens on the time it is in Barcelona right now. Turn the dial to see who I reach for at another hour.',art:'One groove for every year, one step round for every month. It lights up where I played them, and January sits at the little notch.',ov:'My all-time chart, year by year. When two ribbons cross, one artist has passed the other. Thicker means more hours.',cl:'Every line adds up the hours I have given an artist since the first song. Steep means obsession, flat means we took a break.',how:'Every bubble is a year, a month or a week. Bigger means more hours, and it wears the colour of that time’s number one artist.',wo:'Every year is a world made of its months, and every month is made of its weeks. Tap to go in, tap outside to come back out.',sz:'On the left, the year I asked my phone what was playing. On the right, the year I played that artist most. Thick threads became real love stories.'};
 return {el:root,load:function(t,v){T=t;V=v;YR=years()},text:function(v){return v==='gen'?(st.g?GN[st.g]+', split into its smaller streams. Tap one to see who is in it.':st.deep?'The same river with every genre split into its subgenres. Tap one to go in.':'The wider the river, the more I was listening. Tap a genre to see what it is made of.'):SAY[v]},
- show:function(v){on=true;root.style.display='';if(v!==view){view=v;foc=null;st.g=null;fly=null}cv.style.touchAction=v==='wo'?'none':'auto';cv.setAttribute('aria-label',{how:'Honeycomb of listening hours',wo:'Years, months and weeks as circles inside circles',gen:'River of genres over time',ov:'All-time artist chart over the years',cl:'Hours per artist adding up over time',art:'Listening to one artist as a record',sz:'Threads from the year of a Shazam to the year the artist was played most'}[v]+'. Use the arrow keys to move and Enter to open, or press As a table.');controls();restart()},
+ show:function(v){on=true;root.style.display='';if(v==='night')rad.h=rad.n=nowH();if(v!==view){view=v;foc=null;st.g=null;fly=null}cv.style.touchAction=v==='wo'?'none':v==='night'?'pan-y':'auto';cv.setAttribute('aria-label',{how:'Honeycomb of listening hours','new':'Festival poster: the artists I met each year',night:'Radio with a dial for the 24 hours of the day',wo:'Years, months and weeks as circles inside circles',gen:'River of genres over time',ov:'All-time artist chart over the years',cl:'Hours per artist adding up over time',art:'Listening to one artist as a record',sz:'Threads from the year of a Shazam to the year the artist was played most'}[v]+'. Use the arrow keys to move and Enter to open, or press As a table.');controls();restart()},
  hide:function(){on=false;root.style.display='none';tip.style.display='none'}};
 };
