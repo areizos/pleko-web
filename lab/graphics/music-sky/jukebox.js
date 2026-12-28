@@ -54,9 +54,9 @@ function cabinet(){
   if(!still)[['M42 545V200A158 158 0 0 1 192 42.2',0],['M358 545V200A158 158 0 0 0 208 42.2',1]].forEach(function(p){for(var i=0;i<15;i++){var c=svg('circle',{r:[2.8,4,2.2,4.6,3.2][(i*3+p[1])%5],fill:'rgba(255,250,225,.95)',stroke:'rgba(180,80,10,.5)','stroke-width':.8},v),m=svg('animateMotion',{path:p[0],dur:(i%3?12:6)+'s',begin:'-'+((i*2.37+p[1]*1.1)%12).toFixed(2)+'s',repeatCount:'indefinite'},c)}});
   svg('path',{d:arch(158,545),fill:'none',stroke:'#fff','stroke-width':2.2,opacity:.4,transform:'translate(-2.6 0)'},v);
   svg('path',{d:'M54 346V200A146 146 0 0 1 346 200V346Z',fill:'url(#jbi)',stroke:'url(#jbc)','stroke-width':4},v);
-  svg('rect',{x:52,y:344,width:296,height:28,rx:3,fill:'url(#jbc)'},v);svg('text',{x:200,y:364.5,'text-anchor':'middle','font-family':'Literata,Georgia,serif','font-style':'italic','font-weight':600,'font-size':19,fill:'#7a1f10','letter-spacing':.4},v,'pleko jukebox');
-  [70,330].forEach(function(x){svg('path',{d:'M'+x+' 350l2.4 5.6 6 .5-4.6 4 1.4 6-5.200-3.200-5.200 3.200 1.400-6-4.600-4 6-.5z',fill:'#cc5500'},v)});
-  svg('rect',{x:54,y:374,width:292,height:174,rx:4,fill:'#0c3f40',stroke:'url(#jbc)','stroke-width':3},v);
+  svg('rect',{x:50,y:344,width:300,height:36,rx:5,fill:'url(#jbc)'},v);svg('rect',{x:54,y:347,width:292,height:30,rx:3,fill:'#F6F1E7'},v);
+  [72,328].forEach(function(x){svg('path',{d:'M'+x+' 353l2.4 5.6 6 .5-4.6 4 1.4 6-5.2-3.2-5.2 3.2 1.4-6-4.6-4 6-.5z',fill:'#D9A21B'},v)});
+  svg('rect',{x:54,y:382,width:292,height:167,rx:4,fill:'#0c3f40',stroke:'url(#jbc)','stroke-width':3},v);
   svg('rect',{x:10,y:552,width:380,height:44,rx:6,fill:'url(#jbc)',stroke:'#5f6f70'},v)}
 cabinet();
 
@@ -128,7 +128,7 @@ function size(){
 /* ---------- moving about ---------- */
 function crumbs(){trail.textContent='';var L=[],o=cur;while(o){L.unshift(o);o=o.up}L.forEach(function(q,i){if(i)trail.appendChild(document.createTextNode('›'));if(q===cur){var b=el('b',null,q.n);b.setAttribute('aria-current','true');trail.appendChild(b)}else trail.appendChild(btn('',q.n,function(){go(q)}))});
   desc.textContent=cur.kind==='artist'?(cur.k.length?'Pick a song.':'No songs to play here yet.')+(cur.s.f?' With me since '+(cur.s.y&&cur.s.y[2008]?'the iTunes years':cur.s.f)+'.':''):cur.d+(cur.up&&cur.k[0].lv?' It splits into '+cur.k.length+'.':'')}
-function strips(){panel.textContent='';var L=cur.k,two=L.length>5;panel.className='jb-pn'+(two?' two':'');
+function strips(){panel.textContent='';var L=cur.k,two=L.length>5;panel.className='jb-pn'+(two?' two':L.length===5?' five':'');
   L.forEach(function(q,i){var b=btn('jb-s','',function(){tap(q)}),w=what(q);b.appendChild(el('i',null,String.fromCharCode(65+i)));var t=el('span');t.appendChild(el('b',null,(q.kind==='song'?'▶ ':'')+q.n));if(w&&!two)t.appendChild(el('small',null,w));b.appendChild(t);b.style.setProperty('--c',q.c);b.setAttribute('aria-label',q.kind==='song'?'Play '+q.n:q.n+(w&&q.kind!=='artist'?', splits into '+w:''));
     b.addEventListener('pointerenter',function(){light(q)});b.addEventListener('pointerleave',function(){light(null)});b.addEventListener('focus',function(){light(q)});panel.appendChild(b)});
   if(cur.kind==='artist'){var s=cur.s;[['See the star',function(){A.star(s)}],['When I listened',function(){A.one(s)}]].forEach(function(q){panel.appendChild(btn('jb-s jb-x',q[0],q[1]))})}
@@ -152,6 +152,7 @@ cv.addEventListener('click',function(e){if(anim)return;var o=hit(e);if(o&&o!==cu
 cv.setAttribute('aria-hidden','true');trail.setAttribute('aria-label','Where you are in the jukebox');panel.tabIndex=-1;panel.setAttribute('role','group');panel.setAttribute('aria-label','Choices');
 var kb=btn('jb-k','‹ Back',function(){back()});keys.appendChild(kb);keys.appendChild(btn('jb-k jb-r','Surprise me',surprise));keys.appendChild(btn('jb-k','Mixtapes',function(){A.tapes()}));
 function back(){if(!cur||!cur.up)return false;go(cur.up);return true}
+var logo=el('a','jb-lg'),im=el('img');logo.href='https://pleko.es/en/?utm_source=music_sky&utm_medium=jukebox';logo.target='_blank';logo.rel='noopener';logo.setAttribute('aria-label','Made by pleko. Opens pleko.es in a new tab');im.src='/pleko-logo.svg';im.alt='pleko';im.width=314;im.height=116;logo.appendChild(im);logo.appendChild(el('span',null,'jukebox'));cab.appendChild(logo);
 cab.appendChild(panel);cab.appendChild(keys);bar.appendChild(trail);bar.appendChild(desc);st.appendChild(cab);st.appendChild(cv);st.appendChild(pl);root.appendChild(bar);root.appendChild(st);
 addEventListener('resize',size);
 return {el:root,
