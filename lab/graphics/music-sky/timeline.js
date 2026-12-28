@@ -4,8 +4,10 @@ window.MusicTimeline=function(A){
 var el=A.el,stars=A.stars,meta=A.meta,D=null,box,cv,cx,tip,sub,ctl,tbl,leg,W=0,H=0,DPR=1,geo=null,hov=-1,pick=-1,t0=0;
 var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var st={view:'how',by:'m',year:0,g:null,art:null,table:false};
-var VIEWS=[['how','How much'],['gen','Genres'],['new','New or familiar'],['night','Day or night'],['art','One artist'],['sz','Shazams'],['mt','The mountain'],['mo','Mountain by month']];
-var MT=null,mtWait=false,isM=function(){return st.view==='mt'||st.view==='mo'};
+var VIEWS=[['how','How much'],['gen','Genres'],['new','New or familiar'],['night','Day or night'],['art','One artist'],['sz','Shazams'],['pl','Stacked names'],['mt','The mountain'],['mo','Mountain by month']];
+var FOOT='Spotify only, February 2009 to October 2026. My iTunes years have no dates, so they are not here. About a fifth of the hours are by artists without a genre yet.',FOOT2='Spotify, February 2009 to October 2026. The artists from my iTunes library have no dates, so they start the pile together.',foot=A.el('p','tl-foot',FOOT);
+var BIG={},bigWait={},names=null,isM=function(){return st.view==='mt'||st.view==='mo'||st.view==='pl'},bigKey=function(){return st.view==='pl'?'pile':'mountain'};
+function hideBig(){for(var k in BIG)BIG[k].hide()}
 var TWO={'new':[['nw','New to me','#CC861F'],['','Familiar','#C27BB0']],night:[['','Day','#CC861F'],['nt','Late','#C27BB0']]};
 var MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],ML=['January','February','March','April','May','June','July','August','September','October','November','December'];
 var GN={'?':'Not sorted yet'};meta.gal.forEach(function(g){if(!GN[g.k])GN[g.k]=g.name});
@@ -110,6 +112,7 @@ function say(){
   else if(st.view==='sz')t='Songs I had to ask my phone about.';
   else if(st.view==='mt')t='Every artist I have played, stacked in the order we met. The bigger the name, the more hours.';
   else if(st.view==='mo')t='Only who I was playing that month. A big hill of small names: I was exploring. A few huge names: I was hooked.';
+  else if(st.view==='pl')t=BIG.pile?BIG.pile.text():'';
   else t=st.art?st.art.n+', '+P+' by '+P+'.':'Pick an artist to see when they were around.';
   return t}
 function label2(k){return ML[+k.slice(5)-1]+' '+k.slice(0,4)}
@@ -117,7 +120,7 @@ function build(){
   ctl.textContent='';leg.textContent='';sub.textContent=say();
   var v=el('div','tl-row');v.setAttribute('role','group');v.setAttribute('aria-label','What to show');
   VIEWS.forEach(function(x){v.appendChild(pill(x[1],st.view===x[0],function(){go(function(){st.view=x[0];st.g=null;if(x[0]==='art')st.by='m'})}))});ctl.appendChild(v);
-  box.classList.toggle('mtn',isM());if(isM()){mountain();return}if(MT)MT.hide();
+  box.classList.toggle('mtn',isM());if(isM()){mountain();return}hideBig();foot.textContent=FOOT;
   var w=el('div','tl-row');
   if(st.view==='art'){var inp=el('input','tl-in');inp.type='search';inp.setAttribute('list','names');inp.placeholder='Type an artist';inp.setAttribute('aria-label','Artist to show');inp.value=st.art?st.art.n:'';
     var f=function(){var s=A.find(inp.value);if(s&&s!==st.art)go(function(){st.art=s})};inp.addEventListener('change',f);inp.addEventListener('input',f);w.appendChild(inp);
@@ -137,17 +140,19 @@ function build(){
 }
 function mountain(){
   leg.textContent='';tbl.hidden=true;box.querySelector('.tl-plot').hidden=true;
-  if(MT){MT.show(st.view);return}
-  if(mtWait)return;mtWait=true;sub.textContent='Loading the names…';
-  function fail(){mtWait=false;sub.textContent='The mountain did not load. Try again in a moment.'}
-  var sc=document.createElement('script');sc.src='mountain.js?v=1';sc.onerror=fail;
-  sc.onload=function(){fetch('mountain.json?v=1').then(function(r){return r.json()}).then(function(d){return (document.fonts?document.fonts.load('600 20px "Source Sans 3"'):Promise.resolve()).then(function(){
-    mtWait=false;MT=window.MusicMountain({el:el,stars:stars,one:function(s){MT.hide();one(s)}});box.insertBefore(MT.el,tbl);MT.load(d);sub.textContent=say();if(isM()&&box.classList.contains('on'))MT.show(st.view)})}).catch(fail)};
+  var k=bigKey();hideBig();foot.textContent=k==='pile'?FOOT2:FOOT;
+  if(BIG[k]){BIG[k].show(st.view);sub.textContent=say();return}
+  if(bigWait[k])return;bigWait[k]=true;sub.textContent='Loading the names…';
+  function fail(){bigWait[k]=false;sub.textContent='The names did not load. Try again in a moment.'}
+  var sc=document.createElement('script');sc.src=k+(k==='pile'?'.js?v=1':'.js?v=2');sc.onerror=fail;
+  sc.onload=function(){names=names||fetch('mountain.json?v=1').then(function(r){return r.json()});names.then(function(d){return (document.fonts?document.fonts.load('600 20px "Source Sans 3"'):Promise.resolve()).then(function(){
+    bigWait[k]=false;var o=BIG[k]=(k==='pile'?window.MusicPile:window.MusicMountain)({el:el,stars:stars,one:one,say:function(){sub.textContent=say()}});box.insertBefore(o.el,tbl);o.load(d);o.hide();
+    if(isM()&&bigKey()===k&&box.classList.contains('on')){o.show(st.view);sub.textContent=say()}})}).catch(function(){names=null;fail()})};
   document.body.appendChild(sc)}
 function size(){var p=cv.parentNode.getBoundingClientRect();W=p.width;H=p.height;DPR=Math.min(2,devicePixelRatio||1);cv.width=W*DPR;cv.height=H*DPR;t0=performance.now();paint()}
 function at(e){var q=cv.getBoundingClientRect(),x=e.clientX-q.left,i=Math.floor((x-geo.L)/geo.bw)+geo.a;return [i>=geo.a&&i<geo.a+geo.n&&x>=geo.L?i:-1,x,e.clientY-q.top]}
 function rowAt(y){return geo.R.length>1?geo.R[Math.max(0,Math.min(geo.R.length-1,Math.floor((y-geo.top)/geo.rh)))]:null}
-function close(){if(MT)MT.hide();box.classList.remove('on');document.body.classList.remove('tl-on');A.closeCard();A.shown(false)}
+function close(){hideBig();box.classList.remove('on');document.body.classList.remove('tl-on');A.closeCard();A.shown(false)}
 function open(s){
   if(s){st.view='art';st.art=s;st.by='m';st.year=0}
   box.classList.add('on');document.body.classList.add('tl-on');A.closeCard();A.shown(true);hov=pick=-1;build();box.querySelector('.tl-x').focus({preventScroll:true})}
@@ -157,7 +162,7 @@ var xb=pill('Back to the sky',null,function(){close()});xb.className='pill tl-x'
 ctl=el('div','tl-ctl');box.appendChild(ctl);leg=el('div','tl-leg');box.appendChild(leg);
 var pl=el('div','tl-plot');cv=el('canvas');cv.tabIndex=0;cv.setAttribute('role','img');cv.setAttribute('aria-label','Chart of listening over time. Use the arrow keys to move and Enter to open, or press As a table.');tip=el('div','tl-tip');tip.setAttribute('aria-live','polite');pl.appendChild(cv);pl.appendChild(tip);box.appendChild(pl);
 tbl=el('div','tl-tbl');tbl.tabIndex=0;tbl.hidden=true;box.appendChild(tbl);
-box.appendChild(el('p','tl-foot','Spotify only, February 2009 to October 2026. My iTunes years have no dates, so they are not here. About a fifth of the hours are by artists without a genre yet.'));
+box.appendChild(foot);
 document.body.appendChild(box);cx=cv.getContext('2d');
 cv.addEventListener('pointermove',function(e){if(!geo||e.pointerType==='touch')return;var q=at(e);cv.style.cursor=q[0]>=0||(geo.R.length>1&&!st.g)?'pointer':'default';if(q[0]!==hov){hov=q[0];paint()}showTip(q[0],q[1])});
 cv.addEventListener('pointerleave',function(){hov=-1;showTip(-1);paint()});
