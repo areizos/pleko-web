@@ -309,7 +309,7 @@ function pick(px,py){
 
 /* the card: one artist, the songs of a year, or how this was made */
 function openCard(build){var b=$('cbody');b.textContent='';build(b);$('card').classList.add('on');$('card').scrollTop=0;$('hint').classList.add('off')}
-function setLink(s){try{history.replaceState(null,'',s?'?a='+encodeURIComponent(s.n).replace(/%20/g,'+'):location.pathname+(tlOn?'?view='+(tlAt==='shop'||tlAt==='tapes'?tlAt:'timeline'):''))}catch(e){}}
+function setLink(s){try{history.replaceState(null,'',s?'?a='+encodeURIComponent(s.n).replace(/%20/g,'+'):location.pathname+(tlOn?'?view='+(tlAt==='juke'?'jukebox':tlAt==='shop'||tlAt==='tapes'?tlAt:'timeline'):''))}catch(e){}}
 function closeCard(){setLink(null);$('card').classList.remove('on');$('cbody').textContent='';sel=null;playing=null;draw()}
 function play(id,title,artist){if(PHONE){noMusic();return}var p=$('player');if(!p)return;embed(p,'spotify:track:'+id,title,152);playing=byName[artist]||sel||null}
 /* one player at a time, wherever it sits: the card, the record shop or a mixtape. told(true) when music really runs */
@@ -722,7 +722,7 @@ function timeline(s,v){
   songOff();if(tl){tl.open(s,v);return}
   var b=$('btl');b.textContent='Loading…';
   function fail(){b.textContent='Timeline';$('hint').textContent='The timeline did not load. Try again in a moment.';$('hint').classList.remove('off')}
-  var sc=document.createElement('script');sc.src='timeline.js?v=6';sc.onerror=fail;
+  var sc=document.createElement('script');sc.src='timeline.js?v=7';sc.onerror=fail;
   sc.onload=function(){fetch('timeline.json?v=1').then(function(r){return r.json()}).then(function(d){
     b.textContent='Timeline';
     tl=window.MusicTimeline({lite:LITE,phone:PHONE,el:el,stars:stars,meta:meta,openCard:openCard,closeCard:closeCard,select:select,embed:embed,quiet:songOff,where:function(v){tlAt=v;setLink(null)},cardOpen:function(){return $('card').classList.contains('on')},
@@ -732,7 +732,7 @@ function timeline(s,v){
   document.body.appendChild(sc);
 }
 $('btl').addEventListener('click',function(){timeline()});
-$('btapes').addEventListener('click',function(){timeline(null,'tapes')});
+$('btapes').addEventListener('click',function(){timeline(null,'juke')});
 fetch('data.json?v=10').then(function(r){return r.json()}).then(function(d){
   meta=d[0];stars=d.slice(1);
   meta.gal.forEach(function(g){gal[g.k]=g});
@@ -751,7 +751,7 @@ fetch('data.json?v=10').then(function(r){return r.json()}).then(function(d){
   size();fit(false);setYear(2007,true);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){draw()});
   requestAnimationFrame(loop);
-  var qa=new URLSearchParams(location.search).get('a');var qv=new URLSearchParams(location.search).get('view');if(qv==='timeline')timeline();else if(qv==='shop'||qv==='tapes')timeline(null,qv);else if(qa&&byName[qa])setTimeout(function(){select(byName[qa],true)},600);
+  var qa=new URLSearchParams(location.search).get('a');var qv=new URLSearchParams(location.search).get('view');if(qv==='timeline')timeline();else if(qv==='jukebox')timeline(null,'juke');else if(qv==='shop'||qv==='tapes')timeline(null,qv);else if(qa&&byName[qa])setTimeout(function(){select(byName[qa],true)},600);
   else{var seen=false;try{seen=sessionStorage.getItem('sky-film');sessionStorage.setItem('sky-film','1')}catch(e){}if(!seen&&!still&&!LITE&&!new URLSearchParams(location.search).get('nofilm'))setTimeout(startFilm,900)}
   setTimeout(function(){$('hint').classList.add('off')},7000);
 }).catch(function(){$('stats').textContent='The music data did not load. Reload the page to try again.'});

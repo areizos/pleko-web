@@ -4,10 +4,10 @@ window.MusicTimeline=function(A){
 var el=A.el,stars=A.stars,meta=A.meta,D=null,box,cv,cx,tip,sub,ctl,tbl,leg,W=0,H=0,DPR=1,geo=null,hov=-1,pick=-1,t0=0;
 var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var st={view:'how',by:'m',year:0,g:null,art:null,table:false};
-var VIEWS=[['how','How much I listened'],['wo','Zoom into a year'],['gen','Genres over time'],['ov','Who overtook whom'],['cl','How they became my favourites'],['new','New or familiar'],['night','Day or night'],['art','One artist'],['sz','What came of my Shazams'],['pl','Every name, stacked'],['mt','The mountain'],['mo','Mountain by month'],['tapes','My mixtapes']],SHOP={shop:['One shop, ','every genre','.'],tapes:['Thirteen mixtapes, ','from me to you','.']};
+var VIEWS=[['how','How much I listened'],['wo','Zoom into a year'],['gen','Genres over time'],['ov','Who overtook whom'],['cl','How they became my favourites'],['new','New or familiar'],['night','Day or night'],['art','One artist'],['sz','What came of my Shazams'],['pl','Every name, stacked'],['mt','The mountain'],['mo','Mountain by month'],['juke','pleko jukebox'],['tapes','My mixtapes']],SHOP={juke:['The pleko ','jukebox','.'],shop:['One shop, ','every genre','.'],tapes:['Thirteen mixtapes, ','from me to you','.']};
 var FOOT='Spotify only, February 2009 to October 2026. My iTunes years have no dates, so they are not here. About a fifth of the hours are by artists without a genre yet.',FOOT2='Spotify, February 2009 to October 2026. The artists from my iTunes library have no dates, so they start the pile together.',foot=A.el('p','tl-foot',FOOT);
-var LIGHT={how:1,gen:1,cl:1,art:1,tapes:1};
-var BIG={},bigWait={},names=null,VW={how:1,wo:1,gen:1,sz:1,ov:1,cl:1,art:1},isM=function(){return !!SHOP[st.view]||st.view==='mt'||st.view==='mo'||st.view==='pl'||(!!VW[st.view]&&!st.table)},bigKey=function(){return SHOP[st.view]?'shop':VW[st.view]?'views':st.view==='pl'?'pile':'mountain'};
+var LIGHT={how:1,gen:1,cl:1,art:1,juke:1,tapes:1};
+var isS=function(k){return k==='shop'||k==='jukebox'},BIG={},bigWait={},names=null,VW={how:1,wo:1,gen:1,sz:1,ov:1,cl:1,art:1},isM=function(){return !!SHOP[st.view]||st.view==='mt'||st.view==='mo'||st.view==='pl'||(!!VW[st.view]&&!st.table)},bigKey=function(){return st.view==='juke'?'jukebox':SHOP[st.view]?'shop':VW[st.view]?'views':st.view==='pl'?'pile':'mountain'};
 function fav(L){return L.map(function(x){return [x[0],hrs(x[1])]})}
 function yearCard(y){A.openCard(function(b){b.appendChild(el('p','g','On the timeline'));b.appendChild(el('h2',null,String(y.y)));var nu=el('div','nums');[[Math.round(y.v/10).toLocaleString('en-GB'),'hours'],[(y.v/10/365).toFixed(1),'a day']].forEach(function(q){var d=el('div');d.appendChild(el('b',null,q[0]));d.appendChild(document.createTextNode(q[1]));nu.appendChild(d)});b.appendChild(nu);people(b,'Most played artists',fav(y.top))})}
 function genreCard(n,g,lead,v){A.openCard(function(b){b.appendChild(el('p','g',g));b.appendChild(el('h2',null,n));var s=v.reduce(add,0),m=0;v.forEach(function(x,i){if(x>v[m])m=i});b.appendChild(el('p','it',hrs(s)+' in all. The busiest month was '+label2(D.mk[m])+'.'));people(b,'Mostly',lead.map(function(a){return [a]}))})}
@@ -110,7 +110,7 @@ function go(f){f();hov=pick=-1;A.closeCard();build()}
 function say(){
   var s=D.m,m=0,i,t;for(i=0;i<s.t.length;i++)if(s.t[i]>s.t[m])m=i;
   var P=st.by==='m'?'month':'week';
-  if(SHOP[st.view])return BIG.shop?BIG.shop.text(st.view):'';
+  if(SHOP[st.view])return BIG[bigKey()]?BIG[bigKey()].text(st.view):'';
   if(VW[st.view]&&!st.table)return BIG.views?BIG.views.text(st.view):'';
   if(st.view==='how'||st.view==='wo'||st.view==='ov'||st.view==='cl'){t='Each bar wears the colour of that '+P+'’s number one artist. My busiest month was '+label2(D.mk[m])+', about '+Math.round(s.t[m]/10/new Date(+D.mk[m].slice(0,4),+D.mk[m].slice(5),0).getDate())+' hours a day.'}
   else if(st.view==='gen')t=st.g?'The colour is the artist who led '+GN[st.g]+' that '+P+'.':'One thread per genre, in the colour of the artist who led it that '+P+'. Tap a genre to see it alone.';
@@ -147,14 +147,14 @@ function build(){
 }
 function mountain(){
   leg.textContent='';tbl.hidden=true;box.querySelector('.tl-plot').hidden=true;
-  var k=bigKey();hideBig();foot.textContent=k==='pile'?FOOT2:k==='shop'?'':FOOT;
-  if(BIG[k]){BIG[k].show(st.view);if(k==='shop')foot.textContent=BIG[k].foot(st.view);sub.textContent=say();return}
-  if(bigWait[k])return;bigWait[k]=true;if(k==='shop'){var ln=el('link');ln.rel='stylesheet';ln.href='shop.css?v=2';document.head.appendChild(ln)}sub.textContent=VW[st.view]||k==='shop'?'Loading…':'Loading the names…';
+  var k=bigKey();hideBig();foot.textContent=k==='pile'?FOOT2:isS(k)?'':FOOT;
+  if(BIG[k]){BIG[k].show(st.view);if(isS(k))foot.textContent=BIG[k].foot(st.view);sub.textContent=say();return}
+  if(bigWait[k])return;bigWait[k]=true;if(isS(k)){var ln=el('link');ln.rel='stylesheet';ln.href=k==='shop'?'shop.css?v=2':'jukebox.css?v=1';document.head.appendChild(ln)}sub.textContent=VW[st.view]||isS(k)?'Loading…':'Loading the names…';
   function fail(){bigWait[k]=false;sub.textContent='That did not load. Try again in a moment.'}
   var sc=document.createElement('script'),vw=k==='views';sc.src=k+(k==='mountain'||k==='shop'?'.js?v=2':vw?'.js?v=2':'.js?v=1');sc.onerror=fail;
-  sc.onload=function(){var wait=k==='shop'?fetch('shop.json?v=1').then(function(r){return r.json()}):vw?fetch('views.json?v=1').then(function(r){return r.json()}):(names=names||fetch('mountain.json?v=1').then(function(r){return r.json()}));wait.then(function(d){return (document.fonts?document.fonts.load('600 20px "Source Sans 3"'):Promise.resolve()).then(function(){
-    bigWait[k]=false;var o=BIG[k]=k==='shop'?window.MusicShop({lite:A.phone,el:el,stars:stars,one:one,embed:A.embed,quiet:A.quiet,star:function(s){close();A.select(s,true)},say:function(){sub.textContent=say()}}):vw?window.MusicViews({el:el,stars:stars,gal:meta.gal,GN:GN,MN:MN,ML:ML,one:one,find:A.find,art:function(){return st.art||(st.art=stars[0])},setArt:function(s){st.art=s},star:function(s){close();A.select(s,true)},gigs:function(n){return gigs.filter(function(g){return g[2]===n})},closeCard:A.closeCard,year:yearCard,genre:genreCard,say:function(){sub.textContent=say()},table:function(by){A.closeCard();st.by=by;st.table=true;build()},details:function(by,i){st.by=by;details(i)}}):(k==='pile'?window.MusicPile:window.MusicMountain)({el:el,stars:stars,one:one,say:function(){sub.textContent=say()}});box.insertBefore(o.el,tbl);if(vw)o.load(D,d);else o.load(d);o.hide();
-    if(isM()&&bigKey()===k&&box.classList.contains('on')){o.show(st.view);sub.textContent=say();if(k==='shop')foot.textContent=o.foot(st.view)}})}).catch(function(){names=null;fail()})};
+  sc.onload=function(){var wait=isS(k)?fetch('shop.json?v=2').then(function(r){return r.json()}):vw?fetch('views.json?v=1').then(function(r){return r.json()}):(names=names||fetch('mountain.json?v=1').then(function(r){return r.json()}));wait.then(function(d){return (document.fonts?document.fonts.load('600 20px "Source Sans 3"'):Promise.resolve()).then(function(){
+    bigWait[k]=false;var o=BIG[k]=k==='jukebox'?window.MusicJukebox({lite:A.phone,el:el,stars:stars,one:one,embed:A.embed,quiet:A.quiet,star:function(s){close();A.select(s,true)},tapes:function(){go(function(){st.view='tapes'})},say:function(){sub.textContent=say()}}):k==='shop'?window.MusicShop({lite:A.phone,el:el,stars:stars,one:one,embed:A.embed,quiet:A.quiet,star:function(s){close();A.select(s,true)},say:function(){sub.textContent=say()}}):vw?window.MusicViews({el:el,stars:stars,gal:meta.gal,GN:GN,MN:MN,ML:ML,one:one,find:A.find,art:function(){return st.art||(st.art=stars[0])},setArt:function(s){st.art=s},star:function(s){close();A.select(s,true)},gigs:function(n){return gigs.filter(function(g){return g[2]===n})},closeCard:A.closeCard,year:yearCard,genre:genreCard,say:function(){sub.textContent=say()},table:function(by){A.closeCard();st.by=by;st.table=true;build()},details:function(by,i){st.by=by;details(i)}}):(k==='pile'?window.MusicPile:window.MusicMountain)({el:el,stars:stars,one:one,say:function(){sub.textContent=say()}});box.insertBefore(o.el,tbl);if(vw)o.load(D,d);else o.load(d);o.hide();
+    if(isM()&&bigKey()===k&&box.classList.contains('on')){o.show(st.view);sub.textContent=say();if(isS(k))foot.textContent=o.foot(st.view)}})}).catch(function(){names=null;fail()})};
   document.body.appendChild(sc)}
 function size(){var p=cv.parentNode.getBoundingClientRect();W=p.width;H=p.height;DPR=Math.min(2,devicePixelRatio||1);cv.width=W*DPR;cv.height=H*DPR;t0=performance.now();paint()}
 function at(e){var q=cv.getBoundingClientRect(),x=e.clientX-q.left,i=Math.floor((x-geo.L)/geo.bw)+geo.a;return [i>=geo.a&&i<geo.a+geo.n&&x>=geo.L?i:-1,x,e.clientY-q.top]}
@@ -175,7 +175,7 @@ cv.addEventListener('pointermove',function(e){if(!geo||e.pointerType==='touch')r
 cv.addEventListener('pointerleave',function(){hov=-1;showTip(-1);paint()});
 cv.addEventListener('click',function(e){var q=at(e),r=rowAt(q[2]);if(r&&!st.g&&(q[0]<0||W<620)){go(function(){st.g=r.k});return}if(q[0]>=0)details(q[0])});
 cv.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();e.stopPropagation();hov=hov<0?(d>0?geo.a:geo.a+geo.n-1):Math.max(geo.a,Math.min(geo.a+geo.n-1,hov+d));paint();showTip(hov,geo.L+(hov-geo.a+.5)*geo.bw)}else if(e.key==='Enter'&&hov>=0)details(hov)});
-addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('on')){if(A.cardOpen())A.closeCard();else if(!(SHOP[st.view]&&BIG.shop&&BIG.shop.back()))close();e.stopImmediatePropagation()}},true);
+addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('on')){if(A.cardOpen())A.closeCard();else if(!(SHOP[st.view]&&BIG[bigKey()]&&BIG[bigKey()].back()))close();e.stopImmediatePropagation()}},true);
 addEventListener('resize',function(){if(box.classList.contains('on')&&!st.table&&!isM())size()});
 return {load:function(d){D=d},open:open,close:close};
 };
