@@ -703,7 +703,7 @@ function timeline(s){
   if(tl){tl.open(s);return}
   var b=$('btl');b.textContent='Loading…';
   function fail(){b.textContent='Timeline';$('hint').textContent='The timeline did not load. Try again in a moment.';$('hint').classList.remove('off')}
-  var sc=document.createElement('script');sc.src='timeline.js?v=3';sc.onerror=fail;
+  var sc=document.createElement('script');sc.src='timeline.js?v=4';sc.onerror=fail;
   sc.onload=function(){fetch('timeline.json?v=1').then(function(r){return r.json()}).then(function(d){
     b.textContent='Timeline';
     tl=window.MusicTimeline({el:el,stars:stars,meta:meta,openCard:openCard,closeCard:closeCard,select:select,cardOpen:function(){return $('card').classList.contains('on')},

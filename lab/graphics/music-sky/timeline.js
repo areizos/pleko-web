@@ -6,7 +6,7 @@ var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var st={view:'how',by:'m',year:0,g:null,art:null,table:false};
 var VIEWS=[['how','How much I listened'],['wo','Zoom into a year'],['gen','Genres over time'],['ov','Who overtook whom'],['cl','How they became my favourites'],['new','New or familiar'],['night','Day or night'],['art','One artist'],['sz','What came of my Shazams'],['pl','Every name, stacked'],['mt','The mountain'],['mo','Mountain by month']];
 var FOOT='Spotify only, February 2009 to October 2026. My iTunes years have no dates, so they are not here. About a fifth of the hours are by artists without a genre yet.',FOOT2='Spotify, February 2009 to October 2026. The artists from my iTunes library have no dates, so they start the pile together.',foot=A.el('p','tl-foot',FOOT);
-var BIG={},bigWait={},names=null,VW={how:1,wo:1,gen:1,sz:1,ov:1,cl:1},isM=function(){return st.view==='mt'||st.view==='mo'||st.view==='pl'||(!!VW[st.view]&&!st.table)},bigKey=function(){return VW[st.view]?'views':st.view==='pl'?'pile':'mountain'};
+var BIG={},bigWait={},names=null,VW={how:1,wo:1,gen:1,sz:1,ov:1,cl:1,art:1},isM=function(){return st.view==='mt'||st.view==='mo'||st.view==='pl'||(!!VW[st.view]&&!st.table)},bigKey=function(){return VW[st.view]?'views':st.view==='pl'?'pile':'mountain'};
 function fav(L){return L.map(function(x){return [x[0],hrs(x[1])]})}
 function yearCard(y){A.openCard(function(b){b.appendChild(el('p','g','On the timeline'));b.appendChild(el('h2',null,String(y.y)));var nu=el('div','nums');[[Math.round(y.v/10).toLocaleString('en-GB'),'hours'],[(y.v/10/365).toFixed(1),'a day']].forEach(function(q){var d=el('div');d.appendChild(el('b',null,q[0]));d.appendChild(document.createTextNode(q[1]));nu.appendChild(d)});b.appendChild(nu);people(b,'Most played artists',fav(y.top))})}
 function genreCard(n,g,lead,v){A.openCard(function(b){b.appendChild(el('p','g',g));b.appendChild(el('h2',null,n));var s=v.reduce(add,0),m=0;v.forEach(function(x,i){if(x>v[m])m=i});b.appendChild(el('p','it',hrs(s)+' in all. The busiest month was '+label2(D.mk[m])+'.'));people(b,'Mostly',lead.map(function(a){return [a]}))})}
@@ -103,7 +103,7 @@ function details(i){pick=i;var s=set(),k=keys()[i];
     var gg=gigs.filter(function(q){return gigAt(q)===i});list('Seen live',gg.map(function(q){return [q[2]]}));
     if(s.sz[i])b.appendChild(el('p','it','I Shazammed '+s.sz[i]+(s.sz[i]===1?' song':' songs')+' too.'));
   });showTip(-1);if(!isM())paint()}
-function one(s){st.view='art';st.art=s;st.by='m';st.g=null;pick=-1;A.closeCard();build()}
+function one(s){st.table=false;st.view='art';st.art=s;st.by='m';st.g=null;pick=-1;A.closeCard();build()}
 function pill(t,on,f){var b=el('button','pill',t);b.type='button';if(on!=null)b.setAttribute('aria-pressed',on?'true':'false');b.addEventListener('click',f);return b}
 function go(f){f();hov=pick=-1;A.closeCard();build()}
 function say(){
@@ -149,9 +149,9 @@ function mountain(){
   if(BIG[k]){BIG[k].show(st.view);sub.textContent=say();return}
   if(bigWait[k])return;bigWait[k]=true;sub.textContent=VW[st.view]?'Loading…':'Loading the names…';
   function fail(){bigWait[k]=false;sub.textContent='That did not load. Try again in a moment.'}
-  var sc=document.createElement('script'),vw=k==='views';sc.src=k+(k==='mountain'?'.js?v=2':'.js?v=1');sc.onerror=fail;
+  var sc=document.createElement('script'),vw=k==='views';sc.src=k+(k==='mountain'?'.js?v=2':vw?'.js?v=2':'.js?v=1');sc.onerror=fail;
   sc.onload=function(){var wait=vw?fetch('views.json?v=1').then(function(r){return r.json()}):(names=names||fetch('mountain.json?v=1').then(function(r){return r.json()}));wait.then(function(d){return (document.fonts?document.fonts.load('600 20px "Source Sans 3"'):Promise.resolve()).then(function(){
-    bigWait[k]=false;var o=BIG[k]=vw?window.MusicViews({el:el,stars:stars,gal:meta.gal,GN:GN,MN:MN,ML:ML,one:one,closeCard:A.closeCard,year:yearCard,genre:genreCard,say:function(){sub.textContent=say()},table:function(by){A.closeCard();st.by=by;st.table=true;build()},details:function(by,i){st.by=by;details(i)}}):(k==='pile'?window.MusicPile:window.MusicMountain)({el:el,stars:stars,one:one,say:function(){sub.textContent=say()}});box.insertBefore(o.el,tbl);if(vw)o.load(D,d);else o.load(d);o.hide();
+    bigWait[k]=false;var o=BIG[k]=vw?window.MusicViews({el:el,stars:stars,gal:meta.gal,GN:GN,MN:MN,ML:ML,one:one,find:A.find,art:function(){return st.art||(st.art=stars[0])},setArt:function(s){st.art=s},star:function(s){close();A.select(s,true)},gigs:function(n){return gigs.filter(function(g){return g[2]===n})},closeCard:A.closeCard,year:yearCard,genre:genreCard,say:function(){sub.textContent=say()},table:function(by){A.closeCard();st.by=by;st.table=true;build()},details:function(by,i){st.by=by;details(i)}}):(k==='pile'?window.MusicPile:window.MusicMountain)({el:el,stars:stars,one:one,say:function(){sub.textContent=say()}});box.insertBefore(o.el,tbl);if(vw)o.load(D,d);else o.load(d);o.hide();
     if(isM()&&bigKey()===k&&box.classList.contains('on')){o.show(st.view);sub.textContent=say()}})}).catch(function(){names=null;fail()})};
   document.body.appendChild(sc)}
 function size(){var p=cv.parentNode.getBoundingClientRect();W=p.width;H=p.height;DPR=Math.min(2,devicePixelRatio||1);cv.width=W*DPR;cv.height=H*DPR;t0=performance.now();paint()}
@@ -159,7 +159,7 @@ function at(e){var q=cv.getBoundingClientRect(),x=e.clientX-q.left,i=Math.floor(
 function rowAt(y){return geo.R.length>1?geo.R[Math.max(0,Math.min(geo.R.length-1,Math.floor((y-geo.top)/geo.rh)))]:null}
 function close(){hideBig();box.classList.remove('on');document.body.classList.remove('tl-on');A.closeCard();A.shown(false)}
 function open(s){
-  if(s){st.view='art';st.art=s;st.by='m';st.year=0}
+  if(s){st.table=false;st.view='art';st.art=s;st.by='m';st.year=0}
   box.classList.add('on');document.body.classList.add('tl-on');A.closeCard();A.shown(true);hov=pick=-1;build();box.querySelector('.tl-x').focus({preventScroll:true})}
 box=el('section','tl');box.setAttribute('aria-label','Timeline');
 var hd=el('div','tl-hd'),ti=el('div');var h2=el('h2');h2.appendChild(document.createTextNode('The same music, '));h2.appendChild(el('em',null,'in order'));h2.appendChild(document.createTextNode('.'));ti.appendChild(h2);sub=el('p','tl-sub');ti.appendChild(sub);hd.appendChild(ti);
