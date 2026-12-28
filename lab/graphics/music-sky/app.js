@@ -340,6 +340,7 @@ function howMade(){
     ].forEach(function(s){var li=el('li');li.appendChild(el('b',null,s[0]));li.appendChild(el('span',null,s[1]));ol.appendChild(li)});
     b.appendChild(ol);
     b.appendChild(el('p','it','Only totals are on this page. The raw history stays on my computer.'));
+    b.appendChild(el('p',null,'I build things like this for people and companies. That is pleko.'));
     b.appendChild(el('h3',null,'Want one made from your own data?'));
     var pc=el('p');pc.appendChild(document.createTextNode('Sales, bookings, customers, anything with rows. '));pc.appendChild(link('https://pleko.es/en/?utm_source=music_sky&utm_medium=lab#book','Book a free 20-minute call'));pc.appendChild(document.createTextNode('.'));b.appendChild(pc);
   });draw();
@@ -386,7 +387,7 @@ function sharePic(title,line){
     var g=cx.createLinearGradient(0,N-300,0,N);g.addColorStop(0,'rgba(0,82,82,0)');g.addColorStop(.5,'rgba(0,82,82,.92)');g.addColorStop(1,'rgba(0,82,82,.98)');cx.fillStyle=g;cx.fillRect(0,N-300,N,300);
     cx.textAlign='left';cx.textBaseline='alphabetic';cx.fillStyle='#F6F1E7';cx.font='500 52px "Literata",Georgia,serif';cx.fillText(title,60,N-118);
     cx.font='28px "Source Sans 3",system-ui,sans-serif';cx.fillStyle='#BFE3D6';cx.fillText(line,60,N-66);
-    cx.textAlign='right';cx.fillText('pleko.es',N-60,N-66);cx.fillStyle='#cc5500';cx.beginPath();cx.arc(N-60-cx.measureText('pleko.es').width-16,N-76,7,0,7);cx.fill();
+    cx.textAlign='right';cx.fillText('Made with pleko.es',N-60,N-66);cx.fillStyle='#cc5500';cx.beginPath();cx.arc(N-60-cx.measureText('Made with pleko.es').width-16,N-76,7,0,7);cx.fill();
   }finally{cx=keep.cx;W=keep.W;H=keep.H;DPR=keep.DPR;S=keep.S;TX=keep.TX;TY=keep.TY;hover=keep.hover;noPics=false;draw()}
   c.toBlob(function(bl){if(!bl)return;var u=URL.createObjectURL(bl),a=el('a');a.href=u;a.download='music-sky.png';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)},'image/png');
 }
