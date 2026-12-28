@@ -34,9 +34,21 @@ function thumb(kind,id,cb){
   if(t){if(t.img)return t.img;if(cb&&t.wait)t.wait.push(cb);return null}
   t=thumbs[k]={wait:cb?[cb]:[]};queue.push(k);pump();return null;
 }
+/* Artist photos for everyone else come from Deezer's public search, looked up by name only when a star gets big.
+   Deezer only answers as a script, so the lookup runs inside a locked box (a sandboxed frame with no access to this page)
+   and only a picture address that matches Deezer's own pattern is accepted back. */
+var dzBox=null,dzWait={},dzN=0;
+function dzAsk(name,cb){
+  if(!dzBox){dzBox=document.createElement('iframe');dzBox.setAttribute('sandbox','allow-scripts');dzBox.setAttribute('aria-hidden','true');dzBox.tabIndex=-1;dzBox.style.cssText='position:absolute;width:0;height:0;border:0;visibility:hidden';
+    dzBox.srcdoc='<script>var N=function(s){return s.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/&/g,"and").replace(/[^a-z0-9]/g,"")};addEventListener("message",function(e){var q=e.data.q,k=e.data.k,cb="c"+k,s=document.createElement("script"),fin=function(u){parent.postMessage({dz:k,u:u||""},"*");s.remove();delete window[cb]};window[cb]=function(r){var a=(r.data||[]).filter(function(x){return N(x.name)===N(q)})[0];fin(a&&a.picture_medium)};s.onerror=function(){fin("")};s.src="https://api.deezer.com/search/artist?limit=5&output=jsonp&callback="+cb+"&q="+encodeURIComponent(q);document.head.appendChild(s)})<\/script>';
+    dzBox.onload=function(){dzBox.ok=true;(dzBox.q||[]).forEach(function(m){dzBox.contentWindow.postMessage(m,'*')});dzBox.q=null};dzBox.q=[];document.body.appendChild(dzBox);
+    addEventListener('message',function(e){if(e.source!==dzBox.contentWindow||!e.data||!dzWait[e.data.dz])return;var f=dzWait[e.data.dz];delete dzWait[e.data.dz];f(/^https:\/\/cdn-images\.dzcdn\.net\/images\/artist\/[0-9a-f]{32}\/[0-9x\-]+\.jpg$/.test(e.data.u)?e.data.u:'')})}
+  var k=++dzN,m={q:name,k:k};dzWait[k]=cb;setTimeout(function(){if(dzWait[k]){delete dzWait[k];cb('')}},12000);
+  if(dzBox.ok)dzBox.contentWindow.postMessage(m,'*');else dzBox.q.push(m)}
 function pump(){
   while(busy<4&&queue.length){(function(k){busy++;
     var done=function(img){var t=thumbs[k];t.img=img;busy--;if(img){(t.wait||[]).forEach(function(f){f(img)});kick();if(still)draw()}t.wait=null;pump()};
+    if(k.slice(0,3)==='dz/'){dzAsk(k.slice(3),function(u){if(!u)return done(null);var im=new Image();im.crossOrigin='anonymous';im.onload=function(){done(im)};im.onerror=function(){done(null)};im.src=u});return}
     fetch(SP+'oembed?url='+encodeURIComponent(SP+k)).then(function(r){return r.json()}).then(function(d){
       if(!d.thumbnail_url)return done(null);var im=new Image();im.onload=function(){done(im)};im.onerror=function(){done(null)};im.src=d.thumbnail_url;
     }).catch(function(){done(null)});
@@ -136,7 +148,7 @@ function draw(now){
     if(col&&r>2.5){var ng=r>14?3:r>6?2:1;for(var gi=0;gi<ng;gi++){var ga=s.ph*3+gi*2.4,gt=still?.6:Math.max(0,Math.sin(tw*(1.1+gi*.37)+s.ph*5+gi*2));glint(x+Math.cos(ga)*r*(.45+.2*gi),y+Math.sin(ga)*r*(.45+.2*gi),Math.max(1.6,Math.min(9,r*.42))*gt,gt*gt*.95*s.fade)}}
     // artist photo inside the biggest stars, once you are close
     var pic=null;
-    if(s.id&&r>26&&!grow&&!lost&&!night&&!noPics&&!(year&&s.f>year)){pic=thumb('artist',s.id);
+    if(r>22&&!grow&&!lost&&!night&&!noPics&&!(year&&s.f>year)){pic=s.id?thumb('artist',s.id):thumb('dz',s.n);
       if(pic){cx.save();cx.beginPath();cx.arc(x,y,r-2,0,7);cx.clip();cx.globalAlpha=year&&!hy?.45:1;cx.drawImage(pic,x-r,y-r,r*2,r*2);cx.restore()}}
     if(year&&s.f===year){cx.strokeStyle='#D9A21B';cx.lineWidth=2;cx.beginPath();cx.arc(x,y,r+4,0,7);cx.stroke();cx.lineWidth=1}
     if(s===playing){var pr=r+7+(still?0:3*Math.sin(now/1000*Math.PI));cx.strokeStyle='#F0A24A';cx.lineWidth=3;cx.beginPath();cx.arc(x,y,pr,0,7);cx.stroke();cx.lineWidth=1}
