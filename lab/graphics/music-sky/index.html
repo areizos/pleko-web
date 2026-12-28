@@ -97,8 +97,8 @@ h1 em{font-style:italic}
 .steps b{display:block;font-family:var(--serif);font-weight:500;font-size:20px;line-height:1.25;color:var(--ink)}
 .card .steps li span{font-size:14px;color:#33504f;display:block;white-space:normal}
 .card input[type=range]{accent-color:#006565}
-.acts.less .pill:nth-child(n+7):not(#bmore){display:none}
-@media (max-width:760px){.acts.less .pill:nth-child(n+5):not(#bmore){display:none}}
+.acts.less .pill:nth-child(n+8):not(#bmore){display:none}
+@media (max-width:760px){.acts.less .pill:nth-child(n+6):not(#bmore){display:none}}
 .tour{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);width:min(560px,calc(100% - 24px));background:var(--paper);color:var(--ink);border-radius:16px;padding:16px 16px 12px;box-shadow:0 12px 32px rgba(0,40,40,.35);display:none}
 .tour.on{display:block}
 .tour p{margin:0 0 12px;font-family:var(--serif);font-size:18px;line-height:1.5}
@@ -120,6 +120,30 @@ h1 em{font-style:italic}
   .foot{display:none} .hint{bottom:150px;white-space:normal;width:max-content;max-width:calc(100% - 96px);box-sizing:border-box;border-radius:16px;text-align:center}
   .card{left:12px;right:12px;top:auto;bottom:132px;width:auto;max-height:52%}
 }
+.tl{position:fixed;inset:0;z-index:5;display:none;flex-direction:column;padding:24px 24px 16px;background:#005252;background:radial-gradient(ellipse at 20% 0,#006565,#005252 60%)}
+.tl.on{display:flex}.tl-on .card{z-index:6}
+.tl-hd{display:flex;gap:16px;align-items:flex-start;justify-content:space-between}
+.tl h2{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.1;margin:0 0 8px}
+.tl-sub{font-size:14px;color:var(--mint);margin:0;min-height:42px;max-width:640px}
+.tl-x{flex:none}
+.tl-ctl{display:flex;flex-wrap:wrap;gap:8px 24px;margin:8px 0}
+.tl-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tl-in{height:32px;border-radius:999px;border:1px solid rgba(246,241,231,.35);background:#005252;color:var(--paper);font:inherit;font-size:14px;padding:0 12px;color-scheme:dark}
+.tl .pill:disabled{opacity:.4;cursor:default}
+.tl-leg{display:flex;gap:16px;font-size:12px;color:var(--mint);min-height:20px}
+.tl-leg span{display:flex;align-items:center;gap:8px}.tl-leg i{width:12px;height:12px;border-radius:3px}.tl-leg i.gig{width:8px;height:8px;border-radius:0;background:#F3DFAC;transform:rotate(45deg)}
+.tl-plot{position:relative;flex:1;min-height:0}.tl-plot[hidden],.tl-tbl[hidden]{display:none}
+.tl-plot canvas{position:absolute;inset:0;width:100%;height:100%;outline-offset:4px}.tl-plot canvas:focus-visible{outline:2px solid var(--paper)}
+.tl-tip{position:absolute;top:0;display:none;background:var(--paper);color:var(--ink);border-radius:12px;padding:8px 12px;font-size:12px;pointer-events:none;max-width:260px;box-shadow:0 8px 24px rgba(0,40,40,.35)}
+.tl-tip b,.tl-tip span{display:block}.tl-tip b{font-size:14px}
+.tl-tbl{flex:1;overflow:auto;font-size:14px}.tl-tbl table{border-collapse:collapse;width:100%;max-width:720px}.tl-tbl th,.tl-tbl td{text-align:left;padding:4px 16px 4px 0;border-bottom:1px solid rgba(246,241,231,.16)}
+.tl-foot{font-size:12px;color:var(--mint);margin:8px 0 0}
+.tl-name{border:0;background:none;padding:0;font:inherit;color:var(--ink);cursor:pointer;text-align:left}.tl-name:hover{text-decoration:underline}
+.mt{display:none;flex:1;min-height:0;flex-direction:column;gap:8px}.mtn .mt{display:flex}.mtn .tl-leg{display:none}
+.mt-stage{position:relative;flex:1;min-height:0;overflow:hidden}.mt-stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.mt-hud{position:absolute;left:0;top:0;pointer-events:none;background:rgba(0,82,82,.8);border-radius:12px;padding:4px 12px 4px 0}.mt-hud .mt-m{display:block;font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.25}.mt-hud span{font-size:14px;color:var(--mint)}
+.mt-bar{display:flex;gap:16px;align-items:center}.mt-bar input{flex:1;min-width:0;accent-color:var(--spark)}
+@media (max-width:760px){.mt-hud .mt-m{font-size:20px}.tl{padding:16px 12px 12px}.tl h2{font-size:20px}.tl-row{gap:6px}.tl-ctl{gap:8px}.tl-in{font-size:16px;max-width:170px}}
 @media (prefers-reduced-motion:reduce){.card,.hint,.btn{transition:none}}
 </style>
 </head>
@@ -132,6 +156,7 @@ h1 em{font-style:italic}
   <p class="stats" id="stats"></p>
   <div class="acts less">
     <button class="pill" id="bfilm">Play the film</button>
+    <button class="pill" id="btl">Timeline</button>
     <button class="pill" id="bask">Ask my music</button>
     <button class="pill" id="btour">Take the tour</button>
     <button class="pill" id="b3d" aria-pressed="false">3D</button>
@@ -186,6 +211,6 @@ h1 em{font-style:italic}
   </div>
 </div>
 
-<script src="app.js?v=20"></script>
+<script src="app.js?v=22"></script>
 </body>
 </html>
