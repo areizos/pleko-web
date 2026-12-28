@@ -4,7 +4,7 @@ window.MusicTimeline=function(A){
 var el=A.el,stars=A.stars,meta=A.meta,D=null,box,cv,cx,tip,sub,ctl,tbl,leg,W=0,H=0,DPR=1,geo=null,hov=-1,pick=-1,t0=0;
 var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var st={view:'how',by:'m',year:0,g:null,art:null,table:false};
-var VIEWS=[['how','How much I listened'],['wo','Zoom into a year'],['gen','Genres over time'],['ov','Who overtook whom'],['cl','How they became my favourites'],['new','Who I met each year'],['night','What I play at each hour'],['art','One artist'],['sz','What came of my Shazams'],['pl','Every name, stacked'],['mt','The mountain'],['mo','Mountain by month'],['juke','pleko jukebox'],['tapes','My mixtapes']],SHOP={juke:['The pleko ','jukebox','.'],shop:['One shop, ','every genre','.'],tapes:['Thirteen mixtapes, ','from me to you','.']};
+var VIEWS=[['how','How much I listened'],['wo','Zoom into a year'],['gen','Genres over time'],['ov','Who overtook whom'],['cl','How they became my favourites'],['new','First listens each year'],['night','What I play at each hour'],['art','One artist'],['sz','What came of my Shazams'],['pl','Every name, stacked'],['mt','The mountain'],['mo','Mountain by month'],['juke','pleko jukebox'],['tapes','My mixtapes']],SHOP={juke:['The pleko ','jukebox','.'],shop:['One shop, ','every genre','.'],tapes:['Thirteen mixtapes, ','from me to you','.']};
 var FOOT='September 2008 to December 2026. About a fifth of the hours are by artists without a genre yet.',FOOT2='The artists I already had before September 2008 start the pile together. The rest land when I first added or played them.',foot=A.el('p','tl-foot',FOOT);
 var LIGHT={how:1,gen:1,cl:1,'new':1,night:1,art:1,juke:1,tapes:1};
 var isS=function(k){return k==='shop'||k==='jukebox'},BIG={},bigWait={},names=null,VW={how:1,wo:1,'new':1,night:1,gen:1,sz:1,ov:1,cl:1,art:1},isM=function(){return !!SHOP[st.view]||st.view==='mt'||st.view==='mo'||st.view==='pl'||(!!VW[st.view]&&!st.table)},bigKey=function(){return st.view==='juke'?'jukebox':SHOP[st.view]?'shop':VW[st.view]?'views':st.view==='pl'?'pile':'mountain'};
@@ -115,7 +115,7 @@ function say(){
   else if(st.view==='new')t='New to me: I first played the artist less than three months earlier.';
   else if(st.view==='night')t='Late means between 22:00 and 06:00.';
   else if(st.view==='sz')t='Songs I had to ask my phone about.';
-  else if(st.view==='mt')t='Every artist I have played, stacked in the order we met. The bigger the name, the more hours.';
+  else if(st.view==='mt')t='Every artist I have played, stacked in the order I first listened to them. The bigger the name, the more hours.';
   else if(st.view==='mo')t='Only who I was playing that month. A big hill of small names: I was exploring. A few huge names: I was hooked.';
   else if(st.view==='pl')t=BIG.pile?BIG.pile.text():'';
   else t=st.art?st.art.n+', '+P+' by '+P+'.':'Pick an artist to see when they were around.';
@@ -144,11 +144,11 @@ function build(){
 }
 function mountain(){
   leg.textContent='';tbl.hidden=true;box.querySelector('.tl-plot').hidden=true;
-  var k=bigKey();hideBig();foot.textContent=k==='pile'?FOOT2:isS(k)?'':st.view==='new'?'A bigger name means more hours since we met. Tap a name to see when I played them.':st.view==='night'?'A brighter light, or a longer ray on a phone, means a busier hour. Purple is after ten at night.':FOOT;
+  var k=bigKey();hideBig();foot.textContent=k==='pile'?FOOT2:isS(k)?'':st.view==='new'?'A bigger name means more hours since the first listen. Tap a name to see when I played them.':st.view==='night'?'A brighter light, or a longer ray on a phone, means a busier hour. Purple is after ten at night.':FOOT;
   if(BIG[k]){BIG[k].show(st.view);if(isS(k))foot.textContent=BIG[k].foot(st.view);sub.textContent=say();return}
   if(bigWait[k])return;bigWait[k]=true;if(isS(k)){var ln=el('link');ln.rel='stylesheet';ln.href=k==='shop'?'shop.css?v=2':'jukebox.css?v=2';document.head.appendChild(ln)}sub.textContent=VW[st.view]||isS(k)?'Loading…':'Loading the names…';
   function fail(){bigWait[k]=false;sub.textContent='That did not load. Try again in a moment.'}
-  var sc=document.createElement('script'),vw=k==='views';sc.src=k+(k==='mountain'?'.js?v=3':isS(k)?'.js?v=4':vw?'.js?v=6':(k==='pile'?'.js?v=5':'.js?v=1'));sc.onerror=fail;
+  var sc=document.createElement('script'),vw=k==='views';sc.src=k+(k==='mountain'?'.js?v=3':isS(k)?'.js?v=4':vw?'.js?v=7':(k==='pile'?'.js?v=5':'.js?v=1'));sc.onerror=fail;
   sc.onload=function(){var wait=isS(k)?fetch('shop.json?v=4').then(function(r){return r.json()}):vw?fetch('views.json?v=4').then(function(r){return r.json()}):(names=names||fetch('mountain.json?v=3').then(function(r){return r.json()}));wait.then(function(d){return (document.fonts?document.fonts.load('600 20px "Source Sans 3"'):Promise.resolve()).then(function(){
     bigWait[k]=false;var o=BIG[k]=k==='jukebox'?window.MusicJukebox({lite:A.phone,el:el,stars:stars,one:rec,embed:A.embed,quiet:A.quiet,star:one,tapes:function(){go(function(){st.view='tapes'})},say:function(){sub.textContent=say()}}):k==='shop'?window.MusicShop({lite:A.phone,el:el,stars:stars,one:rec,embed:A.embed,quiet:A.quiet,star:one,say:function(){sub.textContent=say()}}):vw?window.MusicViews({el:el,stars:stars,gal:meta.gal,GN:GN,MN:MN,ML:ML,one:one,find:A.find,art:function(){return st.art||(st.art=stars[0])},setArt:function(s){st.art=s},star:one,suggest:A.suggest,gigs:function(n){return gigs.filter(function(g){return g[2]===n})},closeCard:A.closeCard,year:yearCard,genre:genreCard,say:function(){sub.textContent=say()},table:function(by){A.closeCard();st.by=by;st.table=true;build()},details:function(by,i){st.by=by;details(i)}}):(k==='pile'?window.MusicPile:window.MusicMountain)({el:el,stars:stars,one:one,say:function(){sub.textContent=say()}});box.insertBefore(o.el,tbl);if(vw)o.load(D,d);else o.load(d);o.hide();
     if(isM()&&bigKey()===k&&box.classList.contains('on')){o.show(st.view);sub.textContent=say();if(isS(k))foot.textContent=o.foot(st.view)}})}).catch(function(){names=null;fail()})};
