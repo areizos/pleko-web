@@ -272,8 +272,23 @@ function setLink(s){try{history.replaceState(null,'',s?'?a='+encodeURIComponent(
 function closeCard(){setLink(null);$('card').classList.remove('on');$('cbody').textContent='';sel=null;playing=null;draw()}
 function play(id,title,artist){
   var p=$('player');if(!p)return;p.textContent='';playing=byName[artist]||sel||null;
-  var f=el('iframe');f.src=SP+'embed/track/'+id+'?utm_source=generator';f.title='Spotify player: '+title;f.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';f.loading='lazy';
-  p.appendChild(f);p.appendChild(el('p',null,'Player by Spotify. It loads only when you press play.'));
+  var slot=el('div');p.appendChild(slot);p.appendChild(el('p',null,'Player by Spotify. It loads only when you press play.'));
+  var my=++playN,done=false;
+  function plain(){if(done||my!==playN)return;done=true;var f=el('iframe');f.src=SP+'embed/track/'+id+'?utm_source=generator';f.title='Spotify player: '+title;f.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';if(slot.parentNode)slot.parentNode.replaceChild(f,slot)}
+  /* Spotify's own player script lets one press start the song; without it the plain player needs a second press */
+  spApi(function(api){if(done||my!==playN||!slot.parentNode)return;done=true;
+    try{api.createController(slot,{uri:'spotify:track:'+id,height:152,width:'100%'},function(c){
+      var fr=p.querySelector('iframe');if(fr)fr.title='Spotify player: '+title;
+      var go=false;c.addListener('ready',function(){if(go||my!==playN)return;go=true;try{c.play()}catch(e){}})})}catch(e){done=false;plain()}
+  },plain);
+}
+var playN=0,spWait=null,spGot=null;
+function spApi(ok,no){
+  if(spGot){ok(spGot);return}
+  var t=setTimeout(no,4000);
+  if(!spWait){spWait=[];window.onSpotifyIframeApiReady=function(api){spGot=api;spWait.forEach(function(f){f(api)});spWait=[]};
+    var sc=document.createElement('script');sc.src=SP+'embed/iframe-api/v1';sc.async=true;sc.onerror=function(){spWait=null};document.head.appendChild(sc)}
+  spWait.push(function(api){clearTimeout(t);ok(api)});
 }
 function songRow(name,id,sub,right){
   var li=el('li');
