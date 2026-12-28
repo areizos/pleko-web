@@ -131,7 +131,7 @@ function crumbs(){trail.textContent='';var L=[],o=cur;while(o){L.unshift(o);o=o.
 function strips(){panel.textContent='';var L=cur.k,two=L.length>5;panel.className='jb-pn'+(two?' two':L.length===5?' five':'');
   L.forEach(function(q,i){var b=btn('jb-s','',function(){tap(q)}),w=what(q);b.appendChild(el('i',null,String.fromCharCode(65+i)));var t=el('span');t.appendChild(el('b',null,(q.kind==='song'?'▶ ':'')+q.n));if(w&&!two)t.appendChild(el('small',null,w));b.appendChild(t);b.style.setProperty('--c',q.c);b.setAttribute('aria-label',q.kind==='song'?'Play '+q.n:q.n+(w&&q.kind!=='artist'?', splits into '+w:''));
     b.addEventListener('pointerenter',function(){light(q)});b.addEventListener('pointerleave',function(){light(null)});b.addEventListener('focus',function(){light(q)});panel.appendChild(b)});
-  if(cur.kind==='artist'){var s=cur.s;[['See the star',function(){A.star(s)}],['When I listened',function(){A.one(s)}]].forEach(function(q){panel.appendChild(btn('jb-s jb-x',q[0],q[1]))})}
+  if(cur.kind==='artist'){var s=cur.s;[['About the artist',function(){A.star(s)}],['When I listened',function(){A.one(s)}]].forEach(function(q){panel.appendChild(btn('jb-s jb-x',q[0],q[1]))})}
   kb.disabled=!cur.up}
 function light(o){if(hov!==o){hov=o;if(!anim)paint()}}
 function hush(){playing=false;root.classList.remove('jb-on');if(pl.firstChild){pl.textContent='';A.quiet()}}

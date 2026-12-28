@@ -35,7 +35,9 @@ h1 em{font-style:italic}
 .btn{width:40px;height:40px;border-radius:999px;border:1px solid rgba(246,241,231,.35);background:rgba(var(--sky-deep),.7);color:var(--paper);font:inherit;font-size:18px;line-height:1;cursor:pointer;transition:background var(--quick)}
 .btn:hover{background:rgba(246,241,231,.16)}
 .btn:focus-visible,.tools input:focus-visible,input[type=range]:focus-visible{outline:2px solid var(--paper)}
-.time{position:fixed;left:24px;right:24px;bottom:24px;display:flex;align-items:center;gap:16px;background:rgba(var(--sky-deep),.82);border:1px solid rgba(246,241,231,.2);border-radius:16px;padding:12px 16px;backdrop-filter:blur(6px)}
+body{--bar:0px}body.yrs{--bar:80px}
+.time{position:fixed;left:24px;right:24px;bottom:24px;display:none;align-items:center;gap:16px;background:rgba(var(--sky-deep),.82);border:1px solid rgba(246,241,231,.2);border-radius:16px;padding:12px 16px;backdrop-filter:blur(6px)}
+.yrs .time{display:flex}.time #yclose{width:32px;height:32px}
 .time .when{min-width:170px}
 .time .yr{font-family:var(--serif);font-size:20px;line-height:1.1}
 .time .sub{font-size:12px;color:var(--mint)}
@@ -44,7 +46,7 @@ h1 em{font-style:italic}
 .key span{display:flex;align-items:center;gap:6px}
 .key i{width:10px;height:10px;border-radius:50%;display:inline-block}
 .k1{background:var(--spark)} .k2{border:2px solid var(--honey)} .k3{background:rgba(246,241,231,.25)}
-.card{position:fixed;right:24px;top:80px;width:320px;max-height:calc(100% - 200px);overflow:auto;background:var(--paper);color:var(--ink);border-radius:16px;padding:24px;box-shadow:0 12px 32px rgba(0,40,40,.35);opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity var(--enter),transform var(--enter)}
+.card{position:fixed;right:24px;top:80px;width:320px;max-height:calc(100% - 104px - var(--bar));overflow:auto;background:var(--paper);color:var(--ink);border-radius:16px;padding:24px;box-shadow:0 12px 32px rgba(0,40,40,.35);opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity var(--enter),transform var(--enter)}
 .card.on{opacity:1;transform:none;pointer-events:auto}
 .card .x{position:absolute;right:12px;top:12px;width:32px;height:32px;border-radius:999px;border:0;background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
 .card .x:hover{background:rgba(0,101,101,.1)}
@@ -62,11 +64,11 @@ h1 em{font-style:italic}
 .bars i.now{background:var(--signal);opacity:1}
 .it{font-size:12px;color:#4a6362;margin:8px 0 0}
 .bars-x{display:flex;justify-content:space-between;font-size:12px;color:#4a6362}
-.sig{position:fixed;right:28px;bottom:104px;width:76px;opacity:.8;transition:opacity .2s}.sig:hover,.sig:focus-visible{opacity:1}.sig img{display:block;width:100%;height:auto}
+.sig{position:fixed;right:28px;bottom:calc(24px + var(--bar));width:76px;opacity:.8;transition:opacity .2s}.sig:hover,.sig:focus-visible{opacity:1}.sig img{display:block;width:100%;height:auto}
 @media (max-width:760px){body:has(.card.on):not(.tl-on) .head{opacity:0;pointer-events:none}.head{transition:opacity var(--enter)}}
 @media (max-width:760px){.sig{bottom:auto;top:12px;right:14px;width:56px}}
-.foot{position:fixed;left:24px;bottom:96px;font-size:12px;color:var(--mint);max-width:420px;pointer-events:none}
-.hint{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);font-size:14px;color:var(--paper);background:rgba(var(--sky-deep),.82);border-radius:999px;padding:8px 16px;transition:opacity var(--enter);pointer-events:none;white-space:nowrap}
+.foot{position:fixed;left:24px;bottom:calc(16px + var(--bar));font-size:12px;color:var(--mint);max-width:420px;pointer-events:none}
+.hint{position:fixed;left:50%;bottom:calc(24px + var(--bar));transform:translateX(-50%);font-size:14px;color:var(--paper);background:rgba(var(--sky-deep),.82);border-radius:999px;padding:8px 16px;transition:opacity var(--enter);pointer-events:none;white-space:nowrap}
 .hint.off{opacity:0}
 
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;pointer-events:auto}
@@ -100,7 +102,7 @@ h1 em{font-style:italic}
 .card input[type=range]{accent-color:#006565}
 .acts.less .pill:nth-child(n+8):not(#bmore){display:none}
 @media (max-width:760px){.acts.less .pill:nth-child(n+6):not(#bmore){display:none}}
-.tour{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);width:min(560px,calc(100% - 24px));background:var(--paper);color:var(--ink);border-radius:16px;padding:16px 16px 12px;box-shadow:0 12px 32px rgba(0,40,40,.35);display:none}
+.tour{position:fixed;left:50%;bottom:calc(24px + var(--bar));transform:translateX(-50%);width:min(560px,calc(100% - 24px));background:var(--paper);color:var(--ink);border-radius:16px;padding:16px 16px 12px;box-shadow:0 12px 32px rgba(0,40,40,.35);display:none}
 .tour.on{display:block}
 .tour p{margin:0 0 12px;font-family:var(--serif);font-size:18px;line-height:1.5}
 .tour .row{display:flex;align-items:center;gap:8px}
@@ -108,18 +110,17 @@ h1 em{font-style:italic}
 .tour button{height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--teal);background:transparent;color:var(--teal);font:inherit;font-size:14px;cursor:pointer}
 .tour button.go{background:var(--teal);color:var(--paper)}
 .tour button:disabled{opacity:.4;cursor:default}
-@media (max-width:760px){.tour{bottom:150px}.tour p{font-size:16px}.acts{gap:6px;margin-top:8px}.pill{font-size:12px;height:28px;padding:0 10px}}
+@media (max-width:760px){.tour p{font-size:16px}.acts{gap:6px;margin-top:8px}.pill{font-size:12px;height:28px;padding:0 10px}}
 @media (max-width:760px){
   .head{left:4px;top:4px;right:4px;max-width:none}
   h1{font-size:20px;margin-bottom:8px} .stats{font-size:12px}
-  .tools{right:16px;top:auto;bottom:152px;flex-direction:column}
+  .tools{right:16px;top:auto;bottom:calc(16px + var(--bar));flex-direction:column}
   .tools input{display:none}
-  .time{left:12px;right:12px;bottom:12px;flex-wrap:wrap;gap:8px 12px}
-  .time .when{min-width:0;flex:1}
-  .time input{flex:1 0 100%;order:3}
-  .key{order:4;gap:12px;flex-wrap:wrap}
-  .foot{display:none} .hint{bottom:150px;white-space:normal;width:max-content;max-width:calc(100% - 96px);box-sizing:border-box;border-radius:16px;text-align:center}
-  .card{left:12px;right:12px;top:auto;bottom:132px;width:auto;max-height:52%}
+  body.yrs{--bar:60px}.time{left:12px;right:12px;bottom:12px;gap:8px;padding:8px;border-radius:999px}
+  .time .when{min-width:52px}.time .yr{font-size:16px}.time .sub,.key,.time #ysongs{display:none}
+  .time .btn{width:32px;height:32px;font-size:14px;flex:none}
+  .foot{display:none} .hint{white-space:normal;width:max-content;max-width:calc(100% - 96px);box-sizing:border-box;border-radius:16px;text-align:center}
+  .card{left:12px;right:12px;top:auto;bottom:calc(12px + var(--bar));width:auto;max-height:60%}
 }
 .tl{position:fixed;inset:0;z-index:5;display:none;flex-direction:column;padding:24px 24px 16px;background:#005252;background:radial-gradient(ellipse at 20% 0,#006565,#005252 60%)}
 .tl.on{display:flex}.tl-on .card{z-index:6}
@@ -158,13 +159,15 @@ h1 em{font-style:italic}
 .lite-m{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(320px,calc(100% - 48px));z-index:10;background:var(--paper);color:var(--ink);border-radius:16px;padding:20px;text-align:center;box-shadow:0 12px 32px rgba(0,40,40,.5);font-size:14px}
 .lite-m b{font-family:var(--serif);font-weight:500;font-size:20px;line-height:1.25}.lite-m p{margin:4px 0 12px}.lite-m .pill{background:var(--teal);border-color:var(--teal)}
 .lite-n .acts{align-items:center;gap:16px}.lite-n .pill{background:var(--teal);border-color:var(--teal)}.lite-n a{color:var(--teal);text-underline-offset:3px}
+.sg{position:fixed;z-index:60;list-style:none;margin:0;padding:4px;background:#063f41;border:1px solid rgba(246,241,231,.35);border-radius:12px;font-size:16px;color:var(--paper)}.sg li{padding:8px;border-radius:6px;cursor:pointer;display:flex;align-items:center;gap:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sg li:hover,.sg li[aria-selected=true]{background:rgba(246,241,231,.16)}.sg i{width:12px;height:12px;border-radius:50%;flex:none}.sg .no{cursor:default;color:var(--mint)}
 </style>
+<link rel="stylesheet" href="pages.css?v=1">
 </head>
 <body>
 <canvas id="sky" aria-label="Star map of artists. Use the search box to find an artist."></canvas>
 
 <header class="head">
-  <p class="label"><i></i>Alex's music, iTunes to 2026</p>
+  <p class="label"><i></i>Alex's music, 1996 to 2026</p>
   <h1>Everyone I keep going back to, <em>as one sky</em>.</h1>
   <p class="stats" id="stats"></p>
   <div class="acts less">
@@ -176,6 +179,7 @@ h1 em{font-style:italic}
     <button class="pill" id="b3d" aria-pressed="false">3D</button>
     <button class="pill" id="bsound" aria-pressed="false">Sound</button>
     <button class="pill" id="bmatch">Find your star</button>
+    <button class="pill" id="byears" aria-pressed="false">Through the years</button>
     <button class="pill" id="bgrow" aria-pressed="false">Watch it grow</button>
     <button class="pill" id="blost" aria-pressed="false">Lost loves</button>
     <button class="pill" id="bnight" aria-pressed="false">Night and day</button>
@@ -193,8 +197,7 @@ h1 em{font-style:italic}
 <a class="sig" href="https://pleko.es/en/?utm_source=music_sky&utm_medium=logo" aria-label="Made by pleko. Open pleko.es"><img src="/pleko-logo-dark.svg" alt="pleko" width="314" height="116"></a>
 
 <div class="tools">
-  <input id="find" list="names" type="search" placeholder="Find an artist" aria-label="Find an artist" autocomplete="off">
-  <datalist id="names"></datalist>
+  <input id="find" type="search" placeholder="Find an artist" aria-label="Find an artist" autocomplete="off">
   <button class="btn" id="zin" aria-label="Zoom in">+</button>
   <button class="btn" id="zout" aria-label="Zoom out">−</button>
   <button class="btn" id="home" aria-label="Show the whole sky">⌂</button>
@@ -210,21 +213,22 @@ h1 em{font-style:italic}
   <div class="row"><span class="n" id="tn"></span><button id="tend">End tour</button><button id="tback">Back</button><button class="go" id="tnext">Next</button></div>
 </div>
 
-<p class="foot">A star is an artist, sized by hours played. Threads join artists to a second genre they also belong to. The outer ring is not sorted yet. Covers and the player come from Spotify. Genres sorted by Claude from Alex's own Spotify and Last.fm history and iTunes library. Built with pleko.</p>
-<p class="hint" id="hint">Scroll or pinch to zoom. Tap a star.</p>
+<p class="foot">A star is an artist, sized by hours played. The outer ring is not sorted into genres yet. Built with pleko.</p>
+<p class="hint" id="hint">Drag to look around. Tap a star or a genre.</p>
 
 <div class="time">
   <button class="btn" id="play" aria-label="Play through the years">▶</button>
   <div class="when"><div class="yr" id="yr">All time</div><div class="sub" id="ysub"></div></div>
   <button class="pill" id="ysongs" hidden>Songs of the year</button>
-  <input id="year" type="range" min="2006" max="2026" value="2006" step="1" aria-label="Year. Far left is all time, then the iTunes years, then 2008 to 2026.">
+  <input id="year" type="range" min="2006" max="2026" value="2006" step="1" aria-label="Year. Far left is all time, then the early years, then 2008 to 2026.">
   <div class="key" id="key">
     <span><i class="k1"></i>played then</span>
     <span><i class="k2"></i>new then</span>
     <span><i class="k3"></i>not found yet</span>
   </div>
+  <button class="btn" id="yclose" aria-label="Close the years">×</button>
 </div>
 
-<script src="app.js?v=38"></script>
+<script src="app.js?v=39"></script>
 </body>
 </html>
