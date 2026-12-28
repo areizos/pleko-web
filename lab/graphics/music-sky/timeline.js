@@ -124,7 +124,7 @@ function label2(k){return ML[+k.slice(5)-1]+' '+k.slice(0,4)}
 function build(){
   ctl.textContent='';leg.textContent='';sub.textContent=say();var hw=SHOP[st.view]||['The same music, ','in order','.'];h2.textContent=hw[0];h2.appendChild(el('em',null,hw[1]));h2.appendChild(document.createTextNode(hw[2]));A.where(st.view);
   var v=el('div','tl-row');v.setAttribute('role','group');v.setAttribute('aria-label','What to show');
-  VIEWS.filter(function(x){return !A.lite||LIGHT[x[0]]||x[0]===st.view}).forEach(function(x){v.appendChild(pill(x[1],st.view===x[0],function(){go(function(){st.view=x[0];st.g=null;st.table=false;if(x[0]==='art')st.by='m'})}))});ctl.appendChild(v);var cur=v.querySelector('[aria-pressed=true]');if(cur)v.scrollLeft=Math.max(0,cur.offsetLeft-v.offsetLeft-40);
+  VIEWS.filter(function(x){return x[0]!=='art'}).filter(function(x){return !A.lite||LIGHT[x[0]]||x[0]===st.view}).forEach(function(x){v.appendChild(pill(x[1],st.view===x[0],function(){go(function(){st.view=x[0];st.g=null;st.table=false;if(x[0]==='art')st.by='m'})}))});ctl.appendChild(v);var cur=v.querySelector('[aria-pressed=true]');if(cur)v.scrollLeft=Math.max(0,cur.offsetLeft-v.offsetLeft-40);
   box.classList.toggle('mtn',isM());if(isM()){mountain();return}hideBig();foot.textContent=FOOT;
   var w=el('div','tl-row');
   if(st.view==='art'){var inp=el('input','tl-in');inp.type='search';inp.placeholder='Type an artist';inp.setAttribute('aria-label','Artist to show');inp.value=st.art?st.art.n:'';
