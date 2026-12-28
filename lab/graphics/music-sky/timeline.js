@@ -115,7 +115,7 @@ function say(){
   else if(st.view==='new')t='New to me: I first played the artist less than three months earlier.';
   else if(st.view==='night')t='Late means between 22:00 and 06:00.';
   else if(st.view==='sz')t='Songs I had to ask my phone about.';
-  else if(st.view==='mt')t='Every artist I have played, stacked in the order I first listened to them. The bigger the name, the more hours.';
+  else if(st.view==='mt')t='Every artist I have really listened to, stacked in the order I first listened to them. The bigger the name, the more hours.';
   else if(st.view==='mo')t='Only who I was playing that month. A big hill of small names: I was exploring. A few huge names: I was hooked.';
   else if(st.view==='pl')t=BIG.pile?BIG.pile.text():'';
   else t=st.art?st.art.n+', '+P+' by '+P+'.':'Pick an artist to see when they were around.';
@@ -149,7 +149,7 @@ function mountain(){
   if(bigWait[k])return;bigWait[k]=true;if(isS(k)){var ln=el('link');ln.rel='stylesheet';ln.href=k==='shop'?'shop.css?v=2':'jukebox.css?v=2';document.head.appendChild(ln)}sub.textContent=VW[st.view]||isS(k)?'Loading…':'Loading the names…';
   function fail(){bigWait[k]=false;sub.textContent='That did not load. Try again in a moment.'}
   var sc=document.createElement('script'),vw=k==='views';sc.src=k+(k==='mountain'?'.js?v=3':isS(k)?'.js?v=4':vw?'.js?v=7':(k==='pile'?'.js?v=5':'.js?v=1'));sc.onerror=fail;
-  sc.onload=function(){var wait=isS(k)?fetch('shop.json?v=4').then(function(r){return r.json()}):vw?fetch('views.json?v=4').then(function(r){return r.json()}):(names=names||fetch('mountain.json?v=3').then(function(r){return r.json()}));wait.then(function(d){return (document.fonts?document.fonts.load('600 20px "Source Sans 3"'):Promise.resolve()).then(function(){
+  sc.onload=function(){var wait=isS(k)?fetch('shop.json?v=5').then(function(r){return r.json()}):vw?fetch('views.json?v=5').then(function(r){return r.json()}):(names=names||fetch('mountain.json?v=4').then(function(r){return r.json()}));wait.then(function(d){return (document.fonts?document.fonts.load('600 20px "Source Sans 3"'):Promise.resolve()).then(function(){
     bigWait[k]=false;var o=BIG[k]=k==='jukebox'?window.MusicJukebox({lite:A.phone,el:el,stars:stars,one:rec,embed:A.embed,quiet:A.quiet,star:one,tapes:function(){go(function(){st.view='tapes'})},say:function(){sub.textContent=say()}}):k==='shop'?window.MusicShop({lite:A.phone,el:el,stars:stars,one:rec,embed:A.embed,quiet:A.quiet,star:one,say:function(){sub.textContent=say()}}):vw?window.MusicViews({el:el,stars:stars,gal:meta.gal,GN:GN,MN:MN,ML:ML,one:one,find:A.find,art:function(){return st.art||(st.art=stars[0])},setArt:function(s){st.art=s},star:one,suggest:A.suggest,gigs:function(n){return gigs.filter(function(g){return g[2]===n})},closeCard:A.closeCard,year:yearCard,genre:genreCard,say:function(){sub.textContent=say()},table:function(by){A.closeCard();st.by=by;st.table=true;build()},details:function(by,i){st.by=by;details(i)}}):(k==='pile'?window.MusicPile:window.MusicMountain)({el:el,stars:stars,one:one,say:function(){sub.textContent=say()}});box.insertBefore(o.el,tbl);if(vw)o.load(D,d);else o.load(d);o.hide();
     if(isM()&&bigKey()===k&&box.classList.contains('on')){o.show(st.view);sub.textContent=say();if(isS(k))foot.textContent=o.foot(st.view)}})}).catch(function(){names=null;fail()})};
   document.body.appendChild(sc)}
