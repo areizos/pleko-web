@@ -3,6 +3,9 @@
 var cv=document.getElementById('sky'),cx=cv.getContext('2d');
 var W=0,H=0,DPR=1,S=1,TX=0,TY=0,meta=null,stars=[],byName={},sel=null,hover=null,year=0,gal={},lost=false,night=false,playing=null,noPics=false,dust=[];
 var d3=false,yaw=0,pitch=0,PV=[0,0,0],order=[],lastTouch=0,lastT=0,MID=[0,0];
+/* Phones get a light version: fewer views, no film, no sound that starts by itself. ?full=1 or the button in the note shows everything. */
+var BIGOK=new URLSearchParams(location.search).get('full')==='1';try{if(BIGOK)sessionStorage.setItem('sky-full','1');else BIGOK=sessionStorage.getItem('sky-full')==='1'}catch(e){}
+var LITE=!BIGOK&&matchMedia('(max-width:760px), (max-height:500px) and (pointer:coarse)').matches;
 var tl=null,tlOn=false,gp=false,film=null,growRate=1700,GP=['Britney Spears','Katy Perry','Spice Girls','Melanie C','Addison Rae','Kylie Minogue','Christina Aguilera','Ariana Grande','Alcazar','Sugababes','Will Young','Tate McRae'];
 var grow=0,you=null,snd=false,aud=null,sndFor=null,sndWait=null,sndT=0,prev={};
 var SPD={m:.5,f:.6,j:.7,t:.7,r:.8,s:.9,a:1,l:1.1,p:1.3,e:1.4,d:1.6,h:1.8};
@@ -304,17 +307,21 @@ function pick(px,py){
 
 /* the card: one artist, the songs of a year, or how this was made */
 function openCard(build){var b=$('cbody');b.textContent='';build(b);$('card').classList.add('on');$('card').scrollTop=0;$('hint').classList.add('off')}
-function setLink(s){try{history.replaceState(null,'',s?'?a='+encodeURIComponent(s.n).replace(/%20/g,'+'):location.pathname+(tlOn?'?view=timeline':''))}catch(e){}}
+function setLink(s){try{history.replaceState(null,'',s?'?a='+encodeURIComponent(s.n).replace(/%20/g,'+'):location.pathname+(tlOn?'?view='+(tlAt==='shop'||tlAt==='tapes'?tlAt:'timeline'):''))}catch(e){}}
 function closeCard(){setLink(null);$('card').classList.remove('on');$('cbody').textContent='';sel=null;playing=null;draw()}
-function play(id,title,artist){
-  var p=$('player');if(!p)return;sndOff();p.textContent='';playing=byName[artist]||sel||null;
-  var slot=el('div');p.appendChild(slot);p.appendChild(el('p',null,'Player by Spotify. It loads only when you press play.'));
+function play(id,title,artist){var p=$('player');if(!p)return;embed(p,'spotify:track:'+id,title,152);playing=byName[artist]||sel||null}
+/* one player at a time, wherever it sits: the card, the record shop or a mixtape. told(true) when music really runs */
+var emb=null;
+function embed(p,uri,title,h,told){
+  sndOff();if(emb&&emb!==p)emb.textContent='';emb=p;p.textContent='';
+  var slot=el('div');p.appendChild(slot);p.appendChild(el(told?'small':'p',null,'Player by Spotify. It loads only when you press play.'));
   var my=++playN,done=false;
-  function plain(){if(done||my!==playN)return;done=true;var f=el('iframe');f.src=SP+'embed/track/'+id+'?utm_source=generator';f.title='Spotify player: '+title;f.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';if(slot.parentNode)slot.parentNode.replaceChild(f,slot)}
+  function plain(){if(done||my!==playN)return;done=true;var f=el('iframe');f.src=SP+'embed/'+uri.split(':').slice(1).join('/')+'?utm_source=generator';f.height=h;f.title='Spotify player: '+title;f.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';if(slot.parentNode)slot.parentNode.replaceChild(f,slot)}
   /* Spotify's own player script lets one press start the song; without it the plain player needs a second press */
   spApi(function(api){if(done||my!==playN||!slot.parentNode)return;done=true;
-    try{api.createController(slot,{uri:'spotify:track:'+id,height:152,width:'100%'},function(c){
+    try{api.createController(slot,{uri:uri,height:h,width:'100%'},function(c){
       var fr=p.querySelector('iframe');if(fr)fr.title='Spotify player: '+title;
+      if(told)c.addListener('playback_update',function(e){if(my===playN)told(!!(e&&e.data&&!e.data.isPaused))});
       var go=false;c.addListener('ready',function(){if(go||my!==playN)return;go=true;try{c.play()}catch(e){}})})}catch(e){done=false;plain()}
   },plain);
 }
@@ -538,7 +545,7 @@ $('bgrow').addEventListener('click',function(){
 function fade(a,to,done){var st=a.volume,t0=performance.now();(function f(){var t=Math.min(1,(performance.now()-t0)/900);a.volume=st+(to-st)*t;if(t<1)requestAnimationFrame(f);else if(done)done()})()}
 /* one sound at a time: a song in the card switches the previews off, and switching the previews on closes the song */
 function sndOff(){if(!snd&&!aud)return;snd=false;var o=aud;hush();if(o)o.pause();var b=$('bsound');b.setAttribute('aria-pressed','false');b.textContent='Sound'}
-function songOff(){playN++;var p=$('player');if(p&&p.firstChild){p.textContent='';playing=null}}
+function songOff(){playN++;if(emb){emb.textContent='';emb=null}var p=$('player');if(p&&p.firstChild){p.textContent='';playing=null}}
 function hush(){if(aud){var o=aud;aud=null;fade(o,0,function(){o.pause()})}sndFor=null;if(playing&&playing.pv){playing.pv=false;playing=null}}
 function sing(s){
   var key=s.n+' '+s.tr[0][0];sndFor=s;
@@ -633,6 +640,10 @@ function askCard(){
   });draw();
 }
 $('bask').addEventListener('click',askCard);
+if(LITE){document.body.classList.add('lite');(function(){var said=false;try{said=sessionStorage.getItem('sky-lite')}catch(e){}
+  var n=el('aside','lite-n'),full=location.pathname+'?full=1',b=el('button','pill','Got it'),a=el('a',null,'Show everything anyway');n.setAttribute('aria-label','About the phone version');n.appendChild(el('b',null,'You are on the light version'));n.appendChild(el('p',null,'This was made for a big screen. On a tablet or computer you also get the opening film, the 3D sky, sound and all the timelines.'));
+  b.type='button';b.addEventListener('click',function(){n.remove();try{sessionStorage.setItem('sky-lite','1')}catch(e){}});a.href=full;var r=el('div','acts');r.appendChild(b);r.appendChild(a);n.appendChild(r);if(!said)document.body.appendChild(n);
+  var t=el('a','lite-t','Light version');t.href=full;t.setAttribute('aria-label','Light version for phones. Tap to show everything anyway.');document.querySelector('.head').appendChild(t)})()}
 $('bmore').addEventListener('click',function(){var l=this.parentNode.classList.toggle('less');this.textContent=l?'More':'Less';this.setAttribute('aria-expanded',l?'false':'true')});
 /* the opening film: under a minute, then the sky is yours */
 function filmStep(){
@@ -698,21 +709,23 @@ $('tback').addEventListener('click',function(){if(ti>0){ti--;showStop()}});
 $('tend').addEventListener('click',endTour);
 
 /* the timeline view lives in its own file and loads on the first press */
-function timeline(s){
+var tlAt='';
+function timeline(s,v){
   stop();endTour();endGrow();if(snd)$('bsound').click();
-  if(tl){tl.open(s);return}
+  songOff();if(tl){tl.open(s,v);return}
   var b=$('btl');b.textContent='Loading…';
   function fail(){b.textContent='Timeline';$('hint').textContent='The timeline did not load. Try again in a moment.';$('hint').classList.remove('off')}
-  var sc=document.createElement('script');sc.src='timeline.js?v=4';sc.onerror=fail;
+  var sc=document.createElement('script');sc.src='timeline.js?v=5';sc.onerror=fail;
   sc.onload=function(){fetch('timeline.json?v=1').then(function(r){return r.json()}).then(function(d){
     b.textContent='Timeline';
-    tl=window.MusicTimeline({el:el,stars:stars,meta:meta,openCard:openCard,closeCard:closeCard,select:select,cardOpen:function(){return $('card').classList.contains('on')},
+    tl=window.MusicTimeline({lite:LITE,el:el,stars:stars,meta:meta,openCard:openCard,closeCard:closeCard,select:select,embed:embed,quiet:songOff,where:function(v){tlAt=v;setLink(null)},cardOpen:function(){return $('card').classList.contains('on')},
       find:function(v){v=v.trim().toLowerCase();return stars.filter(function(x){return x.n.toLowerCase()===v})[0]},
       shown:function(on){tlOn=on;setLink(null);if(!on){draw();kick()}}});
-    tl.load(d);tl.open(s)}).catch(fail)};
+    tl.load(d);tl.open(s,v)}).catch(fail)};
   document.body.appendChild(sc);
 }
 $('btl').addEventListener('click',function(){timeline()});
+$('btapes').addEventListener('click',function(){timeline(null,'tapes')});
 fetch('data.json?v=10').then(function(r){return r.json()}).then(function(d){
   meta=d[0];stars=d.slice(1);
   meta.gal.forEach(function(g){gal[g.k]=g});
@@ -731,8 +744,8 @@ fetch('data.json?v=10').then(function(r){return r.json()}).then(function(d){
   size();fit(false);setYear(2007,true);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){draw()});
   requestAnimationFrame(loop);
-  var qa=new URLSearchParams(location.search).get('a');if(new URLSearchParams(location.search).get('view')==='timeline')timeline();else if(qa&&byName[qa])setTimeout(function(){select(byName[qa],true)},600);
-  else{var seen=false;try{seen=sessionStorage.getItem('sky-film');sessionStorage.setItem('sky-film','1')}catch(e){}if(!seen&&!still&&!new URLSearchParams(location.search).get('nofilm'))setTimeout(startFilm,900)}
+  var qa=new URLSearchParams(location.search).get('a');var qv=new URLSearchParams(location.search).get('view');if(qv==='timeline')timeline();else if(qv==='shop'||qv==='tapes')timeline(null,qv);else if(qa&&byName[qa])setTimeout(function(){select(byName[qa],true)},600);
+  else{var seen=false;try{seen=sessionStorage.getItem('sky-film');sessionStorage.setItem('sky-film','1')}catch(e){}if(!seen&&!still&&!LITE&&!new URLSearchParams(location.search).get('nofilm'))setTimeout(startFilm,900)}
   setTimeout(function(){$('hint').classList.add('off')},7000);
 }).catch(function(){$('stats').textContent='The music data did not load. Reload the page to try again.'});
 addEventListener('resize',function(){size();if(meta)fit(false)});
