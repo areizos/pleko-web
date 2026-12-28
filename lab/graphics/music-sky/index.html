@@ -63,6 +63,7 @@ h1 em{font-style:italic}
 .it{font-size:12px;color:#4a6362;margin:8px 0 0}
 .bars-x{display:flex;justify-content:space-between;font-size:12px;color:#4a6362}
 .sig{position:fixed;right:28px;bottom:104px;width:76px;opacity:.8;transition:opacity .2s}.sig:hover,.sig:focus-visible{opacity:1}.sig img{display:block;width:100%;height:auto}
+@media (max-width:760px){body:has(.card.on):not(.tl-on) .head{opacity:0;pointer-events:none}.head{transition:opacity var(--enter)}}
 @media (max-width:760px){.sig{bottom:auto;top:12px;right:14px;width:56px}}
 .foot{position:fixed;left:24px;bottom:96px;font-size:12px;color:var(--mint);max-width:420px;pointer-events:none}
 .hint{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);font-size:14px;color:var(--paper);background:rgba(0,82,82,.82);border-radius:999px;padding:8px 16px;transition:opacity var(--enter);pointer-events:none;white-space:nowrap}
@@ -211,6 +212,6 @@ h1 em{font-style:italic}
   </div>
 </div>
 
-<script src="app.js?v=23"></script>
+<script src="app.js?v=24"></script>
 </body>
 </html>
