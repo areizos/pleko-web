@@ -127,7 +127,7 @@ function size(){
 
 /* ---------- moving about ---------- */
 function crumbs(){trail.textContent='';var L=[],o=cur;while(o){L.unshift(o);o=o.up}L.forEach(function(q,i){if(i)trail.appendChild(document.createTextNode('›'));if(q===cur){var b=el('b',null,q.n);b.setAttribute('aria-current','true');trail.appendChild(b)}else trail.appendChild(btn('',q.n,function(){go(q)}))});
-  desc.textContent=cur.kind==='artist'?(cur.k.length?'Pick a song.':'No songs to play here yet.')+(cur.s.f?' With me since '+(cur.s.y&&cur.s.y[2008]?'the iTunes years':cur.s.f)+'.':''):cur.d+(cur.up&&cur.k[0].lv?' It splits into '+cur.k.length+'.':'')}
+  desc.textContent=cur.kind==='artist'?(cur.k.length?'Pick a song.':'No songs to play here yet.')+(cur.s.f?' With me since '+(cur.s.f===2007?Math.floor(cur.s.b):cur.s.f)+'.':''):cur.d+(cur.up&&cur.k[0].lv?' It splits into '+cur.k.length+'.':'')}
 function strips(){panel.textContent='';var L=cur.k,two=L.length>5;panel.className='jb-pn'+(two?' two':L.length===5?' five':'');
   L.forEach(function(q,i){var b=btn('jb-s','',function(){tap(q)}),w=what(q);b.appendChild(el('i',null,String.fromCharCode(65+i)));var t=el('span');t.appendChild(el('b',null,(q.kind==='song'?'▶ ':'')+q.n));if(w&&!two)t.appendChild(el('small',null,w));b.appendChild(t);b.style.setProperty('--c',q.c);b.setAttribute('aria-label',q.kind==='song'?'Play '+q.n:q.n+(w&&q.kind!=='artist'?', splits into '+w:''));
     b.addEventListener('pointerenter',function(){light(q)});b.addEventListener('pointerleave',function(){light(null)});b.addEventListener('focus',function(){light(q)});panel.appendChild(b)});
