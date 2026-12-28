@@ -96,7 +96,7 @@ function project(){
 }
 function hoursIn(s){return year?(s.y[year]||0):s.h}
 function radius(s){
-  if(grow){if(!s.bt)return 0;var gy=Math.floor(grow),c=s.cum[gy]||0,c0=s.cum[gy-1]||0,b0=Math.floor(s.b)===gy?s.b-gy:0;c=c0+(c-c0)*Math.max(0,(grow-gy-b0)/(1-b0));return c>0?Math.max(1.2,s.r*Math.sqrt(c/s.h)):0}
+  if(grow){if(!s.bt)return 0;var gy=Math.floor(grow),c=s.cum[gy]||0,c0=Math.floor(s.b)===gy?0:s.cum[gy-1]||0,b0=Math.floor(s.b)===gy?s.b-gy:0;c=c0+(c-c0)*Math.max(0,(grow-gy-b0)/(1-b0));return c>0?Math.max(1.2,s.r*Math.sqrt(c/s.h)):0}
   if(!year)return s.r;
   var h=s.bt>performance.now()?0:s.y[year]||0;
   return h?3+2.6*Math.sqrt(h):Math.max(2.5,s.r*.3);
@@ -137,7 +137,7 @@ function bangs(now){
 /* one year picked with the slider or the play button: its new stars pop one after another, all within a second */
 function popYear(){
   var now=performance.now(),L=stars.filter(function(s){return s.f===year});stars.forEach(function(s){s.bt=1});if(still||!year)return;
-  L.sort(function(a,b){return (a.b%1)-(b.b%1)}).forEach(function(s,i){s.bt=now+60+i/L.length*Math.min(850,L.length*45)})}
+  L.sort(function(a,b){return a.b-b.b}).forEach(function(s,i){s.bt=now+60+i/L.length*Math.min(850,L.length*45)})}
 
 /* shooting stars: songs played 100 times or more, in their biggest year */
 var shoots=[];
@@ -338,7 +338,7 @@ function loop(now){
     if(t>=1)fly=null;
   }
   else if(d3&&!still&&lastT&&now-lastTouch>4000&&ti<0&&!$('card').classList.contains('on'))yaw+=(now-lastT)*.00005;
-  if(grow&&lastT){grow+=Math.min(100,now-lastT)/growRate/(grow<2009?1.7:1);for(var bi=0;bi<stars.length;bi++)if(!stars[bi].bt&&grow>=stars[bi].b)stars[bi].bt=still?1:now;var gyr=Math.floor(grow);if(grow>=2027){endGrow()}else if(gyr!==growShown){growShown=gyr;$('yr').textContent=gyr===2008?'iTunes years':gyr;$('ysub').textContent=(gyr===2008?'before streaming':eraOf(gyr))+' · '+fmt(meta.cum[gyr])+' hours so far';$('year').value=gyr}}
+  if(grow&&lastT){grow+=Math.min(100,now-lastT)/growRate/(grow<2009?1.7:1);for(var bi=0;bi<stars.length;bi++)if(!stars[bi].bt&&grow>=stars[bi].b)stars[bi].bt=still?1:now;var gyr=Math.floor(grow);if(grow>=2027){endGrow()}else if(gyr!==growShown){growShown=gyr;$('yr').textContent=gyr===2008?'iTunes years':gyr;$('ysub').textContent=(gyr===2008?'before streaming':eraOf(gyr))+' · '+fmt(meta.cum[gyr]-stars.reduce(function(z,s){return z+(s.b>=gyr+1?s.y[2008]||0:0)},0))+' hours so far';$('year').value=gyr}}
   if(film&&now-film.t0>film.d){film.i++;filmStep()}
   lastT=now;
   draw(now);drawYou(now);soundTick(now);
@@ -770,7 +770,7 @@ function timeline(s,v){
   songOff();if(tl){tl.open(s,v);return}
   var b=$('btl');b.textContent='Loading…';
   function fail(){b.textContent='Timeline';$('hint').textContent='The timeline did not load. Try again in a moment.';$('hint').classList.remove('off')}
-  var sc=document.createElement('script');sc.src='timeline.js?v=8';sc.onerror=fail;
+  var sc=document.createElement('script');sc.src='timeline.js?v=9';sc.onerror=fail;
   sc.onload=function(){fetch('timeline.json?v=1').then(function(r){return r.json()}).then(function(d){
     b.textContent='Timeline';
     tl=window.MusicTimeline({lite:LITE,phone:PHONE,el:el,stars:stars,meta:meta,openCard:openCard,closeCard:closeCard,select:select,embed:embed,quiet:songOff,where:function(v){tlAt=v;setLink(null)},cardOpen:function(){return $('card').classList.contains('on')},
@@ -781,7 +781,7 @@ function timeline(s,v){
 }
 $('btl').addEventListener('click',function(){timeline()});
 $('btapes').addEventListener('click',function(){timeline(null,'juke')});
-fetch('data.json?v=11').then(function(r){return r.json()}).then(function(d){
+fetch('data.json?v=12').then(function(r){return r.json()}).then(function(d){
   meta=d[0];stars=d.slice(1);
   meta.gal.forEach(function(g){gal[g.k]=g});
   meta.hits={};meta.shoot.forEach(function(x){meta.hits[x[0]+'|'+x[1]]=x[2]});
