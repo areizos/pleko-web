@@ -5,6 +5,8 @@ var W=0,H=0,DPR=1,S=1,TX=0,TY=0,meta=null,stars=[],byName={},sel=null,hover=null
 var d3=false,yaw=0,pitch=0,PV=[0,0,0],order=[],lastTouch=0,lastT=0,MID=[0,0];
 /* Phones get a light version: fewer views, no film, no sound that starts by itself. ?full=1 or the button in the note shows everything. */
 var BIGOK=new URLSearchParams(location.search).get('full')==='1';try{if(BIGOK)sessionStorage.setItem('sky-full','1');else BIGOK=sessionStorage.getItem('sky-full')==='1'}catch(e){}
+/* no music on phones, not even in the full version; a narrow window on a computer still plays */
+var PHONE=matchMedia('(max-width:760px) and (pointer:coarse), (max-height:500px) and (pointer:coarse)').matches;if(PHONE)document.documentElement.classList.add('phone');
 var LITE=!BIGOK&&matchMedia('(max-width:760px), (max-height:500px) and (pointer:coarse)').matches;
 var tl=null,tlOn=false,gp=false,film=null,growRate=1700,GP=['Britney Spears','Katy Perry','Spice Girls','Melanie C','Addison Rae','Kylie Minogue','Christina Aguilera','Ariana Grande','Alcazar','Sugababes','Will Young','Tate McRae'];
 var grow=0,you=null,snd=false,aud=null,sndFor=null,sndWait=null,sndT=0,prev={};
@@ -309,10 +311,15 @@ function pick(px,py){
 function openCard(build){var b=$('cbody');b.textContent='';build(b);$('card').classList.add('on');$('card').scrollTop=0;$('hint').classList.add('off')}
 function setLink(s){try{history.replaceState(null,'',s?'?a='+encodeURIComponent(s.n).replace(/%20/g,'+'):location.pathname+(tlOn?'?view='+(tlAt==='shop'||tlAt==='tapes'?tlAt:'timeline'):''))}catch(e){}}
 function closeCard(){setLink(null);$('card').classList.remove('on');$('cbody').textContent='';sel=null;playing=null;draw()}
-function play(id,title,artist){var p=$('player');if(!p)return;embed(p,'spotify:track:'+id,title,152);playing=byName[artist]||sel||null}
+function play(id,title,artist){if(PHONE){noMusic();return}var p=$('player');if(!p)return;embed(p,'spotify:track:'+id,title,152);playing=byName[artist]||sel||null}
 /* one player at a time, wherever it sits: the card, the record shop or a mixtape. told(true) when music really runs */
-var emb=null;
+var emb=null,nmT=0;
+/* phones: no music on the page, a small note says where to hear it */
+function noMusic(){var n=$('nomusic');if(!n){n=el('div','lite-m');n.id='nomusic';n.setAttribute('role','status');document.body.appendChild(n)}
+  n.textContent='';n.appendChild(el('b',null,'Music plays on a computer'));n.appendChild(el('p',null,'Open this page on a desktop to hear previews and listen to the songs.'));
+  var b=el('button','pill','OK');b.type='button';b.addEventListener('click',function(){clearTimeout(nmT);n.remove()});n.appendChild(b);clearTimeout(nmT);nmT=setTimeout(function(){n.remove()},8000)}
 function embed(p,uri,title,h,told){
+  if(PHONE){noMusic();return}
   sndOff();if(emb&&emb!==p)emb.textContent='';emb=p;p.textContent='';
   var slot=el('div');p.appendChild(slot);p.appendChild(el(told?'small':'p',null,'Player by Spotify. It loads only when you press play.'));
   var my=++playN,done=false;
@@ -641,7 +648,7 @@ function askCard(){
 }
 $('bask').addEventListener('click',askCard);
 if(LITE){document.body.classList.add('lite');(function(){var said=false;try{said=sessionStorage.getItem('sky-lite')}catch(e){}
-  var n=el('aside','lite-n'),full=location.pathname+'?full=1',b=el('button','pill','Got it'),a=el('a',null,'Show everything anyway');n.setAttribute('aria-label','About the phone version');n.appendChild(el('b',null,'You are on the light version'));n.appendChild(el('p',null,'This was made for a big screen. On a tablet or computer you also get the opening film, the 3D sky, sound and all the timelines.'));
+  var n=el('aside','lite-n'),full=location.pathname+'?full=1',b=el('button','pill','Got it'),a=el('a',null,'Show everything anyway');n.setAttribute('aria-label','About the phone version');n.appendChild(el('b',null,'You are on the light version'));n.appendChild(el('p',null,'This was made for a big screen. On a computer you can also listen to the music, watch the opening film, fly through the sky in 3D and see all the timelines.'));
   b.type='button';b.addEventListener('click',function(){n.remove();try{sessionStorage.setItem('sky-lite','1')}catch(e){}});a.href=full;var r=el('div','acts');r.appendChild(b);r.appendChild(a);n.appendChild(r);if(!said)document.body.appendChild(n);
   var t=el('a','lite-t','Light version');t.href=full;t.setAttribute('aria-label','Light version for phones. Tap to show everything anyway.');document.querySelector('.head').appendChild(t)})()}
 $('bmore').addEventListener('click',function(){var l=this.parentNode.classList.toggle('less');this.textContent=l?'More':'Less';this.setAttribute('aria-expanded',l?'false':'true')});
@@ -715,10 +722,10 @@ function timeline(s,v){
   songOff();if(tl){tl.open(s,v);return}
   var b=$('btl');b.textContent='Loading…';
   function fail(){b.textContent='Timeline';$('hint').textContent='The timeline did not load. Try again in a moment.';$('hint').classList.remove('off')}
-  var sc=document.createElement('script');sc.src='timeline.js?v=5';sc.onerror=fail;
+  var sc=document.createElement('script');sc.src='timeline.js?v=6';sc.onerror=fail;
   sc.onload=function(){fetch('timeline.json?v=1').then(function(r){return r.json()}).then(function(d){
     b.textContent='Timeline';
-    tl=window.MusicTimeline({lite:LITE,el:el,stars:stars,meta:meta,openCard:openCard,closeCard:closeCard,select:select,embed:embed,quiet:songOff,where:function(v){tlAt=v;setLink(null)},cardOpen:function(){return $('card').classList.contains('on')},
+    tl=window.MusicTimeline({lite:LITE,phone:PHONE,el:el,stars:stars,meta:meta,openCard:openCard,closeCard:closeCard,select:select,embed:embed,quiet:songOff,where:function(v){tlAt=v;setLink(null)},cardOpen:function(){return $('card').classList.contains('on')},
       find:function(v){v=v.trim().toLowerCase();return stars.filter(function(x){return x.n.toLowerCase()===v})[0]},
       shown:function(on){tlOn=on;setLink(null);if(!on){draw();kick()}}});
     tl.load(d);tl.open(s,v)}).catch(fail)};
