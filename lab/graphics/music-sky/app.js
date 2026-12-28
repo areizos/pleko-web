@@ -73,14 +73,14 @@ function go(s,wx,wy,animate,wz){
   fly={a:{S:S,TX:TX,TY:TY,P:PV.slice()},b:t,t0:performance.now(),d:d3?1300:900};
 }
 function zoomAt(f,px,py){
-  var n=Math.max(.12,Math.min(14,S*f));f=n/S;
+  var n=Math.max(.12,Math.min(24,S*f));f=n/S;
   if(d3){S=n;fly=null;draw();return}
   TX=px-(px-TX)*f;TY=py-(py-TY)*f;S=n;fly=null;draw();
 }
 function project(){
   var i,o,list=stars.concat(meta.gal);if(you)list.push(you);
   if(!d3){for(i=0;i<list.length;i++){o=list[i];o.sx=o.x*S+TX;o.sy=(o.yy!=null?o.yy:o.y)*S+TY;o.sk=S;o.fade=1}order=stars;return}
-  var cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),Dw=1100/S+300,oy=(W<760&&$('card').classList.contains('on'))?-H*.2:0;
+  var cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),Dw=1100/S+300,oy=(W<760&&$('card').classList.contains('on'))?116-H/2:0;
   for(i=0;i<list.length;i++){o=list[i];
     var vx=o.x-PV[0],vy=(o.yy!=null?o.yy:o.y)-PV[1],vz=o.z-PV[2];
     var x1=vx*cy+vz*sy,z1=-vx*sy+vz*cy,y1=vy*cp-z1*sp,z2=vy*sp+z1*cp;
@@ -119,6 +119,40 @@ function drawBg(){
   for(i=0;i<12;i++){pts=[];for(j=-80;j<=80;j+=5){lo=i*Math.PI/6;la=j*Math.PI/180;pts.push([Math.cos(la)*Math.sin(lo),Math.sin(la),Math.cos(la)*Math.cos(lo)])}bgLine(pts,ya,pi,F,.1)}
   for(i=-60;i<=60;i+=30){pts=[];for(j=0;j<=360;j+=5){la=i*Math.PI/180;lo=j*Math.PI/180;pts.push([Math.cos(la)*Math.sin(lo),Math.sin(la),Math.cos(la)*Math.cos(lo)])}bgLine(pts,ya,pi,F,i?.1:.2)}
 }
+/* Sunburst (Alex, 28 Dec 2026): zoom in on an artist and one ray per month opens around them, clockwise from the first song to today. A long ray = many hours. */
+var RAY=null,rayAsk=0,rayS=null,rayT=0,RAY0=40;
+function rays(i){
+  if(!RAY){if(!rayAsk){rayAsk=1;fetch('rays.json?v=1').then(function(r){return r.json()}).then(function(d){RAY=d;kick();draw()}).catch(function(){rayAsk=0})}return null}
+  var a=RAY.a[i];if(!a||!a.length)return null;if(a.q)return a.q;
+  var q={a:a[0],n:RAY.n-a[0],v:[],mx:0},k;for(k=0;k<a.length;k+=2){q.v[a[k]-a[0]]=a[k+1];q.mx=Math.max(q.mx,a[k+1])}
+  return a.q=q;
+}
+function rayStar(){
+  if(grow||lost||night||gp)return null;if(sel&&sel.sk&&radius(sel)*sel.sk>=RAY0&&sel.sx>0&&sel.sx<W&&sel.sy>0&&sel.sy<H&&(!year||hoursIn(sel)))return sel;
+  var b=null,bd=1e9,i,s,r,d;
+  for(i=0;i<stars.length;i++){s=stars[i];if(!s.sk||year&&!hoursIn(s))continue;r=radius(s)*s.sk;if(r<RAY0)continue;d=Math.hypot(s.sx-W/2,s.sy-H/2)-r-(s===rayS?180:0);if(s.sx>-r&&s.sx<W+r&&s.sy>-r&&s.sy<H+r&&d<bd){bd=d;b=s}}
+  return b;
+}
+function rayLen(r){return Math.min(r*.95,Math.min(W,H)*.2)}
+function burst(s,x,y,r,now){
+  var q=rays(stars.indexOf(s));if(!q)return 0;
+  if(rayS!==s){rayS=s;rayT=now}
+  var L=rayLen(r),open=still?1:Math.min(1,(now-rayT)/1100),al=Math.min(1,(r-RAY0)/8+.3),r0=r+5,i,v,A,f,st=Math.PI*2/(q.n+Math.max(2,q.n*.04)),y0=+RAY.m0.slice(0,4)*12+ +RAY.m0.slice(5)-1+q.a,ev=q.n>96?2:1;
+  if(still)kick();
+  var g=cx.createRadialGradient(x,y,r,x,y,r0+L+46);g.addColorStop(0,'rgba(0,82,82,.9)');g.addColorStop(.75,'rgba(0,82,82,.72)');g.addColorStop(1,'rgba(0,82,82,0)');cx.globalAlpha=al;cx.fillStyle=g;cx.beginPath();cx.arc(x,y,r0+L+46,0,7);cx.fill();
+  cx.lineCap='round';cx.lineWidth=Math.max(1.4,Math.min(9,st*r0*.62));
+  for(i=0;i<q.n;i++){
+    f=still?1:Math.max(0,Math.min(1,(open*1.35-i/q.n)*2.9));if(!f)break;f=1-Math.pow(1-f,3);
+    v=q.v[i]?Math.sqrt(q.v[i]/q.mx):0;A=(i+.5)*st-Math.PI/2;var c=Math.cos(A),n=Math.sin(A),yr=Math.floor((y0+i)/12),dim=year&&yr!==year?.22:1;
+    cx.strokeStyle=v>.6&&s.c2!==s.c?'rgb('+s.c2+')':'rgb('+s.c+')';cx.globalAlpha=al*dim*(v?.55+.45*v:.16);
+    cx.beginPath();cx.moveTo(x+c*r0,y+n*r0);cx.lineTo(x+c*(r0+1+v*L*f),y+n*(r0+1+v*L*f));cx.stroke();
+  }
+  cx.lineCap='butt';cx.lineWidth=1;
+  if(r>70){cx.font='600 12px "Source Sans 3",system-ui,sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='rgb('+PAPER+')';
+    var la=null;for(i=0;i<q.n;i++){var m=y0+i,Y=Math.floor(m/12);if(i&&(m%12||Y%ev))continue;A=(i+.5)*st-Math.PI/2;if(la!=null&&(A-la)*(r0+L)<34)continue;la=A;
+      f=Math.min(1,Math.max(0,(open*1.35-i/q.n)*2.9));cx.globalAlpha=al*f*.9;cx.fillText(Y,x+Math.cos(A)*(r0+L+18),y+Math.sin(A)*(r0+L+14))}}
+  cx.globalAlpha=1;return L+(r>70?34:4);
+}
 function draw(now){
   if(tlOn)return;
   now=now||performance.now();
@@ -141,8 +175,8 @@ function draw(now){
     cx.strokeStyle=on?'rgba('+s.c+',.95)':'rgba('+s.c+',.2)';
     cx.beginPath();cx.moveTo(x,y);cx.quadraticCurveTo((x+gx)/2+(gy-y)*.12,(y+gy)/2-(gx-x)*.12,gx,gy);cx.stroke();
   }
-  var labels=[];
-  for(i=0;i<order.length;i++){s=order[i];if(!s.sk)continue;
+  var labels=[],foc=rayStar(),list=order;if(!foc)rayS=null;else list=order.filter(function(q){return q!==foc}).concat([foc]);
+  for(i=0;i<list.length;i++){s=list[i];var out=0;if(!s.sk)continue;
     r=radius(s)*s.sk;x=s.sx;y=s.sy;
     if(x<-r-80||x>W+r+80||y<-r-40||y>H+r+40)continue;
     if(grow&&!r)continue;
@@ -158,7 +192,8 @@ function draw(now){
     r=Math.max(r,un?1:1.4);
     if(year&&hy&&r>3){var gr=cx.createRadialGradient(x,y,r*.6,x,y,r*2.1);gr.addColorStop(0,'rgba('+s.c+',.45)');gr.addColorStop(1,'rgba('+s.c+',0)');cx.fillStyle=gr;cx.beginPath();cx.arc(x,y,r*2.1,0,7);cx.fill()}
     var col=!night&&!gp&&!lost&&!(year&&(s.f>year||!hy));
-    if(col&&r>2.5){cx.globalAlpha=(s.c2===s.c?.16:.34)*s.fade;cx.fillStyle='rgb('+s.c2+')';cx.beginPath();cx.arc(x,y,r*1.55,0,7);cx.fill();cx.globalAlpha=1}
+    if(s===foc)out=burst(s,x,y,r,now);
+    if(col&&r>2.5&&!out){cx.globalAlpha=(s.c2===s.c?.16:.34)*s.fade;cx.fillStyle='rgb('+s.c2+')';cx.beginPath();cx.arc(x,y,r*1.55,0,7);cx.fill();cx.globalAlpha=1}
     cx.globalAlpha=s.fade;cx.fillStyle=fill;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill();cx.globalAlpha=1;
     if(col&&r>2.5){var ng=r>14?3:r>6?2:1;for(var gi=0;gi<ng;gi++){var ga=s.ph*3+gi*2.4,gt=still?.6:Math.max(0,Math.sin(tw*(1.1+gi*.37)+s.ph*5+gi*2));glint(x+Math.cos(ga)*r*(.45+.2*gi),y+Math.sin(ga)*r*(.45+.2*gi),Math.max(1.6,Math.min(9,r*.42))*gt,gt*gt*.95*s.fade)}}
     // artist photo inside the biggest stars, once you are close
@@ -171,12 +206,12 @@ function draw(now){
     if(s===sel||s===hover){cx.strokeStyle='rgba('+PAPER+',.95)';cx.lineWidth=1.5;cx.beginPath();cx.arc(x,y,r+7,0,7);cx.stroke();cx.lineWidth=1}
     var show=s===sel||s===hover||(gp?(gp==='live'?s.live:gp==='sz'?s.sz:s.gp):night?s.nt!=null&&Math.abs(s.nt-meta.night)>=.08&&r>5.5:lost?s.lost&&r>4:(year?(hy&&r>5.5):(r>(un?7:5.5))));
     if(grow)show=r>9*Math.min(1,s.sk/S*1.2)&&r>6;
-    if(show)labels.push([s,x,y,r,hy,!!pic]);
+    if(show)labels.push([s,x,y,r,hy,!!pic,out]);
     if(grow){continue}
     // albums when close: covers if Spotify gave one, dots if not
-    if(s.al.length&&r>40&&!lost&&(!year||hy)){
+    if(s.al.length&&r>40&&(!foc||s===foc)&&!lost&&(!year||hy)){
       for(k=0;k<s.al.length;k++){
-        var an=-Math.PI/2+(k+.5)*(Math.PI*2/s.al.length),big=r>70,cr=big?16:9,ar=r+(big?30:20)+(k%2)*10;
+        var an=-Math.PI/2+(k+.5)*(Math.PI*2/s.al.length),big=r>70,cr=big?16:9,ar=r+(big?30:20)+(k%2)*10+out;
         var ax=x+Math.cos(an)*ar,ay=y+Math.sin(an)*ar;
         cx.strokeStyle='rgba('+MINT+',.35)';cx.beginPath();cx.moveTo(x+(ax-x)*r/ar,y+(ay-y)*r/ar);cx.lineTo(ax,ay);cx.stroke();
         var cov=noPics?null:thumb('track',s.al[k][2]);
@@ -199,7 +234,7 @@ function draw(now){
     var bigL=r>30,fs=bigL?16:r>16?14:12,txt=lost&&s.lost?s.n+' · '+(s.last===2008?'iTunes':s.last):s.n;
     cx.font=(bigL?'500 ':'')+fs+'px '+(bigL?'"Literata",Georgia,serif':'"Source Sans 3",system-ui,sans-serif');
     var inside=!L[5]&&r>34&&cx.measureText(txt).width<r*1.8;
-    var ly=inside?L[2]:L[2]+r+fs*.9,w=cx.measureText(txt).width/2+4;
+    var ly=inside?L[2]:L[2]+r+fs*.9+(s===foc&&L[6]?L[6]+(H>0?22:0):0),w=cx.measureText(txt).width/2+4;
     var box=[L[1]-w,ly-fs*.7,L[1]+w,ly+fs*.7],clash=false;
     if(s!==sel&&s!==hover)for(k=0;k<used.length;k++){var u=used[k];if(box[0]<u[2]&&box[2]>u[0]&&box[1]<u[3]&&box[3]>u[1]){clash=true;break}}
     if(clash)continue;used.push(box);
@@ -332,7 +367,9 @@ function select(s,flyTo){setLink(s);
         li.appendChild(im);var n=el('span','nm');n.appendChild(link(SP+'search/'+encodeURIComponent(s.n+' '+a[0])+'/albums',a[0]));li.appendChild(n);
         li.appendChild(el('span',null,fmt(a[1])+' h'));ol2.appendChild(li)});b.appendChild(ol2)}
   });
-  if(flyTo){var z=Math.max(S,Math.min(5,46/s.r));go(z,s.x,s.yy+(W<760&&!d3?H*.24/z:0),true,s.z);kick()}
+  if(flyTo){var ph=W<760,z=Math.max(S,Math.min(24,(ph?46:Math.min(100,H*.135))/s.r));
+    /* leave room for the card, so the sunburst is in full view */
+    go(z,s.x+(ph||d3?0:Math.max(0,W/2-(W-372)*.56)/z),s.yy+(d3?0:ph?(H/2-116)/z:-H*.05/z),true,s.z);kick()}
   draw();
 }
 function yearSongs(){
@@ -423,7 +460,7 @@ cv.addEventListener('pointermove',function(e){
   draw();
 });
 function up(e){if(!pts[e.pointerId])return;delete pts[e.pointerId];pd=0;cv.classList.remove('drag');
-  if(moved<6&&e.type==='pointerup'){var s=pick(e.clientX,e.clientY);if(s)select(s);else if(sel)closeCard()}}
+  if(moved<6&&e.type==='pointerup'){var s=pick(e.clientX,e.clientY);if(s)select(s,true);else if(sel)closeCard()}}
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 cv.addEventListener('wheel',function(e){e.preventDefault();lastTouch=performance.now();$('hint').classList.add('off');zoomAt(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0016)),e.clientX,e.clientY)},{passive:false});
 $('zin').addEventListener('click',function(){zoomAt(1.5,W/2,H/2)});$('zout').addEventListener('click',function(){zoomAt(1/1.5,W/2,H/2)});
