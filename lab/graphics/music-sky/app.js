@@ -48,6 +48,7 @@ function dzAsk(name,cb){
 function pump(){
   while(busy<4&&queue.length){(function(k){busy++;
     var done=function(img){var t=thumbs[k];t.img=img;busy--;if(img){(t.wait||[]).forEach(function(f){f(img)});kick();if(still)draw()}t.wait=null;pump()};
+    if(k.slice(0,3)==='pc/'){var pv=k.slice(3),im0=new Image();im0.crossOrigin='anonymous';im0.onload=function(){done(im0)};im0.onerror=function(){done(null)};im0.src=/^[0-9a-f]{32}$/.test(pv)?'https://cdn-images.dzcdn.net/images/artist/'+pv+'/250x250-000000-80-0-0.jpg':pv;return}
     if(k.slice(0,3)==='dz/'){dzAsk(k.slice(3),function(u){if(!u)return done(null);var im=new Image();im.crossOrigin='anonymous';im.onload=function(){done(im)};im.onerror=function(){done(null)};im.src=u});return}
     fetch(SP+'oembed?url='+encodeURIComponent(SP+k)).then(function(r){return r.json()}).then(function(d){
       if(!d.thumbnail_url)return done(null);var im=new Image();im.onload=function(){done(im)};im.onerror=function(){done(null)};im.src=d.thumbnail_url;
@@ -161,7 +162,7 @@ function draw(now){
     if(col&&r>2.5){var ng=r>14?3:r>6?2:1;for(var gi=0;gi<ng;gi++){var ga=s.ph*3+gi*2.4,gt=still?.6:Math.max(0,Math.sin(tw*(1.1+gi*.37)+s.ph*5+gi*2));glint(x+Math.cos(ga)*r*(.45+.2*gi),y+Math.sin(ga)*r*(.45+.2*gi),Math.max(1.6,Math.min(9,r*.42))*gt,gt*gt*.95*s.fade)}}
     // artist photo inside the biggest stars, once you are close
     var pic=null;
-    if(r>22&&!grow&&!lost&&!night&&!noPics&&!(year&&s.f>year)){pic=s.id?thumb('artist',s.id):thumb('dz',s.n);
+    if(r>22&&!grow&&!lost&&!night&&!noPics&&!(year&&s.f>year)){pic=s.pc?thumb('pc',s.pc):s.id?thumb('artist',s.id):thumb('dz',s.n);
       if(pic){cx.save();cx.beginPath();cx.arc(x,y,r-2,0,7);cx.clip();cx.globalAlpha=year&&!hy?.45:1;cx.drawImage(pic,x-r,y-r,r*2,r*2);cx.restore()}}
     if(year&&s.f===year){cx.strokeStyle='#D9A21B';cx.lineWidth=2;cx.beginPath();cx.arc(x,y,r+4,0,7);cx.stroke();cx.lineWidth=1}
     if(s===playing){var pr=r+7+(still?0:3*Math.sin(now/1000*Math.PI));cx.strokeStyle='#F0A24A';cx.lineWidth=3;cx.beginPath();cx.arc(x,y,pr,0,7);cx.stroke();cx.lineWidth=1}
@@ -637,7 +638,7 @@ $('tnext').addEventListener('click',function(){if(ti>=TOUR.length-1){endTour();r
 $('tback').addEventListener('click',function(){if(ti>0){ti--;showStop()}});
 $('tend').addEventListener('click',endTour);
 
-fetch('data.json?v=8').then(function(r){return r.json()}).then(function(d){
+fetch('data.json?v=9').then(function(r){return r.json()}).then(function(d){
   meta=d[0];stars=d.slice(1);
   meta.gal.forEach(function(g){gal[g.k]=g});
   meta.hits={};meta.shoot.forEach(function(x){meta.hits[x[0]+'|'+x[1]]=x[2]});
