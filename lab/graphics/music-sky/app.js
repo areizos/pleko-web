@@ -259,7 +259,7 @@ function draw(now){
     var show=s===sel||s===hover||(gp?(gp==='live'?s.live:gp==='sz'?s.sz:s.gp):night?s.nt!=null&&Math.abs(s.nt-meta.night)>=.08&&r>5.5:lost?s.lost&&r>4:(year?(hy&&r>5.5):(r>(un?7:5.5))));
     if(grow)show=r>9*Math.min(1,s.sk/S*1.2)&&r>6;
     if(show)labels.push([s,x,y,r,hy,!!pic,out]);
-    if(grow){if(s.es===2&&s.bt&&grow<2008&&!gp&&!night)labels.push([s,x,y,r,true]);continue} // the first years are nearly empty: name the ones I remember
+    if(grow){if(s.es===2&&s.bt&&grow<2008&&!gp&&!night)labels.push([s,x,y,r,true]);continue} // the first years are nearly empty: name the first ones
     // albums when close: covers if Spotify gave one, dots if not
     if(s.al.length&&r>40&&(!foc||s===foc)&&!lost&&(!year||hy)){
       for(k=0;k<s.al.length;k++){
@@ -338,7 +338,7 @@ function loop(now){
     if(t>=1)fly=null;
   }
   else if(d3&&!still&&lastT&&now-lastTouch>4000&&ti<0&&!$('card').classList.contains('on'))yaw+=(now-lastT)*.00005;
-  if(grow&&lastT){grow+=Math.min(100,now-lastT)/growRate/(grow<2003?.45:grow<2009?.9:1);for(var bi=0;bi<stars.length;bi++)if(!stars[bi].bt&&grow>=stars[bi].b)stars[bi].bt=still?1:now;var gyr=Math.floor(grow);if(grow>=2027){endGrow()}else if(gyr!==growShown){growShown=gyr;$('yr').textContent=gyr;$('ysub').textContent=gyr<2009?(function(n){return n+(n===1?' artist':' artists')})(stars.filter(function(s){return s.b<gyr+1}).length)+' so far · '+(gyr<2008?'dates are estimates':'the iTunes years'):eraOf(gyr)+' · '+fmt(meta.cum[gyr]-stars.reduce(function(z,s){return z+(s.b>=gyr+1?s.y[2008]||0:0)},0))+' hours so far';$('year').value=Math.max(2008,gyr)}}
+  if(grow&&lastT){grow+=Math.min(100,now-lastT)/growRate/(grow<2003?.45:grow<2009?.9:1);for(var bi=0;bi<stars.length;bi++)if(!stars[bi].bt&&grow>=stars[bi].b)stars[bi].bt=still?1:now;var gyr=Math.floor(grow);if(grow>=2027){endGrow()}else if(gyr!==growShown){growShown=gyr;$('yr').textContent=gyr;$('ysub').textContent=gyr<2009?(function(n){return n+(n===1?' artist':' artists')})(stars.filter(function(s){return s.b<gyr+1}).length)+' so far'+(gyr<2008?'':' · the iTunes years'):eraOf(gyr)+' · '+fmt(meta.cum[gyr]-stars.reduce(function(z,s){return z+(s.b>=gyr+1?s.y[2008]||0:0)},0))+' hours so far';$('year').value=Math.max(2008,gyr)}}
   if(film&&now-film.t0>film.d){film.i++;filmStep()}
   lastT=now;
   draw(now);drawYou(now);soundTick(now);
@@ -403,7 +403,7 @@ function select(s,flyTo){setLink(s);
     b.appendChild(el('h2',null,s.n));
     b.appendChild(link(s.id?SP+'artist/'+s.id:SP+'search/'+encodeURIComponent(s.n)+'/artists','Open in Spotify ↗','open'));
     var nums=el('div','nums');
-    [[fmt(s.h),'hours'],[fmt(s.p),'plays'],[s.es?'~'+Math.floor(s.b):s.f===2008?'iTunes':s.f,s.es?'with me since':'on repeat since']].forEach(function(p){var d=el('div');d.appendChild(el('b',null,p[0]));d.appendChild(document.createTextNode(p[1]));nums.appendChild(d)});
+    [[fmt(s.h),'hours'],[fmt(s.p),'plays'],[s.es?Math.floor(s.b):s.f===2008?'iTunes':s.f,s.es?'with me since':'on repeat since']].forEach(function(p){var d=el('div');d.appendChild(el('b',null,p[0]));d.appendChild(document.createTextNode(p[1]));nums.appendChild(d)});
     b.appendChild(nums);
     var bars=el('div','bars'),mx=0,y;
     for(y=2009;y<=2026;y++)mx=Math.max(mx,s.y[y]||0);
@@ -411,7 +411,6 @@ function select(s,flyTo){setLink(s);
     b.appendChild(bars);
     var bx=el('div','bars-x');bx.appendChild(el('span',null,'2009'));bx.appendChild(el('span',null,'2026'));b.appendChild(bx);
     var notes=[];
-    if(s.es)notes.push(s.es===2?'The start year is from memory.':'The start year is an estimate.');
     if(s.y[2008])notes.push(fmt(s.y[2008])+' of those hours are from the iTunes years, before streaming.');
     if(s.nt!=null)notes.push(Math.round(s.nt*100)+'% of the listening is after 22:00 (my average is '+Math.round(meta.night*100)+'%).');
     if(s.lost)notes.push('A lost love: last on repeat in '+(s.last===2008?'the iTunes years':s.last)+'.');
@@ -705,7 +704,7 @@ $('bmore').addEventListener('click',function(){var l=this.parentNode.classList.t
 function filmStep(){
   if(!film)return;var i=film.i,top=meta.top,T=$('ttext');film.busy=true;
   if(i===0){fit(false);T.textContent='Thirty years of my music. '+fmt(meta.hours)+' hours of it counted.';film.d=4000}
-  else if(i===1){growRate=650;grow=T0;stars.forEach(function(s){s.bt=0});growShown=0;lastT=0;T.textContent='Watch it arrive, year by year. The first years are from memory.';film.d=18500}
+  else if(i===1){growRate=650;grow=T0;stars.forEach(function(s){s.bt=0});growShown=0;lastT=0;T.textContent='Watch it arrive, year by year.';film.d=18500}
   else if(i===2){endGrow();growRate=1700;var z=Math.min(3,(W<760?46:70)/top.r);sel=top;go(z,top.x,top.yy,true,top.z);T.textContent=top.n+' became the biggest star: '+fmt(top.h)+' hours.';film.d=7000}
   else if(i===3){sel=null;setLost(true);$('card').classList.remove('on');T.textContent='Some stars went dark. I loved them, then I stopped.';film.d=7000}
   else if(i===4){setLost(false);set3d(true,true);T.textContent='And it is a sky you can walk through.';film.d=8000}
