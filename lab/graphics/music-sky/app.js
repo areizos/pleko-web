@@ -772,7 +772,7 @@ function timeline(s,v){
 }
 $('btl').addEventListener('click',function(){timeline()});
 $('btapes').addEventListener('click',function(){timeline(null,'juke')});
-fetch('data.json?v=30').then(function(r){return r.json()}).then(function(d){
+fetch('data.json?v=31').then(function(r){return r.json()}).then(function(d){
   meta=d[0];stars=d.slice(1);
   meta.gal.forEach(function(g){gal[g.k]=g});
   meta.hits={};meta.shoot.forEach(function(x){meta.hits[x[0]+'|'+x[1]]=x[2]});
