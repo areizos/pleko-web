@@ -231,9 +231,12 @@ function drawBg(){
 }
 /* A faint aurora behind every genre, each in its own colour (Alex, 28 Dec 2026), so you see which stars belong together. */
 var GC={a:'245,96,122',e:'91,141,239',p:'255,157,196',d:'255,200,61',h:'255,107,44',t:'142,124,255',s:'217,70,59',r:'111,214,255',f:'168,214,92',m:'216,230,242',j:'201,138,62',l:'46,230,168'};
+/* while the sky grows, a genre's name and glow wait for its fourth artist, then fade in (Alex, 29 Dec 2026) */
+var GN4={},GT4={};
+function gin(k,now){return !grow?1:!GT4[k]?0:still?1:Math.min(1,(now-GT4[k])/1200)}
 function aurora(tw){
-  if(grow||lost||night||gp)return;var i,j,g,R,x,y,q,a;
-  for(i=0;i<GA.length;i++){g=GA[i];if(!g.sk||!GC[g.k])continue;R=(g.lr*1.15+50)*g.sk;a=.14*layP*g.fade*Math.max(.35,Math.min(1,1.6-S*.5));
+  if(lost||night||gp)return;var i,j,g,R,x,y,q,a;
+  for(i=0;i<GA.length;i++){g=GA[i];if(!g.sk||!GC[g.k]||!gin(g.k,performance.now()))continue;R=(g.lr*1.15+50)*g.sk;a=.14*layP*gin(g.k,performance.now())*g.fade*Math.max(.35,Math.min(1,1.6-S*.5));
     for(j=0;j<2;j++){x=g.sx+Math.sin(tw/2+i*1.7+j*2.6)*R*.16;y=g.sy+Math.cos(tw/2+i*2.3+j*1.9)*R*.12;if(x<-R||y<-R||x>W+R||y>H+R)continue;
       q=cx.createRadialGradient(x,y,0,x,y,R*(j?.75:1));q.addColorStop(0,'rgba('+GC[g.k]+','+a+')');q.addColorStop(.55,'rgba('+GC[g.k]+','+a*.45+')');q.addColorStop(1,'rgba('+GC[g.k]+',0)');cx.fillStyle=q;cx.fillRect(x-R,y-R,R*2,R*2)}}}
 /* Glitter (Alex, 29 Dec 2026: "a little bit more glitter or spark... not so spacey"): a few blinking glints on the big stars, fine specks in each genre's glow, a short sparkle trail behind the shooting star. Never on phones or under reduce motion. */
@@ -378,14 +381,14 @@ function draw(now){
   }
   idleShot(now);
   // genre names, fading as you zoom in
-  var ga=Math.max(0,Math.min(1,(1.9-S)/.7))*layP;
-  GL=[];if(ga>0){cx.textAlign='center';cx.textBaseline='middle';
+  var ga0=Math.max(0,Math.min(1,(1.9-S)/.7))*layP;
+  GL=[];if(ga0>0){cx.textAlign='center';cx.textBaseline='middle';
     var gl=[],f;
     for(var key in LG){g=LG[key];f=Math.min(22,(W<760?10:15)+S*8);cx.font='italic '+f+'px "Literata",Georgia,serif';
       gl.push({k:key,t:g.name,x:g.sx,y:g.sy-g.lr*g.sk-f,w:cx.measureText(g.name).width+20,h:f*1.5})}
     gl.sort(function(a,b){return a.y-b.y});
     for(i=0;i<gl.length;i++)for(k=0;k<i;k++){var p1=gl[k],q=gl[i];if(Math.abs(p1.x-q.x)<(p1.w+q.w)/2+6&&Math.abs(p1.y-q.y)<p1.h+4)q.y=p1.y+p1.h+6}
-    gl.forEach(function(q){if(ga>.4)GL.push(q);var on=hoverG===q.k;cx.fillStyle=on?'rgba('+PAPER+',.95)':'rgba('+BGD+','+(.78*ga)+')';rr(q.x-q.w/2,q.y-q.h/2,q.w,q.h,q.h/2);cx.fill();
+    gl.forEach(function(q){var ga=ga0*gin(q.k,now);if(!ga)return;if(ga>.4)GL.push(q);var on=hoverG===q.k;cx.fillStyle=on?'rgba('+PAPER+',.95)':'rgba('+BGD+','+(.78*ga)+')';rr(q.x-q.w/2,q.y-q.h/2,q.w,q.h,q.h/2);cx.fill();
       cx.fillStyle=on?'#12302f':'rgba('+PAPER+','+ga+')';cx.fillText(q.t,q.x,q.y+1)});
   }
 }
@@ -409,7 +412,7 @@ function loop(now){
     if(t>=1)fly=null;
   }
   else if(d3&&!still&&lastT&&now-lastTouch>4000&&ti<0&&lay==='sky'&&layP===1&&!$('card').classList.contains('on'))yaw+=(now-lastT)*.00005;
-  if(grow&&lastT){grow+=Math.min(100,now-lastT)/growRate/(grow<2003?.45:grow<2008?.9:1);for(var bi=0;bi<stars.length;bi++)if(!stars[bi].bt&&grow>=stars[bi].b)stars[bi].bt=still?1:now;var gyr=Math.floor(grow);if(grow>=2027){endGrow()}else if(gyr!==growShown){growShown=gyr;$('yr').textContent=gyr;$('ysub').textContent=gyr<2008?(function(n){return n+(n===1?' artist':' artists')})(stars.filter(function(s){return s.b<gyr+1}).length)+' so far':eraOf(gyr)+' · '+fmt(meta.cum[gyr]-stars.reduce(function(z,s){return z+(s.b>=gyr+1?s.y[2007]||0:0)},0))+' hours so far';$('year').value=Math.max(2007,gyr)}}
+  if(grow&&lastT){grow+=Math.min(100,now-lastT)/growRate/(grow<2003?.45:grow<2008?.9:1);for(var bi=0;bi<stars.length;bi++)if(!stars[bi].bt&&grow>=stars[bi].b){stars[bi].bt=still?1:now;var g4=stars[bi].g;if((GN4[g4]=(GN4[g4]||0)+1)===4)GT4[g4]=now}var gyr=Math.floor(grow);if(grow>=2027){endGrow()}else if(gyr!==growShown){growShown=gyr;$('yr').textContent=gyr;$('ysub').textContent=gyr<2008?(function(n){return n+(n===1?' artist':' artists')})(stars.filter(function(s){return s.b<gyr+1}).length)+' so far':eraOf(gyr)+' · '+fmt(meta.cum[gyr]-stars.reduce(function(z,s){return z+(s.b>=gyr+1?s.y[2007]||0:0)},0))+' hours so far';$('year').value=Math.max(2007,gyr)}}
   if(film&&now-film.t0>film.d){film.i++;filmStep()}
   lastT=now;layTick(now);
   draw(now);drawYou(now);soundTick(now);
@@ -667,7 +670,7 @@ $('bcorner').addEventListener('click',cornerSongs);
 $('bgrow').addEventListener('click',function(){
   if(grow){endGrow();return}
   closeCard();endTour();stop();if(lost)setLost(false);if(night)setNight(false);setYear(2006,true);fit(false);
-  grow=T0;bars();stars.forEach(function(s){s.bt=0});growShown=0;lastT=0;this.setAttribute('aria-pressed','true');this.textContent='Stop';$('key').style.visibility='hidden';kick();
+  grow=T0;bars();GN4={};GT4={};stars.forEach(function(s){s.bt=0});growShown=0;lastT=0;this.setAttribute('aria-pressed','true');this.textContent='Stop';$('key').style.visibility='hidden';kick();
 });
 /* sound: a 30 second preview fades in when a star sits in the middle of the screen */
 function fade(a,to,done){var st=a.volume,t0=performance.now();(function f(){var t=Math.min(1,(performance.now()-t0)/900);a.volume=st+(to-st)*t;if(t<1)requestAnimationFrame(f);else if(done)done()})()}
@@ -777,7 +780,7 @@ $('bmore').addEventListener('click',function(){var l=this.parentNode.classList.t
 function filmStep(){
   if(!film)return;var i=film.i,top=meta.top,T=$('ttext');film.busy=true;
   if(i===0){fit(false);T.textContent='Thirty years of my music. '+fmt(meta.hours)+' hours of it counted.';film.d=4000}
-  else if(i===1){growRate=650;grow=T0;bars();stars.forEach(function(s){s.bt=0});growShown=0;lastT=0;T.textContent='Watch it arrive, year by year.';film.d=18500}
+  else if(i===1){growRate=650;grow=T0;bars();GN4={};GT4={};stars.forEach(function(s){s.bt=0});growShown=0;lastT=0;T.textContent='Watch it arrive, year by year.';film.d=18500}
   else if(i===2){endGrow();growRate=1700;var z=Math.min(3,(W<760?46:70)/top.r);sel=top;go(z,top.x,top.yy,true,top.z);T.textContent=top.n+' became the biggest star: '+fmt(top.h)+' hours.';film.d=7000}
   else if(i===3){sel=null;setLost(true);$('card').classList.remove('on');T.textContent='Some stars went dark. I loved them, then I stopped.';film.d=7000}
   else if(i===4){setLost(false);set3d(true,true);T.textContent='And it is a sky you can walk through.';film.d=8000}
