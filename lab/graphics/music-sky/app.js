@@ -35,7 +35,7 @@ function link(href,text,cls){var a=el('a',cls,text);a.href=href;a.target='_blank
 /* The way in (Alex, 29 Dec 2026: "I don't want like 20 different toggles", no planets, no places): one toggle, Artists, Years, Genres. Everything else is offered a few at a time, once you touch something.
    Years = the river: the same stars, each in the year it was played most (river.json, made by way.py). */
 var lay='sky',layP=1,layR=1,layA=null,GA=[],LG={},BX=0,BY=0,RV=null,nuFrom='sky',nuSeen={},nuUsed=false,nuBox=null,nuH=null,nuYear='';
-function river(cb){if(RV){cb();return}fetch('river.json?v=3').then(function(r){return r.json()}).then(function(d){RV={g:[],m:{},r:d.r};d.y.forEach(function(q){var g={k:q[0],name:q[1],x:q[2],y:q[3],lr:q[4],z:0};GC[q[0]]=GC[q[5]];RV.g.push(g);RV.m[g.k]=g});
+function river(cb){if(RV){cb();return}fetch('river.json?v=4').then(function(r){return r.json()}).then(function(d){RV={g:[],m:{},r:d.r};d.y.forEach(function(q){var g={k:q[0],name:q[1],x:q[2],y:q[3],lr:q[4],z:0};GC[q[0]]=GC[q[5]];RV.g.push(g);RV.m[g.k]=g});
   stars.forEach(function(s){var q=d.s[s.n]||[0,0,'2008'];s.hx=s.x;s.hy=s.yy;s.hz=s.z;s.rx=q[0];s.ry=q[1];s.yk=q[2]});cb()}).catch(function(){$('hint').textContent='The years did not load. Try again in a moment.';$('hint').classList.remove('off')})}
 function setLay(v,then){endGrow();stop();if(v===lay){if(then)then();return}river(function(){
   var up=v==='river';closeCard();nuYear='';lay=v;GA=up?RV.g:meta.gal;LG=up?RV.m:gal;specks=null;bk=[];shot=null;hover=null;hoverG=null;
@@ -499,9 +499,9 @@ function select(s){if(!s){closeCard();return}openPage({a:s})}
 function slug(k){return gal[k].name.toLowerCase().replace(/[^a-z]+/g,'-')}
 function where(){return pgOn?'Back to '+(pgNow.a?pgNow.a.n:gal[pgNow.g].name):tlOn?(tlAt==='juke'?'Back to the jukebox':tlAt==='tapes'?'Back to the mixtapes':tlAt==='map'?'Back to the map':tlAt==='tickets'?'Back to the ticket stubs':'Back to the timeline'):'Back to the sky'}
 function getPages(cb){if(pages){cb();return}if(pgWait){if(cb)pgWait.push(cb);return}pgWait=cb?[cb]:[];
-  var sc=document.createElement('script');sc.src='pages.js?v=7';sc.onerror=function(){pgWait=null;$('hint').textContent='That page did not load. Try again in a moment.';$('hint').classList.remove('off')};
+  var sc=document.createElement('script');sc.src='pages.js?v=8';sc.onerror=function(){pgWait=null;$('hint').textContent='That page did not load. Try again in a moment.';$('hint').classList.remove('off')};
   sc.onload=function(){pages=window.MusicPages({el:el,link:link,SP:SP,stars:stars,meta:meta,gal:gal,GC:GC,thumb:thumb,go:openPage,back:pageBack,sky:function(){hidePage();if(tlOn)tl.close();setLink(null)},record:function(s){try{history.pushState(null,'',location.pathname)}catch(e){}hidePage();timeline(s)},suggest:suggest});
-    var w=pgWait;pgWait=null;fetch('shop.json?v=10').then(function(r){return r.json()}).then(function(d){pages.load(d)}).catch(function(){}).then(function(){w.forEach(function(f){f()})})};document.body.appendChild(sc)}
+    var w=pgWait;pgWait=null;fetch('shop.json?v=11').then(function(r){return r.json()}).then(function(d){pages.load(d)}).catch(function(){}).then(function(){w.forEach(function(f){f()})})};document.body.appendChild(sc)}
 function openPage(p,rep,pop){var at=tapAt||[W/2,H/2];getPages(function(){
   var st=history.state||{},from=pop?pop.from:rep?st.from:where(),d=(st.d||0)+(rep||pop?0:1);
   if(!pgOn){stop();endTour();endGrow();sndOff();songOff();if($('card').classList.contains('on'))closeCard()}
@@ -861,7 +861,7 @@ function timeline(s,v){
   songOff();if(tl){tl.open(s,v);return}
   var b=$('btl');b.textContent='Loading…';
   function fail(){b.textContent='Timeline';$('hint').textContent='The timeline did not load. Try again in a moment.';$('hint').classList.remove('off')}
-  var sc=document.createElement('script');sc.src='timeline.js?v=28';sc.onerror=fail;
+  var sc=document.createElement('script');sc.src='timeline.js?v=29';sc.onerror=fail;
   sc.onload=function(){fetch('timeline.json?v=8').then(function(r){return r.json()}).then(function(d){
     b.textContent='Timeline';
     tl=window.MusicTimeline({lite:LITE,phone:PHONE,el:el,stars:stars,meta:meta,openCard:openCard,closeCard:closeCard,page:select,embed:embed,quiet:songOff,where:function(v){tlAt=v;setLink(null);nuPaint()},cardOpen:function(){return $('card').classList.contains('on')},
@@ -872,7 +872,7 @@ function timeline(s,v){
 }
 $('btl').addEventListener('click',function(){timeline()});
 $('btapes').addEventListener('click',function(){timeline(null,'juke')});
-fetch('data.json?v=43').then(function(r){return r.json()}).then(function(d){
+fetch('data.json?v=44').then(function(r){return r.json()}).then(function(d){
   meta=d[0];stars=d.slice(1);
   meta.gal.forEach(function(g){gal[g.k]=g});GA=meta.gal;LG=gal;
   meta.hits={};meta.shoot.forEach(function(x){meta.hits[x[0]+'|'+x[1]]=x[2]});

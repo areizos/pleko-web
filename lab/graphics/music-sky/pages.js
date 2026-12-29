@@ -8,6 +8,7 @@ box.setAttribute('aria-label','Artist or genre');box.tabIndex=-1;box.appendChild
 stars.slice().sort(function(a,b){return b.h-a.h}).forEach(function(s,i){s.rank=i+1;RK.push(s)});
 function wide(){return inn.clientWidth-(innerWidth<=760?32:48)}
 function fmt(n){return Math.round(n).toLocaleString('en-GB')}
+function hm(h){return h<.95?n1(Math.max(5,Math.round(h*12)*5),'minute'):n1(h,'hour')}
 function n1(n,w){return fmt(n)+' '+w+(Math.round(n)===1?'':'s')}
 function svg(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);return e}
 function mix(c,k){var q=c.split(',').map(Number),z=[0,58,58];return 'rgb('+q.map(function(v,i){return Math.round(v*k+z[i]*(1-k))}).join(',')+')'}
@@ -62,7 +63,7 @@ function artist(s,from){
   var tt=el('div','pg-tt'),gs=el('p','pg-g');if(s.g==='?')gs.textContent='Not sorted yet';else [s.g,s.g2].forEach(function(k,i){if(!k||!gal[k])return;gs.appendChild(btn('pill',gal[k].name,function(){A.go({g:k})}))});tt.appendChild(gs);tt.appendChild(el('h2',null,s.n));
   var acts=el('p','pg-a');acts.appendChild(A.link(A.SP+(s.id?'artist/'+s.id:'search/'+encodeURIComponent(s.n)+'/artists'),'Open in Spotify ↗'));acts.appendChild(btn('pg-l','Month by month',function(){A.record(s)}));acts.appendChild(btn('pg-l','Copy link',function(){var t=this;if(navigator.clipboard)navigator.clipboard.writeText(location.href).then(function(){t.textContent='Link copied';setTimeout(function(){t.textContent='Copy link'},2000)})}));tt.appendChild(acts);hd.appendChild(tt);inn.appendChild(hd);
   var pk=peak(s.y),al=s.al[0],cov=null;if(al){cov=el('img');cov.alt='';cov.width=72;cov.height=72;cov.hidden=true;var got=A.thumb('track',al[2],function(im){cov.src=im.src;cov.hidden=false});if(got){cov.src=got.src;cov.hidden=false}}
-  inn.appendChild(facts([['My ranking','#'+s.rank,pct(s.rank)+' of '+fmt(meta.artists)+' artists'],['Time together',n1(s.h,'hour'),s.h>=48?'That is '+fmt(s.h/24)+' days and nights':'Since the first listen'],['First listen',String(met(s)),''],['Peak year',pk.t,n1(pk.h,'hour')+' that year'],al&&['Album I played most',al[0],n1(al[1],'hour'),'pg-al',cov]]));
+  inn.appendChild(facts([['My ranking','#'+s.rank,pct(s.rank)+' of '+fmt(meta.artists)+' artists'],['Time together',hm(s.h),s.h>=48?'That is '+fmt(s.h/24)+' days and nights':'Since the first listen'],['First listen',String(met(s)),''],['Peak year',pk.t,hm(pk.h)+' that year'],al&&['Album I played most',al[0],n1(al[1],'hour'),'pg-al',cov]]));
   inn.appendChild(sec('Every year of us',years(s.y,s.c,began(s),'Hours of '+s.n)));
   var ex=el('div','pg-ex');[['Seen live',function(c){return !c[2]}],['DJ sets',function(c){return c[2]}]].forEach(function(k){var ls=(s.live||[]).filter(k[1]);if(!ls.length)return;var o=el('ul');ls.forEach(function(c){var li=el('li',null,c[1]||'Yes, I was there');if(c[0])li.appendChild(el('small',null,c[0]));o.appendChild(li)});ex.appendChild(sec(k[0],o))});
   if(s.sz){var o=el('ul');s.sz.slice(0,6).forEach(function(c){var li=el('li',null,c[0]);li.appendChild(el('small',null,String(c[1])));o.appendChild(li)});ex.appendChild(sec('Songs I had to Shazam',o))}if(ex.firstChild)inn.appendChild(ex);
