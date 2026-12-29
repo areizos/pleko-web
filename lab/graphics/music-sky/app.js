@@ -411,7 +411,7 @@ function where(){return pgOn?'Back to '+(pgNow.a?pgNow.a.n:gal[pgNow.g].name):tl
 function getPages(cb){if(pages){cb();return}if(pgWait){if(cb)pgWait.push(cb);return}pgWait=cb?[cb]:[];
   var sc=document.createElement('script');sc.src='pages.js?v=3';sc.onerror=function(){pgWait=null;$('hint').textContent='That page did not load. Try again in a moment.';$('hint').classList.remove('off')};
   sc.onload=function(){pages=window.MusicPages({el:el,link:link,SP:SP,stars:stars,meta:meta,gal:gal,GC:GC,thumb:thumb,go:openPage,back:pageBack,sky:function(){hidePage();if(tlOn)tl.close();setLink(null)},record:function(s){try{history.pushState(null,'',location.pathname)}catch(e){}hidePage();timeline(s)},suggest:suggest});
-    var w=pgWait;pgWait=null;fetch('shop.json?v=6').then(function(r){return r.json()}).then(function(d){pages.load(d)}).catch(function(){}).then(function(){w.forEach(function(f){f()})})};document.body.appendChild(sc)}
+    var w=pgWait;pgWait=null;fetch('shop.json?v=7').then(function(r){return r.json()}).then(function(d){pages.load(d)}).catch(function(){}).then(function(){w.forEach(function(f){f()})})};document.body.appendChild(sc)}
 function openPage(p,rep,pop){var at=tapAt||[W/2,H/2];getPages(function(){
   var st=history.state||{},from=pop?pop.from:rep?st.from:where(),d=(st.d||0)+(rep||pop?0:1);
   if(!pgOn){stop();endTour();endGrow();sndOff();songOff();if($('card').classList.contains('on'))closeCard()}
@@ -445,7 +445,7 @@ function howMade(){
     var ol=el('ol','steps');
     [['The raw files','35 files from Spotify, one from iTunes and two years of Last.fm. Rows of text: a time, a song, how long it played. '+fmt(meta.plays)+' rows worth keeping.'],
      ['Adding it up','Claude, an AI assistant, added up every play by artist, album, song and year. '+fmt(meta.artists)+' artists came out. The '+stars.length+' most played made it into the sky.'],
-     ['Sorting','Claude sorted the '+stars.filter(function(s){return s.g!=='?'}).length+' biggest into 12 genres from what it knows about them. I correct the ones it gets wrong. The rest wait in the outer ring.'],
+     ['Sorting','Claude sorted the '+stars.filter(function(s){return s.g!=='?'}).length+' artists here into 12 genres from what it knows about them. I correct the ones it gets wrong.'],
      ['A first, ugly sky','The first version was dots on a flat map. I asked for a time slider, then covers, a player, a tour, lost loves, 3D, sound. Each one was a sentence from me and a new version back.'],
      ['One evening','All of it was built on 26 December 2026, in one conversation. I did not write a line of code. I chose the idea, the look and what to keep.']
     ].forEach(function(s){var li=el('li');li.appendChild(el('b',null,s[0]));li.appendChild(el('span',null,s[1]));ol.appendChild(li)});
@@ -761,8 +761,8 @@ function timeline(s,v){
   songOff();if(tl){tl.open(s,v);return}
   var b=$('btl');b.textContent='Loading…';
   function fail(){b.textContent='Timeline';$('hint').textContent='The timeline did not load. Try again in a moment.';$('hint').classList.remove('off')}
-  var sc=document.createElement('script');sc.src='timeline.js?v=22';sc.onerror=fail;
-  sc.onload=function(){fetch('timeline.json?v=5').then(function(r){return r.json()}).then(function(d){
+  var sc=document.createElement('script');sc.src='timeline.js?v=23';sc.onerror=fail;
+  sc.onload=function(){fetch('timeline.json?v=6').then(function(r){return r.json()}).then(function(d){
     b.textContent='Timeline';
     tl=window.MusicTimeline({lite:LITE,phone:PHONE,el:el,stars:stars,meta:meta,openCard:openCard,closeCard:closeCard,page:select,embed:embed,quiet:songOff,where:function(v){tlAt=v;setLink(null)},cardOpen:function(){return $('card').classList.contains('on')},
       find:function(v){return seek(v)[0]},suggest:suggest,
@@ -772,7 +772,7 @@ function timeline(s,v){
 }
 $('btl').addEventListener('click',function(){timeline()});
 $('btapes').addEventListener('click',function(){timeline(null,'juke')});
-fetch('data.json?v=39').then(function(r){return r.json()}).then(function(d){
+fetch('data.json?v=40').then(function(r){return r.json()}).then(function(d){
   meta=d[0];stars=d.slice(1);
   meta.gal.forEach(function(g){gal[g.k]=g});
   meta.hits={};meta.shoot.forEach(function(x){meta.hits[x[0]+'|'+x[1]]=x[2]});
