@@ -59,12 +59,12 @@ function nuAt(){return pgOn?(pgNow.a?'sky':'gen'):tlOn?(tlAt==='gen'?'gen':nuFro
 function press(id){function f(){$(id).click();nuPaint()}f.id=id;return f}
 /* on the second sky the words change with the business reading, so take them from the button itself */
 function named(x){return x[1].id&&document.body.classList.contains('biz')?$(x[1].id).textContent:x[0]}
-function view(v){return function(){nuFrom=nuAt();timeline(null,v)}}
+function view(v){function f(){nuFrom=nuAt();timeline(null,v)}f.v=v;return f}
 var POOL={
-  sky:[['Who I saw live',press('blive'),1],['Ask my music',press('bask'),1],['Watch it grow',press('bgrow')],['My lost loves',press('blost'),1],['Mix your own me',view('desk'),1],['Find your star',press('bmatch'),1],['My guilty pleasures',press('bgp'),1],['Where my artists are from',view('map'),1],['Songs I had to Shazam',press('bsz'),1],['Take the tour',press('btour'),1],['Night and day',press('bnight'),1],['On the dance floor',press('bfloor'),1],['Songs from here',press('bcorner')],['Every name, stacked',view('pl')],['The mountain',view('mt')],['Play the film',press('bfilm')],['Save a picture',press('bpic')]],
+  sky:[['Who I saw live',press('blive'),1],['Ask my music',press('bask'),1],['My ticket stubs',view('tickets'),1],['Watch it grow',press('bgrow')],['My lost loves',press('blost'),1],['Mix your own me',view('desk'),1],['Find your star',press('bmatch'),1],['My guilty pleasures',press('bgp'),1],['Where my artists are from',view('map'),1],['Songs I had to Shazam',press('bsz'),1],['Take the tour',press('btour'),1],['Night and day',press('bnight'),1],['Songs from here',press('bcorner')],['Every name, stacked',view('pl')],['The mountain',view('mt')],['Play the film',press('bfilm')],['Save a picture',press('bpic')]],
   years:[['How much I listened',view('how'),1],['First listens each year',view('new'),1],['Waves of obsession',view('waves'),1],['How they became my favourites',view('cl'),1],['Zoom into a year',view('wo')],['Through the years',press('byears'),1],['Mountain by month',view('mo')]],
   gen:[['My music passport',view('passport'),1],['What I play at each hour',view('night'),1],['Who overtook whom',view('ov')],['My mixtapes',view('tapes'),1],['What came of my Shazams',view('sz')],['Around the clock',press('bclock')]]};
-function pool(k){return POOL[k].filter(function(x){return !LITE||x[2]})}
+function pool(k){return POOL[k].filter(function(x){return (!LITE||x[2])&&!(tlOn&&x[1].v===tlAt)})}
 function run(k,x){nuSeen[x[0]]=1;nuUsed=true;var at=k==='years'?'years':'sky';
   function f(){nuFrom=k;x[1]();nuFrom=k;nuPaint()}
   if(k==='sky'||x[0]==='Through the years'||x[0]==='Around the clock'){if(tlOn)tl.close();if(pgOn)hidePage();endGrow();if(x[0]!=='Who I saw live'&&picked())all();if(k==='sky'&&lay==='river'&&x[0]!=='Who I saw live'){setLay('sky',f);return}}f()}
@@ -76,7 +76,7 @@ function nuBtn(c,t,f){var b=el('button',c,t);b.type='button';b.addEventListener(
 function doors(){var at=nuAt(),o=[],s=pgOn&&pgNow.a;
   function to(t){return function(){[].forEach.call(document.querySelectorAll('.pg h3'),function(h){if(h.textContent===t)h.scrollIntoView({behavior:still?'auto':'smooth',block:'center'})})}}
   if(pgOn){if(!s)return o;o.push(['The year I played '+s.n+' most',function(){inRiver(s)}]);if(s.k)o.push(['Artists who sound related',to('From the same shelf')]);if((s.live||[]).some(function(c){return !c[2]}))o.push(['Every time I saw '+s.n+' live',to('Seen live')]);return o}
-  if(grow)return [['Stop',function(){endGrow();nuPaint()}]];if(!tlOn&&(picked()||yrs))return [['Everyone again',all]];
+  if(grow)return [['Stop',function(){endGrow();nuPaint()}]];if(!tlOn&&(picked()||yrs))return [['Everyone again',all]].concat(gp==='live'?[['My ticket stubs',view('tickets')]]:[]);
   if(!nuUsed&&!tlOn)return o;var k=at,L=pool(k).filter(function(x){return !nuSeen[x[0]]});if(L.length<3)L=pool(k).filter(function(x){return nuSeen[x[0]]!==2}).slice(0,3);
   L.slice(0,W<=760?2:3).forEach(function(x){o.push([named(x),function(){run(k,x)}])});if(nuYear)o[0]=['All the years',function(){nuYear='';fit(true);kick();nuPaint()}];
   return o}
@@ -428,7 +428,7 @@ function pick(px,py){
 
 /* the card: one artist, the songs of a year, or how this was made */
 function openCard(build){var b=$('cbody');b.textContent='';build(b);$('card').classList.add('on');$('card').scrollTop=0;$('hint').classList.add('off')}
-function setLink(s){try{history.replaceState(null,'',location.pathname+(tlOn?'?view='+(tlAt==='juke'?'jukebox':/^(shop|tapes|desk|map|passport|waves)$/.test(tlAt)?tlAt:'timeline'):''))}catch(e){}}
+function setLink(s){try{history.replaceState(null,'',location.pathname+(tlOn?'?view='+(tlAt==='juke'?'jukebox':/^(shop|tapes|desk|tickets|map|passport|waves)$/.test(tlAt)?tlAt:'timeline'):''))}catch(e){}}
 function closeCard(){if(!pgOn)setLink(null);$('card').classList.remove('on');$('cbody').textContent='';sel=null;playing=null;draw()}
 function play(id,title,artist){if(PHONE){noMusic();return}var p=$('player');if(!p)return;embed(p,'spotify:track:'+id,title,152);playing=byName[artist]||sel||null}
 /* one player at a time, wherever it sits: the card, the record shop or a mixtape. told(true) when music really runs */
@@ -493,9 +493,9 @@ suggest($('find'),function(s){select(s)});
 var pages=null,pgOn=false,pgNow=null,pgWait=null,tapAt=null;
 function select(s){if(!s){closeCard();return}openPage({a:s})}
 function slug(k){return gal[k].name.toLowerCase().replace(/[^a-z]+/g,'-')}
-function where(){return pgOn?'Back to '+(pgNow.a?pgNow.a.n:gal[pgNow.g].name):tlOn?(tlAt==='juke'?'Back to the jukebox':tlAt==='tapes'?'Back to the mixtapes':tlAt==='map'?'Back to the map':'Back to the timeline'):'Back to the sky'}
+function where(){return pgOn?'Back to '+(pgNow.a?pgNow.a.n:gal[pgNow.g].name):tlOn?(tlAt==='juke'?'Back to the jukebox':tlAt==='tapes'?'Back to the mixtapes':tlAt==='map'?'Back to the map':tlAt==='tickets'?'Back to the ticket stubs':'Back to the timeline'):'Back to the sky'}
 function getPages(cb){if(pages){cb();return}if(pgWait){if(cb)pgWait.push(cb);return}pgWait=cb?[cb]:[];
-  var sc=document.createElement('script');sc.src='pages.js?v=5';sc.onerror=function(){pgWait=null;$('hint').textContent='That page did not load. Try again in a moment.';$('hint').classList.remove('off')};
+  var sc=document.createElement('script');sc.src='pages.js?v=6';sc.onerror=function(){pgWait=null;$('hint').textContent='That page did not load. Try again in a moment.';$('hint').classList.remove('off')};
   sc.onload=function(){pages=window.MusicPages({el:el,link:link,SP:SP,stars:stars,meta:meta,gal:gal,GC:GC,thumb:thumb,go:openPage,back:pageBack,sky:function(){hidePage();if(tlOn)tl.close();setLink(null)},record:function(s){try{history.pushState(null,'',location.pathname)}catch(e){}hidePage();timeline(s)},suggest:suggest});
     var w=pgWait;pgWait=null;fetch('shop.json?v=8').then(function(r){return r.json()}).then(function(d){pages.load(d)}).catch(function(){}).then(function(){w.forEach(function(f){f()})})};document.body.appendChild(sc)}
 function openPage(p,rep,pop){var at=tapAt||[W/2,H/2];getPages(function(){
@@ -651,11 +651,7 @@ function setGp(on){gp=on;$('bgp').setAttribute('aria-pressed',on===true?'true':'
 function setLost(on){if(on&&gp)setGp(false);lost=on;$('blost').setAttribute('aria-pressed',on?'true':'false');if(on){if(night)setNight(false);stop();endTour();if(year)setYear(2006,true);shoots=[];closeCard();fit(true);kick()}draw()}
 $('blost').addEventListener('click',function(){setLost(!lost)});
 $('bhow').addEventListener('click',howMade);
-function floorCard(){openCard(function(b){b.appendChild(el('div','lab','Seen live'));b.appendChild(el('h2',null,'On the dance floor'));
-  var ol=el('ol','live');(meta.floor||[]).forEach(function(c){var li=el('li'),nm=el('span','nm'),s=byName[c[1]];
-    if(s){var bt=el('a',null,c[1]);bt.href='#';bt.addEventListener('click',function(e){e.preventDefault();select(s,true)});nm.appendChild(bt)}else nm.appendChild(document.createTextNode(c[1]));
-    var w=[c[0],c[2]].filter(Boolean).join(' · ');if(w)nm.appendChild(el('small',null,w));li.appendChild(nm);ol.appendChild(li)});b.appendChild(ol)})}
-$('bfloor').addEventListener('click',floorCard);
+$('bfloor').addEventListener('click',function(){timeline(null,'tickets')});
 function cornerSongs(){
   var seen=stars.filter(function(s){return s.sk&&s.tr&&s.tr.length&&s.tr[0][1]&&s.sx>0&&s.sx<W&&s.sy>0&&s.sy<H&&s.fade>.3});
   seen.sort(function(a,b){return radius(b)*b.sk-radius(a)*a.sk});seen=seen.slice(0,12);sel=null;
@@ -847,7 +843,7 @@ function timeline(s,v){
   songOff();if(tl){tl.open(s,v);return}
   var b=$('btl');b.textContent='Loading…';
   function fail(){b.textContent='Timeline';$('hint').textContent='The timeline did not load. Try again in a moment.';$('hint').classList.remove('off')}
-  var sc=document.createElement('script');sc.src='timeline.js?v=25';sc.onerror=fail;
+  var sc=document.createElement('script');sc.src='timeline.js?v=26';sc.onerror=fail;
   sc.onload=function(){fetch('timeline.json?v=7').then(function(r){return r.json()}).then(function(d){
     b.textContent='Timeline';
     tl=window.MusicTimeline({lite:LITE,phone:PHONE,el:el,stars:stars,meta:meta,openCard:openCard,closeCard:closeCard,page:select,embed:embed,quiet:songOff,where:function(v){tlAt=v;setLink(null);nuPaint()},cardOpen:function(){return $('card').classList.contains('on')},
@@ -876,7 +872,7 @@ fetch('data.json?v=41').then(function(r){return r.json()}).then(function(d){
   size();if(LITE)fit(false);else set3d(true,true);setYear(2006,true);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){draw()});
   requestAnimationFrame(loop);nuStart();
-  var qa=new URLSearchParams(location.search).get('a');var qv=new URLSearchParams(location.search).get('view');if(qv==='timeline')timeline();else if(qv==='jukebox')timeline(null,'juke');else if(qv==='mood')timeline(null,'desk');else if(qv==='shop'||qv==='tapes'||qv==='desk'||qv==='map'||qv==='passport'||qv==='waves')timeline(null,qv);else if(route({}));
+  var qa=new URLSearchParams(location.search).get('a');var qv=new URLSearchParams(location.search).get('view');if(qv==='timeline')timeline();else if(qv==='jukebox')timeline(null,'juke');else if(qv==='mood')timeline(null,'desk');else if(qv==='shop'||qv==='tapes'||qv==='desk'||qv==='tickets'||qv==='map'||qv==='passport'||qv==='waves')timeline(null,qv);else if(route({}));
   else{var seen=false;try{seen=sessionStorage.getItem('sky-film');sessionStorage.setItem('sky-film','1')}catch(e){}if(!seen&&!still&&!LITE&&!new URLSearchParams(location.search).get('nofilm'))setTimeout(startFilm,900)}
   setTimeout(function(){$('hint').classList.add('off')},7000);setTimeout(function(){getPages(function(){})},2500);
 }).catch(function(){$('stats').textContent='The music data did not load. Reload the page to try again.'});
