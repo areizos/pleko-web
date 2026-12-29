@@ -1,6 +1,7 @@
 /* Second version of the music sky (29 Dec 2026). Runs on top of /lab/graphics/music-sky/ without changing it.
    Adds: a shorter first screen, three new views (two years side by side, the faithful and the flings,
-   how much of each year was new), "Three things I learned", and the business reading (same data, business words).
+   how much of each year was new).
+   Removed 29 Dec 2026: the business reading and "Three things I learned" (in git before that day). The way to business is pitch.js.
    All wording is an English draft for Alex's OK. */
 (function(){
 'use strict';
@@ -15,9 +16,9 @@ function cut(s,n){return s.length>n?s.slice(0,n-1).trim()+'…':s}
 function col(s){return s.c&&s.c[0]?'#'+s.c[0]:(GC[s.g]?'rgb('+GC[s.g]+')':'#BFE3D6')}
 function hrs(s,y){return s.y[y]||0}
 
-var biz=new URLSearchParams(location.search).get('biz')==='1',meta=null,stars=[],YR=[],open=null,tourAt=-1,cmpA=2025,cmpB=2026,yrUsed=false,jarAt=null;
+var biz=false,meta=null,stars=[],YR=[],open=null,cmpA=2025,cmpB=2026,yrUsed=false,jarAt=null;
 for(var y0=1997;y0<=2026;y0++)YR.push(''+y0);
-/* one word list, two readings */
+/* music words first; the second wording belonged to the business reading, which is off since 29 Dec 2026 */
 function t(m,b){return biz?b:m}
 function who(n){return n===1?t('artist','customer'):t('artists','customers')}
 function amount(h){return biz?nf(h):nf(h)+' h'}
@@ -28,60 +29,29 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e
 
 /* ---------- first screen ---------- */
 var acts=document.querySelector('.acts'),made={};
-function pill(id,text,fn,toggle){var b=el('button','pill',text);b.id=id;if(toggle)b.setAttribute('aria-pressed','false');b.addEventListener('click',fn);made[id]=b;return b}
+function pill(id,text,fn){var b=el('button','pill',text);b.id=id;b.addEventListener('click',fn);made[id]=b;return b}
 function firstScreen(){
   if(!acts)return;
   var story=el('a','pill','The story behind it');story.id='alt-story';story.href=ME+'how/';
-  var list=[pill('alt-b3','Three things I learned',function(){tour(0)}),
-    pill('alt-bbiz','Read it as a business',function(){setBiz(!biz)},true),
-    $('bask'),
+  var list=[$('bask'),
     pill('alt-bcmp','Two years, side by side',function(){sheet('cmp',compare)}),
     pill('alt-bfaith','The faithful and the flings',function(){sheet('faith',faithful)}),
     pill('alt-bnew','How much was new',function(){sheet('new',jars)}),
     story];
   var first=acts.firstChild;list.forEach(function(b){if(b)acts.insertBefore(b,first)});
-  made['alt-b3'].classList.add('alt-new');
-  var st=$('stats');if(st){var as=el('p','stats');as.id='alt-stats';st.parentNode.insertBefore(as,st.nextSibling);
-    var br=el('p','alt-bridge');br.id='alt-bridge';as.parentNode.insertBefore(br,as.nextSibling)}
-  var strip=el('div','alt-strip');strip.id='alt-strip';strip.setAttribute('role','status');
-  var sp=el('span');sp.appendChild(el('i'));sp.appendChild(el('b',null,'Business reading is on. '));sp.appendChild(document.createTextNode('Artist = customer, genre = product line, hours = revenue. The numbers are still my music.'));
-  var b1=el('button',null,'See the translation');b1.addEventListener('click',function(){sheet('swap',swap)});
-  var b2=el('button',null,'Back to music');b2.addEventListener('click',function(){setBiz(false)});
-  strip.appendChild(sp);strip.appendChild(b1);strip.appendChild(b2);document.body.appendChild(strip);
+  var st=$('stats');if(st){var br=el('p','alt-bridge','This is 30 years of my music. It could be five years of your orders.');br.id='alt-bridge';st.parentNode.insertBefore(br,st.nextSibling)}
 }
-/* the words that change with the reading: [id or selector, music, business] */
-var WORDS=[['#blost','Lost loves','Customers who went quiet'],['#bsz','Shazammed','Enquiries that came back'],['#blive','Seen live','Met in person'],
-  ['#bask','Ask my music','Ask the data'],['#byears','Through the years','Year by year'],['#bmatch','Find your star','Find a customer'],
-  ['#alt-bfaith','The faithful and the flings','The loyal and the one-offs'],['#alt-bnew','How much was new','How much was new business'],
-  ['.foot','A star is an artist, sized by hours played. The outer ring is not sorted into genres yet. Built with pleko.','A star is a customer, sized by what they brought in. The outer ring is not sorted into product lines yet. Built with pleko.']];
-var keep={};
-function setBiz(on){
-  biz=!!on;document.body.classList.toggle('biz',biz);
-  if(made['alt-bbiz']){made['alt-bbiz'].setAttribute('aria-pressed',biz?'true':'false');made['alt-bbiz'].textContent=biz?'Read it as music':'Read it as a business'}
-  WORDS.forEach(function(w){var e=document.querySelector(w[0]);if(!e)return;if(keep[w[0]]==null)keep[w[0]]=e.textContent;e.textContent=biz?w[2]:keep[w[0]]});
-  var lab=document.querySelector('.head .label');
-  if(lab){if(keep.lab==null)keep.lab=lab.lastChild?lab.lastChild.textContent:'';if(lab.lastChild&&lab.lastChild.nodeType===3)lab.lastChild.textContent=biz?'The same data, read as a business':keep.lab}
-  var h1=document.querySelector('.head h1');
-  if(h1){if(!keep.h1)keep.h1=h1.cloneNode(true);h1.textContent='';
-    if(biz){h1.appendChild(document.createTextNode('Every customer who keeps coming back, '));h1.appendChild(el('em',null,'as one map'));h1.appendChild(document.createTextNode('.'))}
-    else Array.prototype.slice.call(keep.h1.cloneNode(true).childNodes).forEach(function(n){h1.appendChild(n)})}
-  var as=$('alt-stats');if(as&&meta){as.textContent='';[[nf(meta.artists),' customers · '],[nf(meta.plays),' orders · '],[nf(stars.length),' with a name here']].forEach(function(p){as.appendChild(el('b',null,p[0]));as.appendChild(document.createTextNode(p[1]))})}
-  var br=$('alt-bridge');if(br)br.textContent=biz?'Underneath it is still 30 years of my music. Yours would be your orders.':'This is 30 years of my music. It could be five years of your orders.';
-  redraw();if(tourAt>=0)tour(tourAt);
-  dispatchEvent(new Event('sky-words'));
-}
-
 /* ---------- a sheet: one view, full screen ---------- */
 function closeSheet(){var s=$('alt-sheet');if(s)s.parentNode.removeChild(s);open=null}
 function sheet(id,build){
-  closeSheet();closeTour();var s=el('section','alt-sheet');s.id='alt-sheet';s.setAttribute('role','dialog');s.setAttribute('aria-modal','true');
+  closeSheet();var s=el('section','alt-sheet');s.id='alt-sheet';s.setAttribute('role','dialog');s.setAttribute('aria-modal','true');
   var x=el('button','alt-x','×');x.setAttribute('aria-label','Close and go back to the sky');x.addEventListener('click',closeSheet);
   var inner=el('div','alt-in');s.appendChild(x);s.appendChild(inner);document.body.appendChild(s);open={id:id,build:build,inner:inner,s:s};
   draw();requestAnimationFrame(function(){s.classList.add('on')});x.focus();
 }
 function draw(){if(!open)return;open.inner.textContent='';if(!stars.length){open.inner.appendChild(el('p','alt-intro','Loading the music…'));return}open.build(open.inner)}
 function redraw(){if(open){var top=open.s.scrollTop;draw();open.s.scrollTop=top}}
-addEventListener('keydown',function(e){if(e.key==='Escape'){if(open)closeSheet();else closeTour()}});
+addEventListener('keydown',function(e){if(e.key==='Escape'&&open)closeSheet()});
 var rz=null;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(redraw,200)});
 function head(box,label,title,intro,twin){
   var l=el('p','alt-label');l.appendChild(el('i'));l.appendChild(document.createTextNode(label));box.appendChild(l);
@@ -209,28 +179,8 @@ function swap(box){
   box.appendChild(tb);var a=el('a','alt-go','Read how it was made');a.href=ME+'how/';box.appendChild(a);
 }
 
-/* ---------- three things I learned ---------- */
-function closeTour(){var e=$('alt-tour');if(e)e.parentNode.removeChild(e);tourAt=-1}
-function steps(){
-  var L=loyal(),F=flings(),n15=L.filter(function(o){return o.n>=15}).length,D=newness(),best=D.filter(function(d){return d.tot>300}).sort(function(a,b){return b.share-a.share})[0],last=D[D.length-1];
-  var S=[{f:n15+' artists have had an hour or more of my time in at least 15 of the last '+YR.length+' years. '+F.length+' others burned bright for one single year.',
-      b:'The customers who order every year, and the ones who ordered a lot once. Do you know which is which?',go:function(){sheet('faith',faithful)}},
-    {f:'In '+best.y+', '+Math.round(best.share*100)+' of every 100 hours went to artists I had only just found. In '+last.y+' it was '+Math.round(last.share*100)+'.',
-      b:'How much of this year came from new customers? A falling number is easy to miss while the total looks fine.',go:function(){sheet('new',jars)}}];
-  var ct=null;stars.forEach(function(s){if(s.n==='C. Tangana')ct=s});
-  if(ct&&ct.sz&&ct.sz.length&&ct.p>=200)S.push({f:'In '+ct.sz[0][1]+' I asked my phone what a song was. It was C. Tangana. I have played him hundreds of times since.',
-      b:'An enquiry that turned into a regular customer. Most companies cannot follow that thread in their own data.',go:function(){closeTour();var b=$('bsz');if(b)b.click()}});
-  return S}
-function tour(i){
-  if(!stars.length)return;var S=steps();i=Math.max(0,Math.min(S.length-1,i));closeTour();closeSheet();tourAt=i;var s=S[i],e=el('div','alt-tour');e.id='alt-tour';e.setAttribute('role','dialog');e.setAttribute('aria-label','Three things I learned');
-  e.appendChild(el('p','n',(i+1)+' of '+S.length+' · things my own data told me'));e.appendChild(el('p','f',s.f));var b=el('p','b');b.appendChild(el('b',null,'In a business: '));b.appendChild(document.createTextNode(s.b));e.appendChild(b);
-  var row=el('div','row'),end=el('button','end','Close'),show=el('button',null,'Show me'),nx=el('button','go',i<S.length-1?'Next':'Done');
-  end.addEventListener('click',closeTour);show.addEventListener('click',function(){var at=i;s.go();tourAt=-1;void at});nx.addEventListener('click',function(){if(i<S.length-1)tour(i+1);else closeTour()});
-  row.appendChild(end);if(i>0){var bk=el('button',null,'Back');bk.addEventListener('click',function(){tour(i-1)});row.appendChild(bk)}row.appendChild(show);row.appendChild(nx);e.appendChild(row);document.body.appendChild(e);nx.focus();
-}
-
 /* ---------- start ---------- */
-firstScreen();setBiz(biz);
-fetch(SRC+'data.json').then(function(r){return r.json()}).then(function(d){meta=d[0];stars=d.slice(1).filter(function(s){return s&&s.n&&s.y});setBiz(biz);
-  var v=new URLSearchParams(location.search).get('see');if(v==='compare')sheet('cmp',compare);else if(v==='faithful')sheet('faith',faithful);else if(v==='new')sheet('new',jars);else if(v==='three')tour(0);else if(v==='translation')sheet('swap',swap)}).catch(function(){});
+firstScreen();
+fetch(SRC+'data.json').then(function(r){return r.json()}).then(function(d){meta=d[0];stars=d.slice(1).filter(function(s){return s&&s.n&&s.y});redraw();
+  var v=new URLSearchParams(location.search).get('see');if(v==='compare')sheet('cmp',compare);else if(v==='faithful')sheet('faith',faithful);else if(v==='new')sheet('new',jars);else if(v==='translation')sheet('swap',swap)}).catch(function(){});
 })();
