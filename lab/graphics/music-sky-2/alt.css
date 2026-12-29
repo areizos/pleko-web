@@ -1,0 +1,86 @@
+/* Second version of the music sky: everything here sits on top of /lab/graphics/music-sky/ and changes none of its files. */
+.alt-bridge{font-family:var(--serif);font-size:18px;line-height:1.25;color:var(--paper);margin:12px 0 0;max-width:400px;text-wrap:balance}
+a.pill{display:inline-flex;align-items:center;text-decoration:none}
+.pill.alt-new{border-color:var(--spark)}
+#alt-stats{display:none}
+.biz #stats{display:none}.biz #alt-stats{display:block}
+
+/* the strip that says the business reading is on */
+.alt-strip{position:fixed;left:50%;bottom:calc(72px + var(--bar));transform:translateX(-50%);z-index:40;display:none;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 24px);background:var(--paper);color:var(--ink);border-radius:16px;padding:8px 16px;font-size:14px;box-shadow:0 12px 32px rgba(0,40,40,.35)}
+.biz .alt-strip{display:flex}
+.alt-strip b{font-weight:600}
+.alt-strip i{width:6px;height:6px;border-radius:50%;background:var(--signal);display:inline-block;margin-right:8px;vertical-align:middle}
+.alt-strip button{height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--teal);background:transparent;color:var(--teal);font:inherit;font-size:14px;cursor:pointer;transition:background var(--quick),color var(--quick)}
+.alt-strip button:hover{background:var(--teal);color:var(--paper)}
+@media (max-width:760px){.alt-strip{left:12px;right:76px;bottom:72px;transform:none;max-width:none;z-index:8;border-radius:12px;padding:8px 12px;gap:8px;justify-content:flex-start;font-size:12px}}
+/* phones (light version): the new buttons first, the older ones behind More */
+.lite .acts.less .pill:is(#alt-b3,#alt-bbiz,#alt-bcmp,#alt-bfaith,#alt-bnew){display:inline-block!important}
+.lite .acts.less .pill:is(#btapes,#btl,#bmatch,#btour,#alt-story){display:none!important}
+
+/* a full-screen sheet for one view */
+.alt-sheet{position:fixed;inset:0;z-index:60;background:rgb(0,82,82);color:var(--paper);overflow:auto;opacity:0;transition:opacity var(--enter);-webkit-overflow-scrolling:touch}
+.alt-sheet.on{opacity:1}
+.alt-in{max-width:1040px;margin:0 auto;padding:32px 24px 48px}
+.alt-x{position:fixed;right:24px;top:24px;z-index:2;width:40px;height:40px;border-radius:999px;border:1px solid rgba(246,241,231,.35);background:rgba(0,82,82,.9);color:var(--paper);font-size:20px;line-height:1;cursor:pointer;transition:background var(--quick)}
+.alt-x:hover{background:rgba(246,241,231,.16)}
+.alt-x:focus-visible,.alt-sheet button:focus-visible,.alt-sheet select:focus-visible,.alt-tour button:focus-visible,.alt-strip button:focus-visible{outline:2px solid var(--spark);outline-offset:2px}
+.alt-label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mint);display:flex;align-items:center;gap:8px;margin:0 48px 8px 0}
+.alt-label i{width:6px;height:6px;border-radius:50%;background:var(--signal);display:inline-block}
+.alt-sheet h2{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.1;margin:0 48px 12px 0;text-wrap:balance}
+.alt-intro{font-size:18px;line-height:1.5;margin:0 0 8px;max-width:680px}
+.alt-twin{font-size:16px;color:var(--mint);margin:0 0 24px;max-width:680px}
+.alt-twin b{color:var(--paper);font-weight:600}
+.alt-small{font-size:12px;color:var(--mint);margin:16px 0 0;max-width:680px}
+.alt-sheet h3{font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.25;margin:24px 0 4px}
+.alt-sheet h3+p{font-size:14px;color:var(--mint);margin:0 0 8px}
+.alt-sheet svg{display:block;width:100%;height:auto;overflow:visible}
+.alt-sheet svg text{font-family:var(--sans);fill:var(--paper)}
+.alt-sheet svg .m{fill:var(--mint)}
+.alt-pick{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 16px;font-size:16px}
+.alt-pick select{height:40px;border-radius:12px;border:1px solid rgba(246,241,231,.35);background:rgba(0,60,60,.6);color:var(--paper);font:inherit;font-size:16px;padding:0 12px}
+.alt-sum{font-family:var(--serif);font-size:20px;line-height:1.25;margin:0 0 16px;max-width:760px}
+.alt-cmp .th{transition:opacity var(--quick)}
+.alt-cmp:hover .th{opacity:.3}.alt-cmp .th:hover{opacity:1}
+.alt-cap{min-height:24px;font-size:16px;margin:8px 0 0}
+.alt-cap b{font-weight:600}
+.alt-fl circle{cursor:pointer;transition:opacity var(--quick)}
+.alt-fl circle:hover,.alt-fl circle.on{stroke:var(--paper);stroke-width:2}
+.alt-names{font-size:14px;color:var(--mint);margin:8px 0 0;max-width:760px}
+
+/* jars */
+.alt-jars{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:16px 8px;margin:16px 0 0}
+.alt-jar{background:transparent;border:0;padding:4px 0 8px;border-radius:12px;color:var(--paper);font:inherit;cursor:pointer;text-align:center;transition:background var(--quick)}
+.alt-jar:hover{background:rgba(246,241,231,.08)}
+.alt-jar[aria-pressed=true]{background:rgba(246,241,231,.14)}
+.alt-jar svg{width:72px;margin:0 auto}
+.alt-jar b{display:block;font-family:var(--serif);font-weight:400;font-size:18px;line-height:1.25}
+.alt-jar span{display:block;font-size:12px;color:var(--mint)}
+.alt-key{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--mint);margin:16px 0 0}
+.alt-key span{display:flex;align-items:center;gap:6px}
+.alt-key i{width:10px;height:10px;border-radius:50%;display:inline-block}
+
+/* the translation table */
+.alt-table{border-collapse:collapse;width:100%;max-width:680px;font-size:16px;margin:8px 0 0}
+.alt-table th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mint);font-weight:600;text-align:left;padding:8px 16px 8px 0}
+.alt-table td{padding:12px 16px 12px 0;border-top:1px solid rgba(246,241,231,.2);vertical-align:top}
+.alt-table td:last-child{font-family:var(--serif);font-size:18px}
+.alt-go{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:999px;background:var(--paper);color:var(--ink);text-decoration:none;font-size:16px;margin:24px 0 0}
+
+/* three things I learned */
+.alt-tour{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:70;width:min(600px,calc(100% - 24px));background:var(--paper);color:var(--ink);border-radius:16px;padding:24px 24px 16px;box-shadow:0 12px 32px rgba(0,40,40,.45)}
+.alt-tour .n{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin:0 0 8px}
+.alt-tour .f{font-family:var(--serif);font-size:20px;line-height:1.25;margin:0 0 12px;text-wrap:pretty}
+.alt-tour .b{font-size:16px;color:#33504f;margin:0 0 16px;padding-left:12px;border-left:2px solid var(--signal)}
+.alt-tour .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.alt-tour button{height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--teal);background:transparent;color:var(--teal);font:inherit;font-size:16px;cursor:pointer;transition:background var(--quick),color var(--quick)}
+.alt-tour button:hover,.alt-tour button.go{background:var(--teal);color:var(--paper)}
+.alt-tour button.end{border-color:transparent;margin-right:auto;padding:0 8px}
+
+@media (max-width:760px){
+  .alt-in{padding:24px 16px 48px}
+  .alt-x{right:12px;top:12px}
+  .alt-bridge{font-size:16px}
+  .alt-intro{font-size:16px}
+  .alt-sum{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){.alt-sheet,.alt-cmp .th,.alt-jar,.alt-fl circle{transition:none}}

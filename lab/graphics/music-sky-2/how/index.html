@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How the music sky was made</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4">
+<link rel="preload" href="/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- English draft for Alex's OK (29 Dec 2026). Hidden lab page. Every number comes from the music sky's own data. -->
+<style>
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:400 700;font-display:swap;src:url("/fonts/source-sans-3-latin.woff2") format("woff2")}
+@font-face{font-family:"Literata";font-style:normal;font-weight:400 700;font-display:swap;src:url("/fonts/literata-latin.woff2") format("woff2")}
+@font-face{font-family:"Literata";font-style:italic;font-weight:400 700;font-display:swap;src:url("/fonts/literata-italic-latin.woff2") format("woff2")}
+:root{--teal:#006565;--paper:#F6F1E7;--mint:#BFE3D6;--ink:#12302f;--soft:#4a6362;--signal:#cc5500;--honey:#D9A21B;--serif:"Literata",Georgia,serif;--sans:"Source Sans 3",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.6}
+a{color:var(--teal);text-underline-offset:2px}
+a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px}
+header{background:var(--teal);color:var(--paper);padding:32px 0 48px}
+header a{color:var(--paper)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 0 48px;font-size:14px}
+.top img{display:block;width:76px;height:auto}
+.label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mint);display:flex;align-items:center;gap:8px;margin:0 0 12px}
+.label i{width:6px;height:6px;border-radius:50%;background:var(--signal);display:inline-block}
+h1{font-family:var(--serif);font-weight:400;font-size:44px;line-height:1.1;margin:0 0 24px;text-wrap:balance}
+h1 em{font-style:italic}
+.lead{font-size:20px;line-height:1.5;margin:0;max-width:600px}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:32px 0 0}
+.nums div{font-size:14px;color:var(--mint)}
+.nums b{display:block;font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.1;color:var(--paper)}
+main{padding:48px 0}
+h2{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.25;margin:48px 0 12px}
+main>.wrap>h2:first-child{margin-top:0}
+p{margin:0 0 16px}
+.mess{list-style:none;margin:16px 0 0;padding:0}
+.mess li{padding:12px 0 12px 24px;border-top:1px solid rgba(18,48,47,.15);position:relative}
+.mess li::before{content:"";position:absolute;left:4px;top:24px;width:6px;height:6px;border-radius:50%;background:var(--teal)}
+.mess b{font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:16px 0 0}
+.two div{background:#fff;border-radius:16px;padding:24px}
+.two h3{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin:0 0 8px;font-weight:600}
+.two ul{margin:0;padding-left:20px}
+.two li{margin:0 0 8px}
+.out{background:var(--teal);color:var(--paper);border-radius:16px;padding:24px;margin:16px 0 0}
+.out p:last-child{margin:0}
+table{border-collapse:collapse;width:100%;margin:16px 0 0;font-size:16px}
+th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);font-weight:600;text-align:left;padding:8px 16px 8px 0}
+td{padding:12px 16px 12px 0;border-top:1px solid rgba(18,48,47,.15);vertical-align:top}
+td:last-child{font-family:var(--serif);font-size:18px}
+.go{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:999px;background:var(--teal);color:var(--paper);text-decoration:none;font-size:18px;margin:8px 12px 0 0;transition:background .2s}
+.go:hover{background:#005252}
+.go.quiet{background:transparent;color:var(--teal);border:1px solid var(--teal)}
+.go.quiet:hover{background:rgba(0,101,101,.08)}
+.fine{font-size:14px;color:var(--soft);margin:32px 0 0}
+@media (max-width:620px){h1{font-size:28px}.lead{font-size:18px}.nums{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top"><a href="/lab/graphics/music-sky-2/">Back to the sky</a><a href="https://pleko.es/en/?utm_source=music_sky&utm_medium=story" aria-label="pleko. Open pleko.es"><img src="/pleko-logo-dark.svg" alt="pleko" width="314" height="116"></a></div>
+    <p class="label"><i></i>How the music sky was made</p>
+    <h1>418,956 plays went in. <em>One sky</em> came out.</h1>
+    <p class="lead">I am not a programmer. Over four days at the end of December 2026 I asked questions, AI did the digging, and I decided what was true.</p>
+    <div class="nums">
+      <div><b>418,956</b>plays</div>
+      <div><b>26,601</b>hours</div>
+      <div><b>14,501</b>artists</div>
+      <div><b>30</b>years, roughly</div>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <h2>What went in</h2>
+    <p>Everything I could still get out of the apps and services I have played music on since the 1990s. None of the files agreed with each other.</p>
+    <ul class="mess">
+      <li><b>15,292 songs carried the same date.</b> 7 July 2010, the day I moved my music library. AI spotted it and found older dates buried in the files.</li>
+      <li><b>The same artist, spelled several ways.</b> With and without accents, with guests glued to the name, in capitals.</li>
+      <li><b>Names that were adverts dressed up as artists.</b> I went through the list and said which ones to remove.</li>
+      <li><b>14,501 artists, most of them played once.</b> An artist only gets a name on the sky after I kept coming back over several months. 633 did.</li>
+    </ul>
+
+    <h2>Who did what</h2>
+    <div class="two">
+      <div>
+        <h3>AI did</h3>
+        <ul>
+          <li>Read every file and joined them into one history.</li>
+          <li>Sorted the artists into genres. Some of those are still guesses.</li>
+          <li>Measured a colour for each artist from their record covers.</li>
+          <li>Drew every view and wrote all of the code.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>I did</h3>
+        <ul>
+          <li>Asked the questions and chose what was worth showing.</li>
+          <li>Corrected what it got wrong, from concerts I never went to, to how my old library kept its dates.</li>
+          <li>Said no to the charts I found ugly. Bars, a honeycomb and a row of clocks all went.</li>
+          <li>Decided what stays private.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>What I left out on purpose</h2>
+    <div class="out">
+      <p>One of the files also said where I was each time I asked my phone to name a song. I never opened that part.</p>
+      <p>The page does not show exact days, places or my friends' names either. Your data would get the same care.</p>
+    </div>
+
+    <h2>Now swap the words</h2>
+    <p>The sky is my music. The work behind it is the same for five years of orders, bookings or enquiries.</p>
+    <table>
+      <tr><th>On the music sky</th><th>In a business</th></tr>
+      <tr><td>An artist</td><td>A customer</td></tr>
+      <tr><td>A genre</td><td>A product line, or a type of client</td></tr>
+      <tr><td>Lost loves</td><td>Customers who quietly stopped buying</td></tr>
+      <tr><td>The faithful and the flings</td><td>Loyal customers and one-off buyers</td></tr>
+      <tr><td>How much of a year was new</td><td>New customers against returning ones</td></tr>
+      <tr><td>A song I asked my phone about, then played for years</td><td>An enquiry that became a customer</td></tr>
+      <tr><td>Ask my music</td><td>Ask your sales, in plain words</td></tr>
+    </table>
+    <p style="margin-top:24px">You can try it on the sky itself: one switch reads the whole page as a business.</p>
+    <p><a class="go" href="/lab/graphics/music-sky-2/?biz=1">Read the sky as a business</a><a class="go quiet" href="https://pleko.es/en/?utm_source=music_sky&utm_medium=story">Get in touch</a></p>
+    <p>If you have a pile of data you have never really looked at, I would like to see it.</p>
+
+    <p class="fine">AI helped me write this page too. Every number comes from the data behind the sky.</p>
+  </div>
+</main>
+</body>
+</html>
