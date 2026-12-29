@@ -15,7 +15,7 @@ function cut(s,n){return s.length>n?s.slice(0,n-1).trim()+'…':s}
 function col(s){return s.c&&s.c[0]?'#'+s.c[0]:(GC[s.g]?'rgb('+GC[s.g]+')':'#BFE3D6')}
 function hrs(s,y){return s.y[y]||0}
 
-var biz=new URLSearchParams(location.search).get('biz')==='1',meta=null,stars=[],YR=[],open=null,tourAt=-1,cmpA=2014,cmpB=2024,jarAt=null;
+var biz=new URLSearchParams(location.search).get('biz')==='1',meta=null,stars=[],YR=[],open=null,tourAt=-1,cmpA=2014,cmpB=2024,yrUsed=false,jarAt=null;
 for(var y0=2008;y0<=2026;y0++)YR.push(''+y0);
 /* one word list, two readings */
 function t(m,b){return biz?b:m}
@@ -95,24 +95,24 @@ function width(box){return Math.max(300,Math.min(992,box.clientWidth))}
 function compare(box){
   var A=''+cmpA,B=''+cmpB;
   head(box,t('Compare','Compare'),'Two years, side by side.',
-    t('Pick any two years. A thread that crosses is an artist I played in both. A thread that fades out is one I had dropped. A thread that starts in the middle is one who was not there before.',
-      'Pick any two years. A thread that crosses is a customer who bought in both. A thread that fades out is one who had gone quiet. A thread that starts in the middle was not there before.'),
+    t('Tap a year to change it. A thread that crosses is an artist I played in both. A thread that fades out is one I had dropped. A thread that starts in the middle is one who was not there before.',
+      'Tap a year to change it. A thread that crosses is a customer who bought in both. A thread that fades out is one who had gone quiet. A thread that starts in the middle was not there before.'),
     t('this is last year against this year. Which customers stayed, which left without saying anything, and who is new.','these are artists, and the amounts are hours played.'));
-  var pk=el('div','alt-pick');
-  function sel(v,set,lab){var s=el('select');s.setAttribute('aria-label',lab);YR.forEach(function(y){var o=el('option',null,y);o.value=y;if(+y===v)o.selected=true;s.appendChild(o)});s.addEventListener('change',function(){set(+s.value);redraw()});return s}
-  pk.appendChild(sel(cmpA,function(v){cmpA=v},'First year'));pk.appendChild(el('span',null,'against'));pk.appendChild(sel(cmpB,function(v){cmpB=v},'Second year'));box.appendChild(pk);
-  if(A===B){box.appendChild(el('p','alt-sum','Pick two different years.'));return}
   var inA=stars.filter(function(s){return hrs(s,A)>=1}),inB=stars.filter(function(s){return hrs(s,B)>=1});
   var stay=inA.filter(function(s){return hrs(s,B)>=1}),gone=inA.filter(function(s){return hrs(s,B)<.2}),came=inB.filter(function(s){return hrs(s,A)<.2});
   box.appendChild(el('p','alt-sum',t('In '+A+', '+nf(inA.length)+' artists had an hour or more of my time. '+nf(stay.length)+' of them still did in '+B+'. '+nf(gone.length)+' had gone, and '+nf(came.length)+' were new or back.',
     'In '+A+', '+nf(inA.length)+' customers brought in real business. '+nf(stay.length)+' of them still did in '+B+'. '+nf(gone.length)+' had gone quiet, and '+nf(came.length)+' were new or back.')));
-  var w=width(box),ph=w<620,nS=ph?7:10,nO=ph?5:7,rowH=30,top=56,nameW=ph?Math.round(w*.36):290,xL=nameW,xR=w-nameW,mx=(xL+xR)/2,fs=ph?12:14,mc=ph?14:30;
+  var w=width(box),ph=w<620,nS=ph?7:10,nO=ph?5:7,rowH=30,top=4,nameW=ph?Math.round(w*.36):290,xL=nameW,xR=w-nameW,mx=(xL+xR)/2,fs=ph?12:14,mc=ph?14:30;
   var by=function(k){return function(a,b){return hrs(b,k)-hrs(a,k)}};
   var S=stay.slice().sort(function(a,b){return hrs(b,A)+hrs(b,B)-hrs(a,A)-hrs(a,B)}).slice(0,nS),G=gone.slice().sort(by(A)).slice(0,nO),C=came.slice().sort(by(B)).slice(0,nO);
   var left=S.concat(G).sort(by(A)),right=S.concat(C).sort(by(B)),rows=Math.max(left.length,right.length),H=top+rows*rowH+8;
   var g=sv('svg',{viewBox:'0 0 '+w+' '+H,width:w,height:H,'class':'alt-cmp',role:'img','aria-label':'Threads between '+A+' and '+B});
-  g.appendChild(sv('text',{x:xL-12,y:30,'text-anchor':'end','font-size':28,style:'font-family:var(--serif)'},A));
-  g.appendChild(sv('text',{x:xR+12,y:30,'font-size':28,style:'font-family:var(--serif)'},B));
+  /* the two years stand right above their own side and are the drop-downs (Alex, 29 Dec 2026). The arrow glows until one has been used. */
+  function drop(id,v,other,set,lab,css){var d=el('label','alt-yr'+(yrUsed?'':' new')),s=el('select');d.id=id;d.setAttribute('style',css);s.setAttribute('aria-label',lab);
+    YR.forEach(function(y){var o=el('option',null,y);o.value=y;o.selected=+y===v;o.disabled=+y===other;s.appendChild(o)});
+    s.addEventListener('change',function(){yrUsed=true;set(+s.value);redraw();var n=document.querySelector('#'+id+' select');if(n)n.focus({preventScroll:true})});
+    var a=sv('svg',{viewBox:'0 0 24 24','aria-hidden':'true'});a.appendChild(sv('path',{d:'M7 10l5 5 5-5'}));d.appendChild(s);d.appendChild(a);return d}
+  var ys=el('div','alt-yrs');ys.appendChild(drop('alt-ya',cmpA,cmpB,function(v){cmpA=v},'First year, on the left','right:'+(w-xL)+'px'));ys.appendChild(drop('alt-yb',cmpB,cmpA,function(v){cmpB=v},'Second year, on the right','left:'+xR+'px'));box.appendChild(ys);
   function wd(h){return Math.max(1.5,Math.min(12,Math.sqrt(h)*1.2))}
   function yy(i){return top+i*rowH+rowH/2}
   function name(s,x,yv,end,k){var tx=sv('text',{x:x,y:yv+fs*.35,'font-size':fs,'text-anchor':end?'end':'start'});
