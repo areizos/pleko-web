@@ -103,6 +103,6 @@ function scaleMo(){var R=0,t=0;for(var m=0;m<D.mk.length;m++){var h=hill(m);R=Ma
 addEventListener('resize',function(){if(on)size2()});
 return {el:box,
   load:function(d){D=d;sl.max=d.mk.length-1;cx.font=F+100+FF;wid=d.n.map(function(n){return cx.measureText(n).width/100});var c=0,j=0;cnt=d.mk.map(function(_,m){while(j<d.f.length&&d.f[j]<=m){j++;c++}return c})},
-  show:function(k){box.style.display='';kind=k;MS=k==='mt'?300:420;months={};on=true;tell(null);size2();start()},
+  show:function(k){box.style.display='';kind=k;MS=k==='mt'?190:270;months={};on=true;tell(null);size2();start()},
   hide:function(){box.style.display='none';on=false;playing=false}};
 };
