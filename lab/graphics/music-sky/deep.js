@@ -3,11 +3,11 @@
 window.MusicDeep=function(A){
 'use strict';
 var el=A.el,stars=A.stars,D=null,NS='http://www.w3.org/2000/svg',PAPER='#F6F1E7',MINT='#BFE3D6',ML=['January','February','March','April','May','June','July','August','September','October','November','December'];
-var still=matchMedia('(prefers-reduced-motion: reduce)').matches,root=el('div','mt vw'),bar=el('div','tl-row'),wrap=el('div','vw-in dp-in'),tbl=el('div','tl-tbl'),leg=el('div','tl-row vw-leg');
-root.appendChild(bar);root.appendChild(wrap);root.appendChild(tbl);root.appendChild(leg);tbl.hidden=true;tbl.tabIndex=0;
+var still=matchMedia('(prefers-reduced-motion: reduce)').matches,root=el('div','mt vw'),bar=el('div','tl-row'),wrap=el('div','vw-in dp-in'),leg=el('div','tl-row vw-leg');
+root.appendChild(bar);root.appendChild(wrap);root.appendChild(leg);
 var css=el('style',null,'.dp-in{overflow:hidden;display:flex;align-items:center;justify-content:center}.dp-in canvas{touch-action:none}.dp-b{display:flex;perspective:2400px;filter:drop-shadow(0 12px 16px rgba(0,40,40,.45))}.dp-b svg{display:block;overflow:hidden;border-radius:16px}.dp-b.two svg:first-child{border-radius:16px 0 0 16px}.dp-b.two svg:last-child{border-radius:0 16px 16px 0}.dp-s{cursor:pointer;outline:none}.dp-s .dp-h{fill:transparent}.dp-s:hover .dp-h,.dp-s:focus-visible .dp-h{fill:rgba(0,101,101,.09)}.dp-s:focus-visible .dp-h{stroke:#12302f;stroke-width:3;stroke-dasharray:6 6}.dp-p{font-size:14px;color:#BFE3D6;margin:0 4px}#card .dp-c{margin-top:16px}.dp-g{display:block;width:100%;margin:12px 0 4px}'+
  '@media (prefers-reduced-motion:no-preference){.dp-k{animation:dpk .4s cubic-bezier(.3,1.3,.5,1) backwards;transform-box:fill-box;transform-origin:center}@keyframes dpk{from{opacity:0;transform:scale(1.5)}}.dp-n{animation:dpn .4s ease-out;transform-origin:left center}.dp-v{animation:dpv .4s ease-out;transform-origin:right center}@keyframes dpn{from{transform:rotateY(-80deg);opacity:.4}}@keyframes dpv{from{transform:rotateY(80deg);opacity:.4}}}');document.head.appendChild(css);
-var on=false,view='',table=false,page=0,two=true,W=0,H=0;
+var on=false,view='',page=0,two=true,W=0,H=0;
 function num(v){return Math.round(v).toLocaleString('en-GB')}
 function hrs(v){return num(v)+(Math.round(v)===1?' hour':' hours')}
 function mon(i,s){var k=D.mk[i],m=ML[+k.slice(5)-1];return (s?m.slice(0,3):m)+' '+k.slice(0,4)}
@@ -58,16 +58,16 @@ function book(dir,quick){wrap.textContent='';var p=wrap.getBoundingClientRect();
   (two?[P[page*2],P[page*2+1]]:[P[page]]).forEach(function(q,i){var s=paper(q,two?i?'r':'l':'o',quick,w,h);if(dir&&!still&&(!two||(dir>0?i===1:i===0)))s.setAttribute('class',dir>0?'dp-n':'dp-v');b.appendChild(s)});wrap.appendChild(b);controls(n)}
 function turn(d){var o=page,n=two?Math.ceil(pages().length/2):pages().length;page=Math.max(0,Math.min(n-1,page+d));if(page!==o){A.closeCard();book(d)}}
 var tx=null;wrap.addEventListener('pointerdown',function(e){tx=[e.clientX,e.clientY]});wrap.addEventListener('pointerup',function(e){if(view==='passport'&&tx&&e.pointerType==='touch'){var dx=e.clientX-tx[0];if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(e.clientY-tx[1])*1.5)turn(dx<0?1:-1)}tx=null});
-root.addEventListener('keydown',function(e){if(view!=='passport'||table)return;var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();e.stopPropagation();turn(d);var f=wrap.querySelector('.dp-s');if(f)f.focus({preventScroll:true})}});
+root.addEventListener('keydown',function(e){if(view!=='passport')return;var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();e.stopPropagation();turn(d);var f=wrap.querySelector('.dp-s');if(f)f.focus({preventScroll:true})}});
 /* ---------- the waves ---------- */
-var cv=el('canvas'),cx=cv.getContext('2d'),tip=el('div','tl-tip'),DPR=1,cam=null,full=null,fly=null,raf=0,solo=null,hov=null,V=[],t0=0;cv.tabIndex=0;cv.setAttribute('role','img');cv.setAttribute('aria-label','Hills over the years, one per sound. Use the arrow keys to move between sounds and Enter to open one, or press As a table.');tip.setAttribute('aria-live','polite');
+var cv=el('canvas'),cx=cv.getContext('2d'),tip=el('div','tl-tip'),DPR=1,cam=null,full=null,fly=null,raf=0,solo=null,hov=null,V=[],t0=0;cv.tabIndex=0;cv.setAttribute('role','img');cv.setAttribute('aria-label','Hills over the years, one per sound. Use the arrow keys to move between sounds and Enter to open one.');tip.setAttribute('aria-live','polite');
 function smooth(L,r){return L.map(function(_,i){var s=0,w=0;for(var j=-Math.ceil(3*r);j<=3*r;j++)if(L[i+j]!=null){var g=Math.exp(-j*j/2/r/r);s+=L[i+j]*g;w+=g}return s/w})}
 var cache={};function curves(){var f=(cam.b-cam.a)/(full.b-full.a),r=Math.round((.55+.95*Math.sqrt(f))*10)/10;if(!cache[r])cache[r]=D.s.map(function(s){return smooth(s.m,r)});return cache[r]}
 function shown(k){return solo==null?D.s[k].w||hov===k:solo===k}
 function X(i){return 12+(i-cam.a)/(cam.b-cam.a)*(W-24)}
 function tangents(v){var n=v.length,t=[0],i,a,b;for(i=1;i<n-1;i++){a=v[i]-v[i-1];b=v[i+1]-v[i];t[i]=a*b<=0?0:2*a*b/(a+b)}t[n-1]=0;return t}
 function at(v,x){var i=Math.max(0,Math.min(v.length-2,Math.floor(x))),f=Math.max(0,Math.min(1,x-i));return v[i]+(v[i+1]-v[i])*f*f*(3-2*f)}
-function draw(now){raf=0;if(!on||view!=='waves'||table||!W)return;now=now||performance.now();var more=false,u;cx.setTransform(DPR,0,0,DPR,0,0);cx.clearRect(0,0,W,H);
+function draw(now){raf=0;if(!on||view!=='waves'||!W)return;now=now||performance.now();var more=false,u;cx.setTransform(DPR,0,0,DPR,0,0);cx.clearRect(0,0,W,H);
   if(fly){u=still?1:Math.min(1,(now-fly.t)/400);var e=1-Math.pow(1-u,3);cam={a:fly.a.a+(fly.b.a-fly.a.a)*e,b:fly.a.b+(fly.b.b-fly.a.b)*e};if(u<1)more=true;else fly=null}
   var g=still?1:Math.min(1,(now-t0)/1200),ph=W<620,C=curves(),top=ph?70:86,base=H-28,mx=0;if(g<1)more=true;
   V=D.s.map(function(s,k){var v=C[k],m=0,i,a=Math.max(0,Math.ceil(cam.a)),b=Math.min(v.length-1,Math.floor(cam.b)),pi=a;for(i=a;i<=b;i++)if(v[i]>m){m=v[i];pi=i}return {k:k,s:s,v:v,m:m,pi:pi,a:a,b:b}}).filter(function(o){return shown(o.k)});V.forEach(function(o){mx=Math.max(mx,o.m)});mx=Math.max(mx,20);V.sort(function(a,b){return b.m-a.m});V.mx=mx;V.top=top;V.base=base;
@@ -102,17 +102,15 @@ cv.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='
 function size(){var p=wrap.getBoundingClientRect();if(!p.width)return;W=p.width;H=Math.max(p.height,300);cv.style.height=H+'px';DPR=Math.min(2,devicePixelRatio||1);cv.width=W*DPR;cv.height=H*DPR;go()}
 /* ---------- shared ---------- */
 function controls(n){bar.textContent='';leg.textContent='';
-  if(view==='passport'&&!table){var a=pill('‹ Back',null,function(){turn(-1)}),b=pill('Turn the page ›',null,function(){turn(1)});a.disabled=page===0;b.disabled=page===n-1;bar.appendChild(a);bar.appendChild(b);bar.appendChild(el('span','dp-p',(page+1)+' of '+n))}
-  if(view==='waves'&&!table){bar.appendChild(pill('+',null,function(){zoom(1.8,W/2,true)},'Zoom in'));bar.appendChild(pill('−',null,function(){zoom(1/1.8,W/2,true)},'Zoom out'));bar.appendChild(pill('All the years',null,function(){fly={a:cam,b:{a:full.a,b:full.b},t:performance.now()};go()}));
-    leg.appendChild(pill('All together',solo==null,function(){solo=null;hov=null;A.closeCard();controls();go()}));D.s.forEach(function(s,k){var b=pill(s.n,solo===k,function(){solo=solo===k?null:k;hov=null;show();A.closeCard();controls();go()}),i=el('i');i.style.cssText='display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:#'+s.c;b.insertBefore(i,b.firstChild);leg.appendChild(b)})}
-  bar.appendChild(pill('As a table',table,function(){table=!table;A.closeCard();shape()}))}
-function shape(){wrap.style.display=table?'none':'';tbl.hidden=!table;if(!table){if(view==='passport')book(0);else{wrap.textContent='';wrap.appendChild(cv);wrap.appendChild(tip);controls();size()}return}
-  controls();tbl.textContent='';var T=el('table'),h=el('tr');['Sound','It started','Hours in half a year','Mostly'].forEach(function(t){h.appendChild(el('th',null,t))});T.appendChild(h);D.st.concat(D.fl).forEach(function(r){var tr=el('tr'),td=el('td'),q=el('button','tl-name',title(r));q.addEventListener('click',function(){stampCard(r)});td.appendChild(q);tr.appendChild(td);[mon(r.d)+(r.re?' (back again)':''),num(r.h),lead(r)||'A fling'].forEach(function(v){tr.appendChild(el('td',null,v))});T.appendChild(tr)});tbl.appendChild(T)}
-function resized(){if(!on||table)return;var p=wrap.getBoundingClientRect();if(!p.width||Math.abs(p.width-W)<=1&&Math.abs(Math.max(p.height,300)-H)<=1)return;if(view==='passport')book(0,true);else size()}
+  if(view==='passport'){var a=pill('‹ Back',null,function(){turn(-1)}),b=pill('Turn the page ›',null,function(){turn(1)});a.disabled=page===0;b.disabled=page===n-1;bar.appendChild(a);bar.appendChild(b);bar.appendChild(el('span','dp-p',(page+1)+' of '+n))}
+  if(view==='waves'){bar.appendChild(pill('+',null,function(){zoom(1.8,W/2,true)},'Zoom in'));bar.appendChild(pill('−',null,function(){zoom(1/1.8,W/2,true)},'Zoom out'));bar.appendChild(pill('All the years',null,function(){fly={a:cam,b:{a:full.a,b:full.b},t:performance.now()};go()}));
+    leg.appendChild(pill('All together',solo==null,function(){solo=null;hov=null;A.closeCard();controls();go()}));D.s.forEach(function(s,k){var b=pill(s.n,solo===k,function(){solo=solo===k?null:k;hov=null;show();A.closeCard();controls();go()}),i=el('i');i.style.cssText='display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:#'+s.c;b.insertBefore(i,b.firstChild);leg.appendChild(b)})}}
+function shape(){if(view==='passport')book(0);else{wrap.textContent='';wrap.appendChild(cv);wrap.appendChild(tip);controls();size()}}
+function resized(){if(!on)return;var p=wrap.getBoundingClientRect();if(!p.width||Math.abs(p.width-W)<=1&&Math.abs(Math.max(p.height,300)-H)<=1)return;if(view==='passport')book(0,true);else size()}
 addEventListener('resize',resized);if(window.ResizeObserver)new ResizeObserver(resized).observe(wrap);
 return {el:root,load:function(d){D=d;full={a:0,b:d.mk.length-1};cam={a:0,b:full.b}},
  text:function(v){return !D?'':v==='waves'?'Each hill is one sound, and the peak is when I could not get enough of it. Tap a hill to see who caused it.':'A stamp for every sound I fell for, dated when it started. The hours are for the half year I had it worst. Tap a stamp to see who caused it.'},
  foot:function(v){return v==='waves'?'Hours per month, smoothed a little so the hills are easy to follow. An artist can belong to more than one hill.':'Back: a sound I had loved before. Fling: an artist I played almost only in one half year.'},
- show:function(v){on=true;root.style.display='';var nw=v!==view;view=v;hov=null;tip.style.display='none';if(nw){table=false;page=0;W=0;if(v==='waves'){cam={a:0,b:full.b};fly=null;t0=performance.now()}}shape()},
+ show:function(v){on=true;root.style.display='';var nw=v!==view;view=v;hov=null;tip.style.display='none';if(nw){page=0;W=0;if(v==='waves'){cam={a:0,b:full.b};fly=null;t0=performance.now()}}shape()},
  hide:function(){if(on&&view==='waves'&&A.leaving())solo=null;on=false;root.style.display='none';tip.style.display='none'}};
 };

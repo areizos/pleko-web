@@ -13,9 +13,13 @@ a.pill{display:inline-flex;align-items:center;text-decoration:none}
 .alt-strip button{height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--teal);background:transparent;color:var(--teal);font:inherit;font-size:14px;cursor:pointer;transition:background var(--quick),color var(--quick)}
 .alt-strip button:hover{background:var(--teal);color:var(--paper)}
 @media (max-width:760px){.alt-strip{left:12px;right:76px;bottom:72px;transform:none;max-width:none;z-index:8;border-radius:12px;padding:8px 12px;gap:8px;justify-content:flex-start;font-size:12px}}
-/* phones (light version): the new buttons first, the older ones behind More */
-.lite .acts.less .pill:is(#alt-b3,#alt-bbiz,#alt-bcmp,#alt-bfaith,#alt-bnew){display:inline-block!important}
-.lite .acts.less .pill:is(#btapes,#btl,#bmatch,#btour,#alt-story){display:none!important}
+/* the first sky now keeps its own views behind one toggle: only this page's buttons stay at the top */
+.nu .head .acts{display:flex!important}
+.nu .head .acts.acts.acts>:not([id^="alt-"]):not(#z){display:none!important}
+.nu .head .acts.acts.acts>[id^="alt-"]{display:inline-flex!important;align-items:center}
+.tl-on .alt-strip{display:none}
+.nu .alt-strip{bottom:calc(136px + var(--bar))}
+.biz.nu .hint{display:none}
 
 /* a full-screen sheet for one view */
 .alt-sheet{position:fixed;inset:0;z-index:60;background:rgb(0,82,82);color:var(--paper);overflow:auto;opacity:0;transition:opacity var(--enter);-webkit-overflow-scrolling:touch}
@@ -60,10 +64,13 @@ a.pill{display:inline-flex;align-items:center;text-decoration:none}
 .alt-key i{width:10px;height:10px;border-radius:50%;display:inline-block}
 
 /* the translation table */
-.alt-table{border-collapse:collapse;width:100%;max-width:680px;font-size:16px;margin:8px 0 0}
-.alt-table th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mint);font-weight:600;text-align:left;padding:8px 16px 8px 0}
-.alt-table td{padding:12px 16px 12px 0;border-top:1px solid rgba(246,241,231,.2);vertical-align:top}
-.alt-table td:last-child{font-family:var(--serif);font-size:18px}
+.alt-swap{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:16px;max-width:760px}
+.alt-swap li{display:grid;grid-template-columns:minmax(0,1fr) 96px minmax(0,1fr);align-items:center;gap:12px}
+.alt-swap .a{justify-self:end;text-align:right;font-family:var(--serif);font-size:18px;line-height:1.25}
+.alt-swap .b{justify-self:start;background:var(--paper);color:var(--ink);border-radius:12px;padding:8px 16px;font-size:16px;line-height:1.25}
+.alt-swap i{height:2px;background:linear-gradient(90deg,var(--mint),var(--paper));position:relative}
+.alt-swap i:before{content:"";position:absolute;left:-4px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--mint)}
+@media (max-width:760px){.alt-swap li{grid-template-columns:minmax(0,1fr) 32px minmax(0,1fr);gap:8px}.alt-swap .a{font-size:16px}.alt-swap .b{padding:8px 12px;font-size:14px}}
 .alt-go{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:999px;background:var(--paper);color:var(--ink);text-decoration:none;font-size:16px;margin:24px 0 0}
 
 /* three things I learned */

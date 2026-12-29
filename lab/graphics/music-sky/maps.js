@@ -4,9 +4,9 @@ window.MusicMaps=function(A){
 'use strict';
 var el=A.el,stars=A.stars,D=null,TAU=Math.PI*2,PAPER='#F6F1E7',MINT='#BFE3D6',HONEY='#F3DFAC';
 var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var root=el('div','mt vw'),bar=el('div','tl-row'),wrap=el('div','vw-in'),cv=el('canvas'),tip=el('div','tl-tip'),leg=el('div','tl-row vw-leg mp-leg'),tbl=el('div','tl-tbl'),cx=cv.getContext('2d');
-cv.tabIndex=0;cv.setAttribute('role','img');tip.setAttribute('aria-live','polite');tbl.hidden=true;tbl.tabIndex=0;wrap.appendChild(cv);wrap.appendChild(tip);root.appendChild(bar);root.appendChild(wrap);root.appendChild(tbl);root.appendChild(leg);
-var W=0,H=0,DPR=1,view='',on=false,raf=0,cam={x:0,y:0,k:1},home={x:0,y:0,k:1},fly=null,hov=null,items=[],table=false,mode={mood:'speed',map:'from'},S=[],t0=0,C={},R=[],paths=null;
+var root=el('div','mt vw'),bar=el('div','tl-row'),wrap=el('div','vw-in'),cv=el('canvas'),tip=el('div','tl-tip'),leg=el('div','tl-row vw-leg mp-leg'),cx=cv.getContext('2d');
+cv.tabIndex=0;cv.setAttribute('role','img');tip.setAttribute('aria-live','polite');wrap.appendChild(cv);wrap.appendChild(tip);root.appendChild(bar);root.appendChild(wrap);root.appendChild(leg);
+var W=0,H=0,DPR=1,view='',on=false,raf=0,cam={x:0,y:0,k:1},home={x:0,y:0,k:1},fly=null,hov=null,items=[],mode={mood:'speed',map:'from'},S=[],t0=0,C={},R=[],paths=null;
 function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
 function mix(a,b,t){return a.map(function(v,i){return Math.round(v+(b[i]-v)*t)})}
 var CO=[255,138,76],MI=[243,223,172],AC=[143,211,240];
@@ -66,7 +66,7 @@ function people(b,t,L,note){if(!L.length)return;b.appendChild(el('h3',null,t));v
 function country(c){hov=null;tip.style.display='none';A.openCard(function(b){b.appendChild(el('p','g','On the map'));b.appendChild(el('h2',null,c.n));var nu=el('div','nums');[[Math.round(c.from).toLocaleString('en-GB'),'hours by artists from here'],[String(c.F.length),c.F.length===1?'artist':'artists']].forEach(function(q){var d=el('div');d.appendChild(el('b',null,q[0]));d.appendChild(document.createTextNode(q[1]));nu.appendChild(d)});b.appendChild(nu);
   var idx=function(s){return D.p[stars.indexOf(s)]};people(b,'From here',c.F);people(b,'Moved here',c.B.filter(function(s){return idx(s)[0]!==c.k}),function(s){return 'from '+C[idx(s)[0]].n});people(b,'Left for somewhere else',c.F.filter(function(s){return idx(s)[1]!==c.k}),function(s){return 'to '+C[idx(s)[1]].n})})}
 /* ---------- shared ---------- */
-function draw(now){raf=0;if(!on||!W||table)return;now=now||performance.now();cx.setTransform(DPR,0,0,DPR,0,0);cx.clearRect(0,0,W,H);var more=false;
+function draw(now){raf=0;if(!on||!W)return;now=now||performance.now();cx.setTransform(DPR,0,0,DPR,0,0);cx.clearRect(0,0,W,H);var more=false;
   if(fly){var t=still?1:Math.min(1,(now-fly.t)/700),u=ease(t);cam.k=fly.a.k*Math.pow(fly.b.k/fly.a.k,u);var w=fly.a.k===fly.b.k?u:(1/fly.a.k-1/cam.k)/(1/fly.a.k-1/fly.b.k);cam.x=fly.a.x+(fly.b.x-fly.a.x)*w;cam.y=fly.a.y+(fly.b.y-fly.a.y)*w;if(t<1)more=true;else fly=null}
   if(view==='map'?drawMap(now):drawMood(now))more=true;if(more)go()}
 function go(){if(!raf&&on)raf=requestAnimationFrame(draw)}
@@ -76,13 +76,11 @@ function clamp(){var a=home.k,w=view==='map'?500:(W-60)/2,cxx=view==='map'?home.
 function zoom(f,x,y){fly=null;var g=view==='map'?[W/2,H/2]:[pad().l+(W-pad().l-pad().r)/2,pad().t+(H-pad().t-pad().b)/2],k=Math.max(home.k*.8,Math.min(home.k*(view==='map'?24:10),cam.k*f));cam.x+=(x-g[0])*(1/cam.k-1/k);cam.y+=(y-g[1])*(1/cam.k-1/k);cam.k=k;clamp();go()}
 function pill(t,p,f,l){var b=el('button','pill',t);b.type='button';if(p!=null)b.setAttribute('aria-pressed',p?'true':'false');if(l)b.setAttribute('aria-label',l);b.addEventListener('click',f);return b}
 function controls(){bar.textContent='';leg.textContent='';
-  if(view==='mood'&&!table)[['speed','Speed and mood'],['sound','Acoustic to electronic'],['sky','Back as on the sky']].forEach(function(k){bar.appendChild(pill(k[1],mode.mood===k[0],function(){goMode(k[0])}))});
-  if(view==='map'&&!table){[['from','Where they are from'],['based','Where they are based']].forEach(function(k){bar.appendChild(pill(k[1],mode.map===k[0],function(){flip(k[0])}))});bar.appendChild(pill('Europe close up',null,function(){flyTo(frame(EU))}))}
-  if(!table){bar.appendChild(pill('+',null,function(){flyTo({x:cam.x,y:cam.y,k:Math.min(home.k*24,cam.k*1.8)})},'Zoom in'));bar.appendChild(pill('−',null,function(){var k=Math.max(home.k,cam.k/1.8);flyTo(k===home.k?{x:home.x,y:home.y,k:k}:{x:cam.x,y:cam.y,k:k})},'Zoom out'));bar.appendChild(pill(view==='map'?'Whole map':'All of it',null,function(){flyTo({x:home.x,y:home.y,k:home.k})}))}
-  bar.appendChild(pill('As a table',table,function(){table=!table;A.closeCard();controls();shape()}));
-  if(view==='mood'&&!table&&mode.mood!=='sky')[[AC,'Acoustic'],[MI,'A bit of both'],[CO,'Electronic']].forEach(function(k){var s=el('span','mp-k'),i=el('i');i.style.background='rgb('+k[0]+')';s.appendChild(i);s.appendChild(document.createTextNode(k[1]));leg.appendChild(s)})}
-function shape(){wrap.style.display=table?'none':'';tbl.hidden=!table;if(!table){size();return}tbl.textContent='';var T=el('table'),h=el('tr'),rows=view==='mood'?S.map(function(s){return [s.s,Math.round(s.b)+' a minute',words(s)[2],words(s)[3]]}):Object.keys(D.p).map(function(i){return [stars[i],C[D.p[i][0]].n,C[D.p[i][1]].n]}).sort(function(a,b){return b[0].h-a[0].h});
-  (view==='mood'?['Artist','Beats','Sound','Mood']:['Artist','From','Based']).forEach(function(t){h.appendChild(el('th',null,t))});T.appendChild(h);rows.forEach(function(r){var tr=el('tr'),td=el('td'),q=el('button','tl-name',r[0].n);q.addEventListener('click',function(){A.one(r[0])});td.appendChild(q);tr.appendChild(td);r.slice(1).forEach(function(v){tr.appendChild(el('td',null,v))});T.appendChild(tr)});tbl.appendChild(T)}
+  if(view==='mood')[['speed','Speed and mood'],['sound','Acoustic to electronic'],['sky','Back as on the sky']].forEach(function(k){bar.appendChild(pill(k[1],mode.mood===k[0],function(){goMode(k[0])}))});
+  if(view==='map'){[['from','Where they are from'],['based','Where they are based']].forEach(function(k){bar.appendChild(pill(k[1],mode.map===k[0],function(){flip(k[0])}))});bar.appendChild(pill('Europe close up',null,function(){flyTo(frame(EU))}))}
+  {bar.appendChild(pill('+',null,function(){flyTo({x:cam.x,y:cam.y,k:Math.min(home.k*24,cam.k*1.8)})},'Zoom in'));bar.appendChild(pill('−',null,function(){var k=Math.max(home.k,cam.k/1.8);flyTo(k===home.k?{x:home.x,y:home.y,k:k}:{x:cam.x,y:cam.y,k:k})},'Zoom out'));bar.appendChild(pill(view==='map'?'Whole map':'All of it',null,function(){flyTo({x:home.x,y:home.y,k:home.k})}))}
+  if(view==='mood'&&mode.mood!=='sky')[[AC,'Acoustic'],[MI,'A bit of both'],[CO,'Electronic']].forEach(function(k){var s=el('span','mp-k'),i=el('i');i.style.background='rgb('+k[0]+')';s.appendChild(i);s.appendChild(document.createTextNode(k[1]));leg.appendChild(s)})}
+function shape(){size()}
 function words(o){if(o.s)return [o.s.n,'About '+Math.round(o.b)+' beats a minute',o.ac>=60?'Mostly acoustic':o.ac>=30?'A bit of both':'Mostly electronic',o.vr<1/3?'On the sad side':o.vr<2/3?'In between':'On the happy side',hrs(o.h)];
   if(o.L)return [o.a.n+' to '+o.b.n,o.L.slice(0,4).map(function(s){return s.n}).join(', ')+(o.L.length>4?' and '+(o.L.length-4)+' more':'')];
   return [o.n,hrs(o.from)+' by artists from here',hrs(o.based)+' by artists based here',o.F.length?'Mostly '+o.F.slice(0,3).map(function(s){return s.n}).join(', '):'']}
@@ -103,13 +101,13 @@ var gs=1;cv.addEventListener('gesturestart',function(e){e.preventDefault();gs=1}
 cv.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'||e.key==='ArrowDown'?1:e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:0;
   if(d){e.preventDefault();e.stopPropagation();var L=view==='map'?items:S;hov=L[((L.indexOf(hov)<0&&d<0?0:L.indexOf(hov))+d+L.length)%L.length];show(hov,hov.X,hov.Y);go()}
   else if(e.key==='Enter'&&hov)press(hov,hov.X,hov.Y);else if(e.key==='+'||e.key==='=')zoom(1.5,W/2,H/2);else if(e.key==='-')zoom(1/1.5,W/2,H/2)});
-addEventListener('resize',function(){if(on&&!table){W=0;size()}});
-if(window.ResizeObserver)new ResizeObserver(function(){if(!on||table)return;var p=wrap.getBoundingClientRect();if(p.width&&(Math.abs(p.width-W)>1||Math.abs(Math.max(p.height,300)-H)>1))size()}).observe(wrap);
+addEventListener('resize',function(){if(on){W=0;size()}});
+if(window.ResizeObserver)new ResizeObserver(function(){if(!on)return;var p=wrap.getBoundingClientRect();if(p.width&&(Math.abs(p.width-W)>1||Math.abs(Math.max(p.height,300)-H)>1))size()}).observe(wrap);
 return {el:root,load:function(d){D=d;makeStars();var r=ranks(S,function(s){return s.va});S.forEach(function(s){s.vr=r[s.i]});makeMap()},
  text:function(v){if(!D)return '';if(v==='map'){var L=Object.keys(C).map(function(k){return C[k]}),m=mode.map;L.sort(function(a,b){return b[m]-a[m]});return (m==='from'?'Bigger circle: more hours by artists from that country. ':'Now sized by where artists built their career. ')+'In front: '+the(L[0])+' with '+Math.round(L[0][m]/D.tot*100)+'%, then '+the(L[1])+' with '+Math.round(L[1][m]/D.tot*100)+'%. The lines are artists who moved. Tap a country to see who.'}
   return mode.mood==='sky'?'This is how the stars sit on the sky, by genre. Pick another order and watch them fly.':mode.mood==='speed'?'The same stars in a new order. Slow songs on the left, fast ones on the right. Sad at the bottom, happy at the top.':'The same stars again. Guitars and pianos on the left, machines on the right. Sad at the bottom, happy at the top.'},
  foot:function(v){return v==='map'?'From: where the artist was born or grew up, or where the band started. Based: where they built their career. '+Object.keys(D.p).length+' artists.':S.length+' artists. Everybody is spread out evenly, so the order is right but the gaps are not. Speed, mood and sound are measured by software from the songs I play most.'},
- show:function(v){on=true;root.style.display='';var nw=v!==view;view=v;hov=null;tip.style.display='none';fly=null;if(nw){table=false;W=0;mode[v]=v==='map'?'from':'speed'}cv.style.touchAction='none';cv.setAttribute('aria-label',v==='map'?'Map of the countries my artists are from. Use the arrow keys to move between countries and Enter to open one, or press As a table.':'My artists ordered by speed, mood and sound. Use the arrow keys to move between artists and Enter to open one, or press As a table.');controls();shape();
+ show:function(v){on=true;root.style.display='';var nw=v!==view;view=v;hov=null;tip.style.display='none';fly=null;if(nw){W=0;mode[v]=v==='map'?'from':'speed'}cv.style.touchAction='none';cv.setAttribute('aria-label',v==='map'?'Map of the countries my artists are from. Use the arrow keys to move between countries and Enter to open one.':'My artists ordered by speed, mood and sound. Use the arrow keys to move between artists and Enter to open one.');controls();shape();
    if(nw&&v==='mood'){S.forEach(function(s){s.p=s.to.sky.slice();s.from=s.p;s.cc=s.sc;s.c0=s.sc});t0=performance.now()+(still?-1e6:700);go()}if(nw&&v==='map'){for(var k in C)C[k].V0=0;t0=performance.now();go()}},
  hide:function(){on=false;root.style.display='none';tip.style.display='none'}};
 };
