@@ -35,7 +35,7 @@ function link(href,text,cls){var a=el('a',cls,text);a.href=href;a.target='_blank
 /* The way in (Alex, 29 Dec 2026: "I don't want like 20 different toggles", no planets, no places): one toggle, Artists, Years, Genres. Everything else is offered a few at a time, once you touch something.
    Years = the river: the same stars, each in the year it was played most (river.json, made by way.py). */
 var lay='sky',layP=1,layR=1,layA=null,GA=[],LG={},BX=0,BY=0,RV=null,nuFrom='sky',nuSeen={},nuUsed=false,nuBox=null,nuH=null,nuYear='';
-function river(cb){if(RV){cb();return}fetch('river.json?v=4').then(function(r){return r.json()}).then(function(d){RV={g:[],m:{},r:d.r};d.y.forEach(function(q){var g={k:q[0],name:q[1],x:q[2],y:q[3],lr:q[4],z:0};GC[q[0]]=GC[q[5]];RV.g.push(g);RV.m[g.k]=g});
+function river(cb){if(RV){cb();return}fetch('river.json?v=5').then(function(r){return r.json()}).then(function(d){RV={g:[],m:{},r:d.r};d.y.forEach(function(q){var g={k:q[0],name:q[1],x:q[2],y:q[3],lr:q[4],z:0};GC[q[0]]=GC[q[5]];RV.g.push(g);RV.m[g.k]=g});
   stars.forEach(function(s){var q=d.s[s.n]||[0,0,'2008'];s.hx=s.x;s.hy=s.yy;s.hz=s.z;s.rx=q[0];s.ry=q[1];s.yk=q[2]});cb()}).catch(function(){$('hint').textContent='The years did not load. Try again in a moment.';$('hint').classList.remove('off')})}
 function setLay(v,then){endGrow();stop();if(v===lay){if(then)then();return}river(function(){
   var up=v==='river';closeCard();nuYear='';lay=v;GA=up?RV.g:meta.gal;LG=up?RV.m:gal;specks=null;bk=[];shot=null;hover=null;hoverG=null;
@@ -271,6 +271,34 @@ function sparkle(h,c,now){
   cx.globalAlpha=1}
 /* the name of an artist, for a blink, next to its shooting star */
 function flash(n,x,y,al){if(al<=0)return;cx.globalAlpha=Math.min(1,al);cx.font='500 16px "Literata",Georgia,serif';cx.textAlign='center';cx.textBaseline='middle';cx.lineJoin='round';cx.lineWidth=3;cx.strokeStyle='rgba('+BGC+',.8)';cx.strokeText(n,x,y-16);cx.fillStyle='#FFFDF4';cx.fillText(n,x,y-16);cx.globalAlpha=1;cx.lineWidth=1}
+/* TRY-OUT, only with ?hints=1 (Alex, 29 Dec 2026): on the turning sky one small card at a time says what you can do, with a thin arrow to a real star, genre or button. Any touch sends it away; it comes back after ten quiet seconds. */
+var HINT=/[?&]hints=1/.test(location.search),wh=null;
+function whisper(now){
+  if(!wh){if(!d3)return;var b=el('div','whi'),g=document.createElementNS('http://www.w3.org/2000/svg','svg');g.setAttribute('class','whi-s');g.setAttribute('aria-hidden','true');g.innerHTML='<path class="whi-l" pathLength="1"/><path class="whi-h"/>';document.body.appendChild(g);document.body.appendChild(b);$('hint').classList.add('off');wh={b:b,g:g,i:0,t:now+1500,on:false,lt:lastTouch}}
+  var ok=d3&&now-lastTouch>(wh.touched?10000:4000)&&!fly&&!grow&&!yrs&&!year&&!film&&ti<0&&lay==='sky'&&!gp&&!lost&&!night&&!sel&&!$('card').classList.contains('on');
+  if(lastTouch!==wh.lt){wh.lt=lastTouch;wh.touched=true}
+  if(!ok){if(wh.on)whOff(now,0);return}
+  if(!wh.on){if(now<wh.t)return;
+    for(var n=0;n<6;n++){var w=whPick(wh.i++%6);if(w)break}if(!w)return;
+    wh.w=w;var p=w.at();if(!p){wh.t=now+300;return}wh.b.textContent=w.say;wh.on=true;wh.t0=now;
+    var bw=wh.b.offsetWidth,bh=wh.b.offsetHeight,side=w.side||(p[0]<W/2?-1:1);
+    wh.x=Math.max(24,Math.min(W-24-bw,w.dy?p[0]+side*130-(side<0?bw:0):side<0?whEdge(-1)-40-bw:whEdge(1)+40));wh.y=w.dy?p[1]+w.dy-(w.dy<0?bh:0):Math.max(210,Math.min(H-190-bh,p[1]-90-bh/2));wh.bw=bw;wh.bh=bh;
+    wh.b.style.left=wh.x+'px';wh.b.style.top=wh.y+'px';wh.b.classList.add('on');wh.g.setAttribute('class','whi-s on'+(w.bare?' bare':''))}
+  if(now-wh.t0>5600){whOff(now,2200);return}
+  var q=wh.w.at();if(!q)return;
+  var cxx=wh.x+wh.bw/2,cyy=wh.y+wh.bh/2,ax=q[0]>cxx+wh.bw/2?wh.x+wh.bw+6:q[0]<cxx-wh.bw/2?wh.x-6:cxx,ay=ax===cxx?(q[1]>cyy?wh.y+wh.bh+6:wh.y-6):cyy,dx=q[0]-ax,dy=q[1]-ay,L=Math.hypot(dx,dy)||1,mx=ax+dx*.5-dy*.18,my=ay+dy*.5+dx*.18,ex=q[0]-dx/L*q[2],ey=q[1]-dy/L*q[2],an=Math.atan2(ey-my,ex-mx);
+  wh.g.children[0].setAttribute('d','M'+ax+' '+ay+' Q'+mx+' '+my+' '+ex+' '+ey);
+  wh.g.children[1].setAttribute('d','M'+(ex-10*Math.cos(an-.45))+' '+(ey-10*Math.sin(an-.45))+' L'+ex+' '+ey+' L'+(ex-10*Math.cos(an+.45))+' '+(ey-10*Math.sin(an+.45)))}
+/* where the stars end, left or right: the cards sit outside */
+function whEdge(d){var L=order.filter(function(s){return s.sk&&s.g!=='?'}).map(function(s){return s.sx}).sort(function(a,b){return a-b});return L.length?L[Math.floor((L.length-1)*(d<0?.01:.99))]:W/2}
+function whOff(now,gap){wh.on=false;wh.t=now+gap;wh.b.classList.remove('on');wh.g.setAttribute('class','whi-s')}
+function whBox(e){return function(){if(!e)return null;var r=e.getBoundingClientRect();return r.width?[r.left+r.width/2,r.top+r.height/2,r.height/2+8]:null}}
+function whPick(i){
+  if(i===0||i===4){var s=bigOne(Math.floor(performance.now()/1000)+i);return s&&{say:'This star is '+s.n+'. Tap it.',at:function(){return s.sk?[s.sx,s.sy,radius(s)*s.sk+9]:null}}}
+  if(i===1){var G=GL.filter(function(q){return q.x>W*.3&&q.y>150&&q.y<H-200}),k=G.length&&G[Math.floor(Math.random()*G.length)].k;return k&&{say:'Tap a genre and step inside.',at:function(){var q=GL.find(function(z){return z.k===k});if(!q)return null;var c=wh.on?wh.x+wh.bw/2:q.x<W/2?0:W;return [q.x+(c<q.x?-1:1)*q.w/2,q.y,8]}}}
+  if(i===2)return {say:'Scroll to fly closer, or all the way out.',at:whBox($('zin')),dy:70,side:-1};
+  if(i===3)return {say:'Drag the sky. It turns with you.',at:function(){return [W*.5,H*.42,0]},side:1,bare:true};
+  return {say:'The same music, year by year.',at:whBox([].filter.call(document.querySelectorAll('.nu-b button'),function(b){return b.textContent==='Years'})[0]),dy:-80,side:1}}
 /* at rest, every few seconds one star shoots across to a relative */
 var shot=null,shotT=0;
 function idleShot(now){
@@ -380,7 +408,7 @@ function draw(now){
     cx.lineJoin='round';cx.lineWidth=3;cx.strokeStyle='rgba('+BGC+','+(.85*al)+')';cx.strokeText(st,hx+10,hy2-10);cx.lineWidth=1;
     cx.fillStyle='rgba(246,241,231,'+al+')';cx.fillText(st,hx+10,hy2-10);
   }
-  idleShot(now);
+  idleShot(now);if(HINT)whisper(now);
   // genre names, fading as you zoom in
   var ga0=Math.max(0,Math.min(1,(1.9-S)/.7))*layP;
   GL=[];if(ga0>0){cx.textAlign='center';cx.textBaseline='middle';
@@ -501,7 +529,7 @@ function where(){return pgOn?'Back to '+(pgNow.a?pgNow.a.n:gal[pgNow.g].name):tl
 function getPages(cb){if(pages){cb();return}if(pgWait){if(cb)pgWait.push(cb);return}pgWait=cb?[cb]:[];
   var sc=document.createElement('script');sc.src='pages.js?v=8';sc.onerror=function(){pgWait=null;$('hint').textContent='That page did not load. Try again in a moment.';$('hint').classList.remove('off')};
   sc.onload=function(){pages=window.MusicPages({el:el,link:link,SP:SP,stars:stars,meta:meta,gal:gal,GC:GC,thumb:thumb,go:openPage,back:pageBack,sky:function(){hidePage();if(tlOn)tl.close();setLink(null)},record:function(s){try{history.pushState(null,'',location.pathname)}catch(e){}hidePage();timeline(s)},suggest:suggest});
-    var w=pgWait;pgWait=null;fetch('shop.json?v=11').then(function(r){return r.json()}).then(function(d){pages.load(d)}).catch(function(){}).then(function(){w.forEach(function(f){f()})})};document.body.appendChild(sc)}
+    var w=pgWait;pgWait=null;fetch('shop.json?v=12').then(function(r){return r.json()}).then(function(d){pages.load(d)}).catch(function(){}).then(function(){w.forEach(function(f){f()})})};document.body.appendChild(sc)}
 function openPage(p,rep,pop){var at=tapAt||[W/2,H/2];getPages(function(){
   var st=history.state||{},from=pop?pop.from:rep?st.from:where(),d=(st.d||0)+(rep||pop?0:1);
   if(!pgOn){stop();endTour();endGrow();sndOff();songOff();if($('card').classList.contains('on'))closeCard()}
@@ -861,7 +889,7 @@ function timeline(s,v){
   songOff();if(tl){tl.open(s,v);return}
   var b=$('btl');b.textContent='Loading…';
   function fail(){b.textContent='Timeline';$('hint').textContent='The timeline did not load. Try again in a moment.';$('hint').classList.remove('off')}
-  var sc=document.createElement('script');sc.src='timeline.js?v=29';sc.onerror=fail;
+  var sc=document.createElement('script');sc.src='timeline.js?v=30';sc.onerror=fail;
   sc.onload=function(){fetch('timeline.json?v=8').then(function(r){return r.json()}).then(function(d){
     b.textContent='Timeline';
     tl=window.MusicTimeline({lite:LITE,phone:PHONE,el:el,stars:stars,meta:meta,openCard:openCard,closeCard:closeCard,page:select,embed:embed,quiet:songOff,where:function(v){tlAt=v;setLink(null);nuPaint()},cardOpen:function(){return $('card').classList.contains('on')},
@@ -872,7 +900,7 @@ function timeline(s,v){
 }
 $('btl').addEventListener('click',function(){timeline()});
 $('btapes').addEventListener('click',function(){timeline(null,'juke')});
-fetch('data.json?v=44').then(function(r){return r.json()}).then(function(d){
+fetch('data.json?v=45').then(function(r){return r.json()}).then(function(d){
   meta=d[0];stars=d.slice(1);
   meta.gal.forEach(function(g){gal[g.k]=g});GA=meta.gal;LG=gal;
   meta.hits={};meta.shoot.forEach(function(x){meta.hits[x[0]+'|'+x[1]]=x[2]});
