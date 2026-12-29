@@ -16,7 +16,7 @@ function col(s){return s.c&&s.c[0]?'#'+s.c[0]:(GC[s.g]?'rgb('+GC[s.g]+')':'#BFE3
 function hrs(s,y){return s.y[y]||0}
 
 var biz=new URLSearchParams(location.search).get('biz')==='1',meta=null,stars=[],YR=[],open=null,tourAt=-1,cmpA=2025,cmpB=2026,yrUsed=false,jarAt=null;
-for(var y0=2008;y0<=2026;y0++)YR.push(''+y0);
+for(var y0=1997;y0<=2026;y0++)YR.push(''+y0);
 /* one word list, two readings */
 function t(m,b){return biz?b:m}
 function who(n){return n===1?t('artist','customer'):t('artists','customers')}
@@ -135,7 +135,7 @@ function compare(box){
 
 /* ---------- view 2: the faithful and the flings ---------- */
 function loyal(){return stars.map(function(s){var n=0;YR.forEach(function(y){if(hrs(s,y)>=1)n++});return {s:s,n:n}}).sort(function(a,b){return b.n-a.n||b.s.h-a.s.h})}
-function flings(){var o=[];stars.forEach(function(s){if(s.h<10)return;var pk=null,mxh=0;for(var k in s.y)if(s.y[k]>mxh){mxh=s.y[k];pk=k}if(pk&&pk!=='2007'&&pk!==YR[YR.length-1]&&mxh/s.h>=.8)o.push({s:s,y:pk,h:mxh})});return o.sort(function(a,b){return b.h-a.h})}
+function flings(){var o=[];stars.forEach(function(s){if(s.h<10)return;var pk=null,mxh=0;for(var k in s.y)if(s.y[k]>mxh){mxh=s.y[k];pk=k}if(pk&&pk!==YR[YR.length-1]&&mxh/s.h>=.8)o.push({s:s,y:pk,h:mxh})});return o.sort(function(a,b){return b.h-a.h})}
 function faithful(box){
   var L=loyal(),F=flings(),n15=L.filter(function(o){return o.n>=15}).length;
   head(box,t('Who stays','Who stays'),t('The faithful and the flings.','The loyal and the one-offs.'),
@@ -164,8 +164,8 @@ function faithful(box){
     c.addEventListener('mouseenter',function(){say(it.f,c)});c.addEventListener('click',function(){say(it.f,c)});g2.appendChild(c);if(!i)say(it.f,c)});
   box.appendChild(g2);box.appendChild(cap);
   box.appendChild(el('p','alt-names',t('The biggest: ','The biggest: ')+F.slice(0,12).map(function(f){return f.s.n+' ('+f.y+')'}).join(', ')+'.'));
-  box.appendChild(el('p','alt-small',t('Faithful means an hour or more in a year. A fling is ten hours or more in total, with at least four fifths of them in one year. The years before 2008 are left out here, and so are artists who only arrived in '+YR[YR.length-1]+'.',
-    'Loyal means real business in a year. A one-off has at least four fifths of their business in one year. The years before 2008 are left out here.')));
+  box.appendChild(el('p','alt-small',t('Faithful means an hour or more in a year. A fling is ten hours or more in total, with at least four fifths of them in one year. Artists who only arrived in '+YR[YR.length-1]+' are left out.',
+    'Loyal means real business in a year. A one-off has at least four fifths of their business in one year.')));
 }
 
 /* ---------- view 3: how much of each year was new (jars of marbles) ---------- */
@@ -193,8 +193,8 @@ function jars(box){
   var key=el('div','alt-key'),k1=el('span'),k2=el('span'),i1=el('i'),i2=el('i');i1.style.background='#D9A21B';i2.style.background='rgba(191,227,214,.5)';
   k1.appendChild(i1);k1.appendChild(document.createTextNode(t('new that year','new that year')));k2.appendChild(i2);k2.appendChild(document.createTextNode(t('artists I already knew','customers I already had')));key.appendChild(k1);key.appendChild(k2);box.appendChild(key);
   box.appendChild(cap);pick(D.filter(function(d){return d.y===jarAt})[0]||best);
-  box.appendChild(el('p','alt-small',t('One marble is about '+UNIT+' hours. Only artists with a name on the sky are counted, and an artist needs a few months of listening to get a name, so the newest arrivals in the last jar are undercounted. The thin jars of 2010 to 2012 are years with little data.',
-    'One marble is about '+UNIT+' hours of my listening. Only named artists are counted, and a name takes a few months to earn, so the newest arrivals in the last jar are undercounted. The thin jars of 2010 to 2012 are years with little data.')));
+  box.appendChild(el('p','alt-small',t('One marble is about '+UNIT+' hours. Only artists with a name on the sky are counted, and an artist needs a few months of listening to get a name, so the newest arrivals in the last jar are undercounted. A thin jar is a year with little data.',
+    'One marble is about '+UNIT+' hours of my listening. Only named artists are counted, and a name takes a few months to earn, so the newest arrivals in the last jar are undercounted. A thin jar is a year with little data.')));
 }
 
 /* ---------- the translation ---------- */

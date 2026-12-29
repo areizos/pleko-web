@@ -21,6 +21,9 @@ a.pill{display:inline-flex;align-items:center;text-decoration:none}
 .nu .alt-strip{bottom:calc(136px + var(--bar))}
 .biz.nu .hint{display:none}
 
+/* the year ring needs the space: the line and the buttons step aside while it is on */
+.yrs .alt-bridge,.yrs.nu .head .acts.acts.acts>[id^="alt-"],.growing .alt-bridge,.growing.nu .head .acts.acts.acts>[id^="alt-"]{display:none!important}
+
 /* a full-screen sheet for one view */
 .alt-sheet{position:fixed;inset:0;z-index:60;background:rgb(0,82,82);color:var(--paper);overflow:auto;opacity:0;transition:opacity var(--enter);-webkit-overflow-scrolling:touch}
 .alt-sheet.on{opacity:1}

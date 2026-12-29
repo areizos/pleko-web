@@ -35,14 +35,17 @@ h1 em{font-style:italic}
 .btn{width:40px;height:40px;border-radius:999px;border:1px solid rgba(246,241,231,.35);background:rgba(var(--sky-deep),.7);color:var(--paper);font:inherit;font-size:18px;line-height:1;cursor:pointer;transition:background var(--quick)}
 .btn:hover{background:rgba(246,241,231,.16)}
 .btn:focus-visible,.tools input:focus-visible,input[type=range]:focus-visible{outline:2px solid var(--paper)}
-body{--bar:0px}body.yrs{--bar:80px}
-.time{position:fixed;left:24px;right:24px;bottom:24px;display:none;align-items:center;gap:16px;background:rgba(var(--sky-deep),.82);border:1px solid rgba(246,241,231,.2);border-radius:16px;padding:12px 16px;backdrop-filter:blur(6px)}
-.yrs .time{display:flex}.time #yclose{width:32px;height:32px}
-.time .when{min-width:170px}
-.time .yr{font-family:var(--serif);font-size:20px;line-height:1.1}
-.time .sub{font-size:12px;color:var(--mint)}
-.time input{flex:1;accent-color:var(--spark);height:24px;min-width:0}
-.key{display:flex;gap:16px;font-size:12px;color:var(--mint);white-space:nowrap}
+body{--bar:0px}
+/* the year among the stars, with a ring you turn */
+.time{position:fixed;left:max(184px,17%);top:58%;width:min(320px,44vh);height:min(320px,44vh);transform:translate(-50%,-50%);display:none;flex-direction:column;align-items:center;justify-content:center;gap:4px;pointer-events:none;text-align:center}
+.time button{pointer-events:auto}.ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.rg-l{fill:none;stroke:rgba(246,241,231,.3);stroke-width:1.5}.rg-t{stroke:rgba(246,241,231,.45);stroke-width:1.5}.ring text{fill:var(--mint);font-size:12px;text-anchor:middle}
+.rg-a{fill:none;stroke:var(--spark);stroke-width:4;stroke-linecap:round}.rg-k{fill:var(--spark);stroke:var(--paper);stroke-width:3}.rg-h{fill:none;stroke:transparent;stroke-width:40;pointer-events:stroke;cursor:grab;touch-action:none}.rg-h:active{cursor:grabbing}
+.time input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.time:has(input:focus-visible) .rg-k{stroke-width:6}
+.yrs .when,.yrs .time .btn{position:relative}.time #yclose{display:none}
+.yrs .time{display:flex}
+.time .yr{font-family:var(--serif);font-size:64px;line-height:1.1;letter-spacing:-.01em;text-shadow:0 0 24px rgba(243,223,172,.55),0 0 2px rgba(4,36,38,.8);white-space:nowrap}
+.time .sub{font-size:14px;color:var(--paper);text-shadow:0 0 6px rgba(4,36,38,.9)}
+.key{position:absolute;top:calc(100% + 8px);display:flex;gap:16px;font-size:12px;color:var(--mint);white-space:nowrap}
 .key span{display:flex;align-items:center;gap:6px}
 .key i{width:10px;height:10px;border-radius:50%;display:inline-block}
 .k1{background:var(--spark)} .k2{border:2px solid var(--honey)} .k3{background:rgba(246,241,231,.25)}
@@ -116,8 +119,7 @@ body{--bar:0px}body.yrs{--bar:80px}
   h1{font-size:20px;margin-bottom:8px} .stats{font-size:12px}
   .tools{right:16px;top:auto;bottom:calc(16px + var(--bar));flex-direction:column}
   .tools input{display:none}
-  body.yrs{--bar:60px}.time{left:12px;right:12px;bottom:12px;gap:8px;padding:8px;border-radius:999px}
-  .time .when{min-width:52px}.time .yr{font-size:16px}.time .sub,.key,.time #ysongs{display:none}
+  .time{left:50%;top:auto;bottom:138px;width:184px;height:184px;transform:translateX(-50%);gap:0}.time .yr{font-size:28px}.ring text{font-size:20px}.rg-h{stroke-width:64}.rg-k{r:13px}.time .sub{font-size:12px;max-width:120px;line-height:1.25}.time #ysongs,.key,.yrs .hint,.yrs .tools,.yrs .stats,.yrs .nu-f{display:none!important}
   .time .btn{width:32px;height:32px;font-size:14px;flex:none}
   .foot{display:none} .hint{white-space:normal;width:max-content;max-width:calc(100% - 96px);box-sizing:border-box;border-radius:16px;text-align:center}
   .card{left:12px;right:12px;top:auto;bottom:calc(12px + var(--bar));width:auto;max-height:60%}
@@ -163,7 +165,7 @@ body{--bar:0px}body.yrs{--bar:80px}
 .sg{position:fixed;z-index:60;list-style:none;margin:0;padding:4px;background:#063f41;border:1px solid rgba(246,241,231,.35);border-radius:12px;font-size:16px;color:var(--paper)}.sg li{padding:8px;border-radius:6px;cursor:pointer;display:flex;align-items:center;gap:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sg li:hover,.sg li[aria-selected=true]{background:rgba(246,241,231,.16)}.sg i{width:12px;height:12px;border-radius:50%;flex:none}.sg .no{cursor:default;color:var(--mint)}
 /* one toggle; the other views come up as you go */
 .nu .head .acts{display:none!important}.nu .hint{bottom:calc(136px + var(--bar))}.tour.on~.nu-b,.tour.on~.hint{display:none}.nu .nu-j{margin-top:12px;pointer-events:auto}.nu .foot{pointer-events:auto}.nu-all{background:none;border:0;padding:4px 0;margin-left:8px;color:var(--mint);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.nu .tl-ctl>.tl-row:first-child{display:none}.nu .tl{padding-bottom:140px}.nu-gen .tl-x{display:none}.nu.pg-on .nu-b{z-index:8}.nu .pg-in{padding-bottom:120px}.nu.pg-on .nu-b:before{content:"";position:fixed;left:-50vw;right:-50vw;bottom:-24px;height:120px;z-index:-1;pointer-events:none;background:linear-gradient(transparent,rgba(4,36,38,.92) 60%)}.pg .nu-d{justify-content:flex-start;margin-top:12px}@media (min-width:761px){.nu .pg-rec{width:192px;height:192px;padding:30px}.nu .pg-hd{margin-bottom:24px}.nu .pg-top{margin-bottom:16px}.nu .pg-f{padding:16px 0;margin-bottom:24px}}.nu.yrs .nu-b{bottom:96px}
+.nu .tl-ctl>.tl-row:first-child{display:none}.nu .tl{padding-bottom:140px}.nu-gen .tl-x{display:none}.nu.pg-on .nu-b{z-index:8}.nu .pg-in{padding-bottom:120px}.nu.pg-on .nu-b:before{content:"";position:fixed;left:-50vw;right:-50vw;bottom:-24px;height:120px;z-index:-1;pointer-events:none;background:linear-gradient(transparent,rgba(4,36,38,.92) 60%)}.pg .nu-d{justify-content:flex-start;margin-top:12px}@media (min-width:761px){.nu .pg-rec{width:192px;height:192px;padding:30px}.nu .pg-hd{margin-bottom:24px}.nu .pg-top{margin-bottom:16px}.nu .pg-f{padding:16px 0;margin-bottom:24px}}
 .nu-b{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:6;display:flex;flex-direction:column;align-items:center;gap:12px;max-width:calc(100% - 24px)}
 .nu-d{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.nu-t{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(0,50,52,.82);border:1px solid rgba(246,241,231,.35)}
 .nu-t button{min-height:40px;padding:0 24px;border:0;border-radius:999px;background:none;color:var(--paper);font:inherit;font-size:16px;font-weight:600;cursor:pointer;transition:background var(--quick)}.nu-t button:hover{background:rgba(246,241,231,.16)}.nu-t button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
@@ -229,7 +231,7 @@ body{--bar:0px}body.yrs{--bar:80px}
   <button class="btn" id="play" aria-label="Play through the years">▶</button>
   <div class="when"><div class="yr" id="yr">All time</div><div class="sub" id="ysub"></div></div>
   <button class="pill" id="ysongs" hidden>Songs of the year</button>
-  <input id="year" type="range" min="2006" max="2026" value="2006" step="1" aria-label="Year. Far left is all time, then the early years, then 2008 to 2026.">
+  <input id="year" type="range" min="1996" max="2026" value="1996" step="1" aria-label="Year. The first step is all time, then 1997 to 2026.">
   <div class="key" id="key">
     <span><i class="k1"></i>played then</span>
     <span><i class="k2"></i>new then</span>
@@ -238,6 +240,6 @@ body{--bar:0px}body.yrs{--bar:80px}
   <button class="btn" id="yclose" aria-label="Close the years">×</button>
 </div>
 
-<script src="app.js?v=75"></script>
+<script src="app.js?v=76"></script>
 </body>
 </html>
