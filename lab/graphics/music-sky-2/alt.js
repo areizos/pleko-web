@@ -15,7 +15,7 @@ function cut(s,n){return s.length>n?s.slice(0,n-1).trim()+'…':s}
 function col(s){return s.c&&s.c[0]?'#'+s.c[0]:(GC[s.g]?'rgb('+GC[s.g]+')':'#BFE3D6')}
 function hrs(s,y){return s.y[y]||0}
 
-var biz=new URLSearchParams(location.search).get('biz')==='1',meta=null,stars=[],YR=[],open=null,tourAt=-1,cmpA=2014,cmpB=2024,yrUsed=false,jarAt=null;
+var biz=new URLSearchParams(location.search).get('biz')==='1',meta=null,stars=[],YR=[],open=null,tourAt=-1,cmpA=2025,cmpB=2026,yrUsed=false,jarAt=null;
 for(var y0=2008;y0<=2026;y0++)YR.push(''+y0);
 /* one word list, two readings */
 function t(m,b){return biz?b:m}
@@ -94,43 +94,43 @@ function width(box){return Math.max(300,Math.min(992,box.clientWidth))}
 /* ---------- view 1: two years, side by side ---------- */
 function compare(box){
   var A=''+cmpA,B=''+cmpB;
+  /* What is compared (Alex, 29 Dec 2026: "that needs to be clarified or decided"): the 15 most played artists of each year, nothing else. */
   head(box,t('Compare','Compare'),'Two years, side by side.',
-    t('Tap a year to change it. A thread that crosses is an artist I played in both. A thread that fades out is one I had dropped. A thread that starts in the middle is one who was not there before.',
-      'Tap a year to change it. A thread that crosses is a customer who bought in both. A thread that fades out is one who had gone quiet. A thread that starts in the middle was not there before.'),
-    t('this is last year against this year. Which customers stayed, which left without saying anything, and who is new.','these are artists, and the amounts are hours played.'));
-  var inA=stars.filter(function(s){return hrs(s,A)>=1}),inB=stars.filter(function(s){return hrs(s,B)>=1});
-  var stay=inA.filter(function(s){return hrs(s,B)>=1}),gone=inA.filter(function(s){return hrs(s,B)<.2}),came=inB.filter(function(s){return hrs(s,A)<.2});
-  box.appendChild(el('p','alt-sum',t('In '+A+', '+nf(inA.length)+' artists had an hour or more of my time. '+nf(stay.length)+' of them still did in '+B+'. '+nf(gone.length)+' had gone, and '+nf(came.length)+' were new or back.',
-    'In '+A+', '+nf(inA.length)+' customers brought in real business. '+nf(stay.length)+' of them still did in '+B+'. '+nf(gone.length)+' had gone quiet, and '+nf(came.length)+' were new or back.')));
-  var w=width(box),ph=w<620,nS=ph?7:10,nO=ph?5:7,rowH=30,top=4,nameW=ph?Math.round(w*.36):290,xL=nameW,xR=w-nameW,mx=(xL+xR)/2,fs=ph?12:14,mc=ph?14:30;
-  var by=function(k){return function(a,b){return hrs(b,k)-hrs(a,k)}};
-  var S=stay.slice().sort(function(a,b){return hrs(b,A)+hrs(b,B)-hrs(a,A)-hrs(a,B)}).slice(0,nS),G=gone.slice().sort(by(A)).slice(0,nO),C=came.slice().sort(by(B)).slice(0,nO);
-  var left=S.concat(G).sort(by(A)),right=S.concat(C).sort(by(B)),rows=Math.max(left.length,right.length),H=top+rows*rowH+8;
-  var g=sv('svg',{viewBox:'0 0 '+w+' '+H,width:w,height:H,'class':'alt-cmp',role:'img','aria-label':'Threads between '+A+' and '+B});
+    t('My 15 most played artists of each year, biggest at the top. A thread that crosses is an artist on both lists. For the rest, the middle says how much I played them in the other year.',
+      'The 15 biggest customers of each year, biggest at the top. A thread that crosses is a customer on both lists. For the rest, the middle says what they brought in in the other year.'),
+    t('this is last year against this year. Which big customers stayed, which slipped away without saying anything, and who took their place.','these are artists, and the amounts are hours played.'));
+  function best(y){return stars.filter(function(s){return hrs(s,y)>=.5}).sort(function(a,b){return hrs(b,y)-hrs(a,y)}).slice(0,15)}
+  function names(L){return L.length<2?L.join(''):L.slice(0,-1).join(', ')+' and '+L[L.length-1]}
+  var left=best(A),right=best(B),both=left.filter(function(s){return right.indexOf(s)>=0}),off=left.filter(function(s){return right.indexOf(s)<0}),still2=off.filter(function(s){return hrs(s,B)>=.5}).length;
+  box.appendChild(el('p','alt-sum',(both.length?both.length+' of my '+left.length+' '+t('most played artists','biggest customers')+' of '+A+' made the list again in '+B+': '+names(both.map(function(s){return s.n}))+'.':'None of my '+left.length+' '+t('most played artists','biggest customers')+' of '+A+' made the list again in '+B+'.')+
+    (!off.length?'':still2===off.length?(both.length?' The other '+off.length+' were still around, lower down.':' All of them were still around, lower down.'):!still2?(both.length?' The other '+off.length+' had gone.':' All of them had gone.'):' '+(both.length?'Of the other '+off.length+', ':'Of those '+off.length+', ')+still2+(still2===1?' was':' were')+' still around and '+(off.length-still2)+' had gone.')));
+  var w=width(box),ph=w<620,rowH=30,top=4,nameW=ph?Math.round(w*.35):290,xL=nameW,xR=w-nameW,mx=(xL+xR)/2,fs=ph?12:14,mc=ph?13:30,rows=Math.max(left.length,right.length),H=top+rows*rowH+8;
+  var g=sv('svg',{viewBox:'0 0 '+w+' '+H,width:w,height:H,'class':'alt-cmp',role:'img','aria-label':'My most played artists of '+A+' on the left and of '+B+' on the right, with threads between the ones on both lists'});
   /* the two years stand right above their own side and are the drop-downs (Alex, 29 Dec 2026). The arrow glows until one has been used. */
   function drop(id,v,other,set,lab,css){var d=el('label','alt-yr'+(yrUsed?'':' new')),s=el('select');d.id=id;d.setAttribute('style',css);s.setAttribute('aria-label',lab);
     YR.forEach(function(y){var o=el('option',null,y);o.value=y;o.selected=+y===v;o.disabled=+y===other;s.appendChild(o)});
     s.addEventListener('change',function(){yrUsed=true;set(+s.value);redraw();var n=document.querySelector('#'+id+' select');if(n)n.focus({preventScroll:true})});
-    var a=sv('svg',{viewBox:'0 0 24 24','aria-hidden':'true'});a.appendChild(sv('path',{d:'M7 10l5 5 5-5'}));d.appendChild(s);d.appendChild(a);return d}
+    var a=sv('svg',{viewBox:'0 0 24 24','aria-hidden':'true'});a.appendChild(sv('path',{d:'M7 10l5 5 5-5'}));d.appendChild(el('span','cap',t('Most played in','Biggest in')));d.appendChild(s);d.appendChild(a);return d}
   var ys=el('div','alt-yrs');ys.appendChild(drop('alt-ya',cmpA,cmpB,function(v){cmpA=v},'First year, on the left','right:'+(w-xL)+'px'));ys.appendChild(drop('alt-yb',cmpB,cmpA,function(v){cmpB=v},'Second year, on the right','left:'+xR+'px'));box.appendChild(ys);
   function wd(h){return Math.max(1.5,Math.min(12,Math.sqrt(h)*1.2))}
   function yy(i){return top+i*rowH+rowH/2}
   function name(s,x,yv,end,k){var tx=sv('text',{x:x,y:yv+fs*.35,'font-size':fs,'text-anchor':end?'end':'start'});
     if(end){tx.appendChild(sv('tspan',{'class':'m','font-size':12},amount(hrs(s,k))+'  '));tx.appendChild(sv('tspan',null,cut(s.n,mc)))}
     else{tx.appendChild(sv('tspan',null,cut(s.n,mc)));tx.appendChild(sv('tspan',{'class':'m','font-size':12},'  '+amount(hrs(s,k))))}return tx}
-  var done={};
+  /* what became of an artist who is only on one of the lists */
+  function fate(x,yv,s,k,end){var h=hrs(s,k),v=h>=.5?amount(h):h>0?(biz?'1':'under 1 h'):'nothing';if(ph)v=h>=.5?v:'0'+(biz?'':' h');else v+=' in '+k;return sv('text',{'class':'m fate',x:x,y:yv+4,'font-size':12,'text-anchor':end?'end':'start'},v)}
+  var done={},fades=[],reach=ph?.2:.2;
   left.forEach(function(s,i){var a=yy(i),wa=wd(hrs(s,A)),j=right.indexOf(s),th=sv('g',{'class':'th'}),c=col(s);th.appendChild(sv('title',null,s.n));
     if(j>=0){var b=yy(j),wb=wd(hrs(s,B));done[s.n]=1;
       th.appendChild(sv('path',{d:'M'+xL+','+(a-wa/2)+' C'+mx+','+(a-wa/2)+' '+mx+','+(b-wb/2)+' '+xR+','+(b-wb/2)+' L'+xR+','+(b+wb/2)+' C'+mx+','+(b+wb/2)+' '+mx+','+(a+wa/2)+' '+xL+','+(a+wa/2)+'Z',fill:c,opacity:.85}));
       th.appendChild(name(s,xR+12,b,false,B));th.appendChild(sv('circle',{cx:xR,cy:b,r:3,fill:c}))}
-    else{var xe=xL+(xR-xL)*.42,ye=a+10;th.appendChild(sv('path',{d:'M'+xL+','+(a-wa/2)+' Q'+(xL+xe)/2+','+(a-wa/2)+' '+xe+','+ye+' Q'+(xL+xe)/2+','+(a+wa/2)+' '+xL+','+(a+wa/2)+'Z',fill:c,opacity:.6}))}
+    else{var xe=xL+(xR-xL)*reach;th.appendChild(sv('path',{d:'M'+xL+','+(a-wa/2)+' L'+xe+','+a+' L'+xL+','+(a+wa/2)+'Z',fill:c,opacity:.7}));fades.push(fate(xe+6,a,s,B,false))}
     th.appendChild(name(s,xL-12,a,true,A));th.appendChild(sv('circle',{cx:xL,cy:a,r:3,fill:c}));g.appendChild(th)});
-  right.forEach(function(s,j){if(done[s.n])return;var b=yy(j),wb=wd(hrs(s,B)),xs=xR-(xR-xL)*.42,ys=b-10,th=sv('g',{'class':'th'}),c=col(s);th.appendChild(sv('title',null,s.n));
-    th.appendChild(sv('path',{d:'M'+xR+','+(b-wb/2)+' Q'+(xR+xs)/2+','+(b-wb/2)+' '+xs+','+ys+' Q'+(xR+xs)/2+','+(b+wb/2)+' '+xR+','+(b+wb/2)+'Z',fill:c,opacity:.6}));
+  right.forEach(function(s,j){if(done[s.n])return;var b=yy(j),wb=wd(hrs(s,B)),xs=xR-(xR-xL)*reach,th=sv('g',{'class':'th'}),c=col(s);th.appendChild(sv('title',null,s.n));
+    th.appendChild(sv('path',{d:'M'+xR+','+(b-wb/2)+' L'+xs+','+b+' L'+xR+','+(b+wb/2)+'Z',fill:c,opacity:.7}));fades.push(fate(xs-6,b,s,A,true));
     th.appendChild(name(s,xR+12,b,false,B));th.appendChild(sv('circle',{cx:xR,cy:b,r:3,fill:c}));g.appendChild(th)});
-  box.appendChild(g);
-  box.appendChild(el('p','alt-small',t('Shown: the '+S.length+' biggest artists in both years, the '+G.length+' biggest who had gone and the '+C.length+' biggest who were new or back. A thicker thread means more hours.',
-    'Shown: the '+S.length+' biggest customers in both years, the '+G.length+' biggest who had gone quiet and the '+C.length+' biggest who were new or back. A thicker thread means more business.')));
+  fades.forEach(function(f){g.appendChild(f)});box.appendChild(g);
+  box.appendChild(el('p','alt-small',t('A thicker thread means more hours that year.','A thicker thread means more business that year.')));
 }
 
 /* ---------- view 2: the faithful and the flings ---------- */

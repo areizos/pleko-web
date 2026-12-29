@@ -40,8 +40,9 @@ a.pill{display:inline-flex;align-items:center;text-decoration:none}
 .alt-sheet svg{display:block;width:100%;height:auto;overflow:visible}
 .alt-sheet svg text{font-family:var(--sans);fill:var(--paper)}
 .alt-sheet svg .m{fill:var(--mint)}
-.alt-yrs{position:relative;height:64px;margin:8px 0 4px}
-.alt-yr{position:absolute;top:8px;display:inline-flex;align-items:center;height:48px;border-radius:12px;border:1px solid rgba(246,241,231,.35);background:rgba(0,60,60,.6);cursor:pointer;transition:border-color var(--quick),background var(--quick)}
+.alt-yrs{position:relative;height:84px;margin:8px 0 4px}.alt-yr .cap{position:absolute;bottom:calc(100% + 4px);left:4px;font-size:14px;line-height:1.25;color:var(--mint);white-space:nowrap}
+.alt-sheet svg .fate{paint-order:stroke;stroke:rgb(0,82,82);stroke-width:4px;stroke-linejoin:round}
+.alt-yr{position:absolute;top:28px;display:inline-flex;align-items:center;height:48px;border-radius:12px;border:1px solid rgba(246,241,231,.35);background:rgba(0,60,60,.6);cursor:pointer;transition:border-color var(--quick),background var(--quick)}
 .alt-yr:hover{border-color:var(--spark);background:rgba(0,50,52,.9)}
 .alt-yr select{appearance:none;-webkit-appearance:none;border:0;background:none;color:var(--paper);font-family:var(--serif);font-size:28px;line-height:1.1;height:48px;padding:0 44px 0 16px;margin:0;border-radius:12px;cursor:pointer}
 .alt-yr option{background:#063f41;color:#F6F1E7;font-size:16px}.alt-yr option:disabled{color:rgba(246,241,231,.35)}
