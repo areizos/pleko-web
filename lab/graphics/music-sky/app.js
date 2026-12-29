@@ -48,12 +48,32 @@ function layEnd(){var A=layA;layA=null;layP=1;layR=A.up?RV.r:1;stars.forEach(fun
 function layTick(now){if(!layA)return;var A=layA,p=(now-A.t)/1500,e=function(q){q=Math.max(0,Math.min(1,q));return q*q*(3-2*q)},i,s,q,t=e(p);if(p>=1){layEnd();return}
   layP=Math.max(0,(p-.6)/.4);layR=A.r+((A.up?RV.r:1)-A.r)*t;yaw=A.yaw+((A.up?0:.45)-A.yaw)*t;pitch=A.pitch+((A.up?0:-.3)-A.pitch)*t;
   for(i=0;i<stars.length;i++){s=stars[i];q=e((p-s.dl)/.65);s.x=s.ax+((A.up?s.rx:s.hx)-s.ax)*q;s.yy=s.ay+((A.up?s.ry:s.hy)-s.ay)*q;s.z=s.az+((A.up?0:s.hz)-s.az)*q}}
-function yearIn(k){var g=RV.m[k];nuYear=k;nuUsed=true;go(Math.min(W/420,(H-300)/(g.lr*2)),g.x,g.y,true);kick();nuPaint()}
+function yearIn(k){endFlow();var g=RV.m[k];nuYear=k;nuUsed=true;go(Math.min(W/420,(H-300)/(g.lr*2)),g.x,g.y,true);kick();nuPaint()}
+/* The river plays itself (Alex, 29 Dec 2026: Watch it grow and Years are one view). Flat, never 3D. Each year is named once, its artists pop, the river grows to the right and the camera stays with the newest year; at the end it pans out to the whole river.
+   A touch takes the camera over, the river keeps growing. Reduce motion: the camera stands still and shows the whole river from the start. */
+var flow=null;
+function playRiver(){
+  if(film)endFilm();endTour();if(pgOn)hidePage();if(tlOn)tl.close();if(yrs)setYrs(false);if(picked())all();
+  if(lay!=='river'){setLay('river',playRiver);return}
+  endGrow();stop();closeCard();sel=null;nuYear='';nuUsed=true;fly=null;GT4={};stars.forEach(function(s){s.bt=0});RV.g.forEach(function(g){g.bo=0});
+  var g=RV.g[0];flow={i:-1,el:0,d:0,q:[],n:0,follow:!still,x:g.x,y:g.y,s:flowZoom(g)};if(still)fit(false);lastT=0;$('hint').classList.add('off');nuPaint();kick()}
+function flowZoom(g){return Math.max(W<760?.8:1,Math.min(W<760?1.8:2.3,(H-(W<760?420:300))/(g.lr*1.9)))}
+function flowTick(now){
+  if(!flow)return;var F=flow,dt=lastT?Math.min(100,now-lastT):0,L=RV.g,g;F.el+=dt;
+  while(F.n<F.q.length&&F.el>=F.q[F.n][1]){F.q[F.n++][0].bt=now}
+  if(F.el>=F.d){F.i++;F.el=0;if(F.i>=L.length){var f=F.follow;endFlow();if(f)panOut();return}
+    g=L[F.i];GT4[g.k]=now;var A=stars.filter(function(s){return s.yk===g.k}).sort(function(a,b){return a.b-b.b});
+    F.d=700+135*Math.sqrt(A.length)+(F.i===L.length-1?1500:0);var span=(F.i===L.length-1?F.d-1500:F.d)*.8;F.q=A.map(function(s,n){return [s,150+n/A.length*span]});F.n=0}
+  g=L[F.i];var k=1-Math.exp(-dt/260);L.forEach(function(q,i){q.bo+=((i===F.i?1:0)-q.bo)*k});
+  if(!F.follow)return;k=1-Math.exp(-dt/650);F.s*=Math.pow(flowZoom(g)/F.s,k);F.x+=(g.x-(W<760?.08:.12)*W/F.s-F.x)*k;F.y+=(g.y-(W<760?50:24)/F.s-F.y)*k;
+  S=F.s;TX=W/2-F.x*S;TY=H/2-F.y*S}
+function endFlow(){if(!flow)return;flow=null;stars.forEach(function(s){s.bt=1});RV.g.forEach(function(g){g.bo=0});nuPaint()}
+function panOut(){fit(true);if(fly)fly.d=2800;kick()}
 /* one artist found in the river */
 function inRiver(s){hidePage();if(tlOn)tl.close();setLay('river',function(){sel=s;nuUsed=true;go(W<760?1:1.25,s.x,s.yy,true);kick();setTimeout(function(){if(sel===s){sel=null;draw()}},6000)})}
 function picked(){return lost||gp||night}
 function all(){if(lost)setLost(false);if(gp)setGp(false);if(night)setNight(false);if(yrs)setYrs(false);nuPaint()}
-function nuGo(v){nuYear='';endTour();if(pgOn)hidePage();closeCard();if(v==='gen'){all();endGrow();timeline(null,'gen');return}if(tlOn)tl.close();nuFrom=v==='years'?'years':'sky';setLay(v==='years'?'river':'sky');nuPaint()}
+function nuGo(v){if(v==='years'&&flow){endFlow();panOut();return}nuYear='';endTour();if(pgOn)hidePage();closeCard();if(v==='gen'){all();endGrow();timeline(null,'gen');return}if(tlOn)tl.close();nuFrom=v==='years'?'years':'sky';setLay(v==='years'?'river':'sky');nuPaint()}
 function nuAt(){return pgOn?(pgNow.a?'sky':'gen'):tlOn?(tlAt==='gen'?'gen':nuFrom):lay==='river'?'years':'sky'}
 /* every other view, and where it is offered. 1 = also on phones. Three show at a time; one you have opened makes room for the next. */
 function press(id){function f(){$(id).click();nuPaint()}f.id=id;return f}
@@ -61,8 +81,8 @@ function press(id){function f(){$(id).click();nuPaint()}f.id=id;return f}
 function named(x){return x[1].id&&document.body.classList.contains('biz')?$(x[1].id).textContent:x[0]}
 function view(v){function f(){nuFrom=nuAt();timeline(null,v)}f.v=v;return f}
 var POOL={
-  sky:[['Who I saw live',press('blive'),1],['Ask my music',press('bask'),1],['My ticket stubs',view('tickets'),1],['Watch it grow',press('bgrow')],['My lost loves',press('blost'),1],['Mix your own me',view('desk'),1],['Find your star',press('bmatch'),1],['My guilty pleasures',press('bgp'),1],['Where my artists are from',view('map'),1],['Songs I had to Shazam',press('bsz'),1],['Take the tour',press('btour'),1],['Night and day',press('bnight'),1],['Songs from here',press('bcorner')],['Every name, stacked',view('pl')],['The mountain',view('mt')],['Play the film',press('bfilm')],['Save a picture',press('bpic')]],
-  years:[['How much I listened',view('how'),1],['First listens each year',view('new'),1],['Waves of obsession',view('waves'),1],['How they became my favourites',view('cl'),1],['Zoom into a year',view('wo')],['Through the years',press('byears'),1],['Mountain by month',view('mo')]],
+  sky:[['Who I saw live',press('blive'),1],['Ask my music',press('bask'),1],['My ticket stubs',view('tickets'),1],['My lost loves',press('blost'),1],['Mix your own me',view('desk'),1],['Find your star',press('bmatch'),1],['My guilty pleasures',press('bgp'),1],['Where my artists are from',view('map'),1],['Songs I had to Shazam',press('bsz'),1],['Take the tour',press('btour'),1],['Night and day',press('bnight'),1],['Songs from here',press('bcorner')],['Every name, stacked',view('pl')],['The mountain',view('mt')],['Play the film',press('bfilm')],['Save a picture',press('bpic')]],
+  years:[['Watch it grow',playRiver,1],['How much I listened',view('how'),1],['First listens each year',view('new'),1],['Waves of obsession',view('waves'),1],['How they became my favourites',view('cl'),1],['Zoom into a year',view('wo')],['Through the years',press('byears'),1],['Mountain by month',view('mo')]],
   gen:[['My music passport',view('passport'),1],['What I play at each hour',view('night'),1],['Who overtook whom',view('ov')],['My mixtapes',view('tapes'),1],['What came of my Shazams',view('sz')],['Around the clock',press('bclock')]]};
 function pool(k){return POOL[k].filter(function(x){return (!LITE||x[2])&&!(tlOn&&x[1].v===tlAt)})}
 function run(k,x){nuSeen[x[0]]=1;nuUsed=true;var at=k==='years'?'years':'sky';
@@ -76,9 +96,10 @@ function nuBtn(c,t,f){var b=el('button',c,t);b.type='button';b.addEventListener(
 function doors(){var at=nuAt(),o=[],s=pgOn&&pgNow.a;
   function to(t){return function(){[].forEach.call(document.querySelectorAll('.pg h3'),function(h){if(h.textContent===t)h.scrollIntoView({behavior:still?'auto':'smooth',block:'center'})})}}
   if(pgOn){if(!s)return o;o.push(['The year I played '+s.n+' most',function(){inRiver(s)}]);if(s.k)o.push(['Artists who sound related',to('From the same shelf')]);if((s.live||[]).some(function(c){return !c[2]}))o.push(['Every time I saw '+s.n+' live',to('Seen live')]);return o}
-  if(grow)return [['Stop',function(){endGrow();nuPaint()}]];if(!tlOn&&(picked()||yrs))return [['Everyone again',all]].concat(gp==='live'?[['My ticket stubs',view('tickets')]]:[]);
-  if(!nuUsed&&!tlOn)return o;var k=at,L=pool(k).filter(function(x){return !nuSeen[x[0]]});if(L.length<3)L=pool(k).filter(function(x){return nuSeen[x[0]]!==2}).slice(0,3);
-  L.slice(0,W<=760?2:3).forEach(function(x){o.push([named(x),function(){run(k,x)}])});if(nuYear)o[0]=['All the years',function(){nuYear='';fit(true);kick();nuPaint()}];
+  if(flow)return [['Stop',function(){endFlow();panOut()}]];if(grow)return [['Stop',function(){endGrow();nuPaint()}]];if(!tlOn&&(picked()||yrs))return [['Everyone again',all]].concat(gp==='live'?[['My ticket stubs',view('tickets')]]:[]);
+  var pl=at==='years'&&!tlOn;if(pl)o.push(['▶ Watch it grow',playRiver]);function mine(x){return x[1]!==playRiver}
+  if(!nuUsed&&!tlOn)return o;var k=at,L=pool(k).filter(function(x){return mine(x)&&!nuSeen[x[0]]});if(L.length<3)L=pool(k).filter(function(x){return mine(x)&&nuSeen[x[0]]!==2}).slice(0,3);
+  L.slice(0,(W<=760?2:3)-(pl?1:0)).forEach(function(x){o.push([named(x),function(){run(k,x)}])});if(nuYear)o[0]=['All the years',function(){nuYear='';fit(true);kick();nuPaint()}];
   return o}
 function nuPaint(){if(!meta)return;if(!nuBox){nuBox=el('nav','nu-b');nuBox.setAttribute('aria-label','Views');document.body.appendChild(nuBox)}
   var m=document.querySelector('.nu-m');if(m)m.remove();nuBox.textContent='';document.body.classList.toggle('nu-gen',tlOn&&tlAt==='gen');var at=nuAt(),D=doors(),row=el('div','nu-d');
@@ -122,6 +143,7 @@ function size(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c
 function fit(animate){
   var a=stars.filter(function(s){return s.g!=='?'}),x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
   a.forEach(function(s){x0=Math.min(x0,s.x-s.r);x1=Math.max(x1,s.x+s.r);y0=Math.min(y0,s.yy-s.r);y1=Math.max(y1,s.yy+s.r)});
+  if(lay==='river'&&RV)RV.g.forEach(function(g){x0=Math.min(x0,g.x-60);x1=Math.max(x1,g.x+60)});
   var on=yrs||!!grow,top=W<760?(on?165:170):190,bot=(lay==='river'?150:110)+(on&&W<=760?264:0);
   var s=Math.min((W-60)/(x1-x0),(H-top-bot)/(y1-y0));
   MID=[(x0+x1)/2-(on&&W>760&&lay!=='river'?Math.min(130,W*.08)/s:0),(y0+y1)/2];
@@ -135,6 +157,7 @@ function go(s,wx,wy,animate,wz){
   fly={a:{S:S,TX:TX,TY:TY,P:PV.slice()},b:t,t0:performance.now(),d:d3?1300:900};
 }
 function zoomAt(f,px,py){
+  if(flow)flow.follow=false;
   var n=Math.max(.12,Math.min(24,S*f));f=n/S;
   if(d3){S=n;fly=null;draw();return}
   TX=px-(px-TX)*f;TY=py-(py-TY)*f;S=n;fly=null;draw();
@@ -154,6 +177,7 @@ function project(){
 function hoursIn(s){return year?(s.y[year]||0):s.h}
 function radius(s){
   if(grow){if(!s.bt)return 0;if(grow<2008&&s.b<2008)return Math.max(11-8.5*Math.max(0,Math.min(1,(grow-2005.5)/2.5)),grown(s));return grown(s)}
+  if(flow&&!s.bt)return 0;
   if(!year)return s.r*layR;
   var h=s.bt>performance.now()?0:s.y[year]||0;
   return h?3+2.6*Math.sqrt(h):Math.max(2.5,s.r*.3);
@@ -187,8 +211,8 @@ function kinLines(now){
       if(!j&&p>0&&p<1.9)flash(s.n,(hd||[q.sx])[0],(hd||[0,q.sy])[1],p<1?1:1-(p-1)/.9);
       if(p>1&&p<1.7){var f=(p-1)/.7;cx.strokeStyle='rgba('+s.c+','+(1-f)*.8+')';cx.beginPath();cx.arc(q.sx,q.sy,radius(q)*q.sk+3+f*8,0,7);cx.stroke()}}}}
 function bangs(now){
-  if(still||(!grow&&!year)||lost||night||gp)return;
-  for(var i=0;i<stars.length;i++){var s=stars[i];if(!s.bt||!s.sk||(!grow&&s.f!==year))continue;var a=age(s,now);if(a<0||a>520)continue;
+  if(still||(!grow&&!year&&!flow)||lost||night||gp)return;
+  for(var i=0;i<stars.length;i++){var s=stars[i];if(!s.bt||!s.sk||(!grow&&!flow&&s.f!==year))continue;var a=age(s,now);if(a<0||a>520)continue;
     var t=a/520,e=1-Math.pow(1-t,3),x=s.sx,y=s.sy,r=radius(s)*s.sk,k=Math.max(.6,Math.min(1.6,s.sk/.5)),j;if(x<-60||y<-60||x>W+60||y>H+60)continue;
     if(t<.35){cx.fillStyle='rgba(255,252,238,'+(1-t/.35)*.95+')';cx.beginPath();cx.arc(x,y,(r+4*k)*(.6+t*2),0,7);cx.fill()}
     cx.strokeStyle='rgba('+s.c+','+(1-t)*.9+')';cx.lineWidth=2.4*(1-t)+.4;cx.beginPath();cx.arc(x,y,r+3+e*20*k,0,7);cx.stroke();
@@ -234,7 +258,7 @@ function drawBg(){
 var GC={a:'245,96,122',e:'91,141,239',p:'255,157,196',d:'255,200,61',h:'255,107,44',t:'142,124,255',s:'217,70,59',r:'111,214,255',f:'168,214,92',m:'216,230,242',j:'201,138,62',l:'46,230,168'};
 /* while the sky grows, a genre's name and glow wait for its fourth artist, then fade in (Alex, 29 Dec 2026) */
 var GN4={},GT4={};
-function gin(k,now){return !grow?1:!GT4[k]?0:still?1:Math.min(1,(now-GT4[k])/1200)}
+function gin(k,now){return !grow&&!flow?1:!GT4[k]?0:still?1:Math.min(1,(now-GT4[k])/(flow?450:1200))}
 function aurora(tw){
   if(lost||night||gp)return;var i,j,g,R,x,y,q,a;
   for(i=0;i<GA.length;i++){g=GA[i];if(!g.sk||!GC[g.k]||!gin(g.k,performance.now()))continue;R=(g.lr*1.15+50)*g.sk;a=.14*layP*gin(g.k,performance.now())*g.fade*Math.max(.35,Math.min(1,1.6-S*.5));
@@ -242,7 +266,7 @@ function aurora(tw){
       q=cx.createRadialGradient(x,y,0,x,y,R*(j?.75:1));q.addColorStop(0,'rgba('+GC[g.k]+','+a+')');q.addColorStop(.55,'rgba('+GC[g.k]+','+a*.45+')');q.addColorStop(1,'rgba('+GC[g.k]+',0)');cx.fillStyle=q;cx.fillRect(x-R,y-R,R*2,R*2)}}}
 /* Glitter (Alex, 29 Dec 2026: "a little bit more glitter or spark... not so spacey"): a few blinking glints on the big stars, fine specks in each genre's glow, a short sparkle trail behind the shooting star. Never on phones or under reduce motion. */
 var GLIT=!still&&!LITE&&!PHONE,specks=null,trail=[],trT=0;
-function calm(){return !GLIT||grow||year||lost||night||gp}
+function calm(){return !GLIT||grow||flow||year||lost||night||gp}
 function rnd(n){n=Math.sin(n*127.1+311.7)*43758.5453;return n-Math.floor(n)}
 function glitter(tw,now){
   if(calm())return;var i,j,g,k,b;
@@ -302,7 +326,7 @@ function whPick(i){
 /* at rest, every few seconds one star shoots across to a relative */
 var shot=null,shotT=0;
 function idleShot(now){
-  if(still||grow||year||lost||night||gp||fly)  {shot=null;return}
+  if(still||grow||flow||year||lost||night||gp||fly)  {shot=null;return}
   if(!shot&&now-shotT>1500){var L=stars.filter(function(s){return s.kin.length&&s.g!=='?'&&s.sk&&s.fade>.45&&s.sx>40&&s.sx<W-40&&s.sy>60&&s.sy<H-40}),s=L[Math.floor(Math.random()*L.length)],q=s&&s.kin.slice().sort(function(a,b){return Math.hypot(b.sx-s.sx,b.sy-s.sy)-Math.hypot(a.sx-s.sx,a.sy-s.sy)})[0];if(q&&q.sk&&Math.hypot(q.sx-s.sx,q.sy-s.sy)>50)shot={s:s,q:q,t:now};else shotT=now-1000}
   if(!shot){sparkle(null,null,now);return}var p=(now-shot.t)/900,a=shot.s,b=shot.q,h=strand(a.sx,a.sy,b.sx,b.sy,p,a.c,.5*Math.max(0,Math.min(1,2-p)),.12)||[b.sx,b.sy];
   sparkle(p<1?h:null,a.c,now);flash(a.n,h[0],h[1],p<.15?p/.15:p<1?1:1-(p-1)/.6);if(p>1.6){shot=null;shotT=now}}
@@ -332,7 +356,7 @@ function draw(now){
   for(i=0;i<list.length;i++){s=list[i];if(!s.sk)continue;
     r=radius(s)*s.sk;x=s.sx;y=s.sy;
     if(x<-r-80||x>W+r+80||y<-r-40||y>H+r+40)continue;
-    if(grow&&!r)continue;
+    if((grow||flow)&&!r)continue;
     var soon=year&&s.bt>now,hy=soon?0:hoursIn(s),un=s.g==='?',a,fill;
     if(night){fill=s.nt==null?'rgba('+PAPER+',.1)':s.nt>=meta.night+.08?'rgba(221,191,211,.95)':s.nt<=meta.night-.08?'rgba(243,223,172,.95)':'rgba('+PAPER+',.3)'}
     else if(gp){fill=(gp==='live'?s.live:gp==='sz'?s.sz:s.gp)?'rgba(217,162,27,'+(.85+.15*Math.sin(tw*1.5+s.ph))+')':'rgba('+PAPER+',.1)'}
@@ -342,7 +366,7 @@ function draw(now){
     else if(s.f>year||soon){fill='rgba('+PAPER+',.1)'}
     else if(hy){a=.8+.2*Math.sin(tw+s.ph);fill='rgba('+s.c+','+a+')'}
     else fill='rgba('+MINT+',.3)';
-    r=Math.max(r,un?1:1.4);if(!still&&(grow||(year&&s.f===year&&!soon)))r*=popScale(age(s,now));
+    r=Math.max(r,un?1:1.4);if(!still&&(grow||flow||(year&&s.f===year&&!soon)))r*=popScale(age(s,now));
     if(year&&hy&&r>3){var gr=cx.createRadialGradient(x,y,r*.6,x,y,r*2.1);gr.addColorStop(0,'rgba('+s.c+',.45)');gr.addColorStop(1,'rgba('+s.c+',0)');cx.fillStyle=gr;cx.beginPath();cx.arc(x,y,r*2.1,0,7);cx.fill()}
     var col=!night&&!gp&&!lost&&!(year&&(s.f>year||!hy));
     if(col&&r>2.5){cx.globalAlpha=(s.c2===s.c?.16:.34)*s.fade;cx.fillStyle='rgb('+s.c2+')';cx.beginPath();cx.arc(x,y,r*1.55,0,7);cx.fill();cx.globalAlpha=1}
@@ -361,7 +385,7 @@ function draw(now){
     if(show)labels.push([s,x,y,r,hy,!!pic]);
     if(grow){if(s.es===2&&s.bt&&grow<2008&&!gp&&!night)labels.push([s,x,y,r,true]);continue} // the first years are nearly empty: name the first ones
     // albums when close: covers if Spotify gave one, dots if not
-    if(s.al.length&&r>40&&!lost&&(!year||hy)){
+    if(s.al.length&&r>40&&!flow&&!lost&&(!year||hy)){
       for(k=0;k<s.al.length;k++){
         var an=-Math.PI/2+(k+.5)*(Math.PI*2/s.al.length),big=r>70,cr=big?16:9,ar=r+(big?30:20)+(k%2)*10;
         var ax=x+Math.cos(an)*ar,ay=y+Math.sin(an)*ar;
@@ -410,15 +434,15 @@ function draw(now){
   }
   idleShot(now);if(HINT)whisper(now);
   // genre names, fading as you zoom in
-  var ga0=Math.max(0,Math.min(1,(1.9-S)/.7))*layP;
+  var ga0=flow?1:Math.max(0,Math.min(1,(1.9-S)/.7))*layP;
   GL=[];if(ga0>0){cx.textAlign='center';cx.textBaseline='middle';
     var gl=[],f;
-    for(var key in LG){g=LG[key];f=Math.min(22,(W<760?10:15)+S*8);cx.font='italic '+f+'px "Literata",Georgia,serif';
-      gl.push({k:key,t:g.name,x:g.sx,y:g.sy-g.lr*g.sk-f,w:cx.measureText(g.name).width+20,h:f*1.5})}
+    for(var key in LG){g=LG[key];if(flow&&!gin(key,now))continue;f=Math.min(22,(W<760?10:15)+S*8)*(1+(W<760?.7:1.1)*(g.bo||0));cx.font='italic '+f+'px "Literata",Georgia,serif';
+      gl.push({k:key,t:g.name,x:g.sx,y:flow?Math.max(W<760?285:110,g.sy-g.lr*g.sk-f):g.sy-g.lr*g.sk-f,w:cx.measureText(g.name).width+20,h:f*1.5,f:f})}
     gl.sort(function(a,b){return a.y-b.y});
     for(i=0;i<gl.length;i++)for(k=0;k<i;k++){var p1=gl[k],q=gl[i];if(Math.abs(p1.x-q.x)<(p1.w+q.w)/2+6&&Math.abs(p1.y-q.y)<p1.h+4)q.y=p1.y+p1.h+6}
     gl.forEach(function(q){var ga=ga0*gin(q.k,now);if(!ga)return;if(ga>.4)GL.push(q);var on=hoverG===q.k;cx.fillStyle=on?'rgba('+PAPER+',.95)':'rgba('+BGD+','+(.78*ga)+')';rr(q.x-q.w/2,q.y-q.h/2,q.w,q.h,q.h/2);cx.fill();
-      cx.fillStyle=on?'#12302f':'rgba('+PAPER+','+ga+')';cx.fillText(q.t,q.x,q.y+1)});
+      cx.fillStyle=on?'#12302f':'rgba('+PAPER+','+ga+')';cx.font='italic '+q.f+'px "Literata",Georgia,serif';cx.fillText(q.t,q.x,q.y+1)});
   }
 }
 var GL=[],hoverG=null;
@@ -443,17 +467,17 @@ function loop(now){
   else if(d3&&!still&&lastT&&now-lastTouch>4000&&ti<0&&lay==='sky'&&layP===1&&!$('card').classList.contains('on'))yaw+=(now-lastT)*.00005;
   if(grow&&lastT){grow+=Math.min(100,now-lastT)/growRate/(grow<2003?.45:grow<2008?.9:1);for(var bi=0;bi<stars.length;bi++)if(!stars[bi].bt&&grow>=stars[bi].b){stars[bi].bt=still?1:now;var g4=stars[bi].g;if((GN4[g4]=(GN4[g4]||0)+1)===4)GT4[g4]=now}var gyr=Math.floor(grow);if(grow>=2027){endGrow()}else if(gyr!==growShown){growShown=gyr;$('yr').textContent=gyr;$('ysub').textContent=gyr<2005?(function(n){return n+(n===1?' artist':' artists')})(stars.filter(function(s){return s.b<gyr+1}).length)+' so far':fmt(meta.cum[gyr])+' hours so far';$('year').value=Math.max(1997,gyr)}}
   if(film&&now-film.t0>film.d){film.i++;filmStep()}
-  lastT=now;layTick(now);
+  flowTick(now);lastT=now;layTick(now);
   draw(now);drawYou(now);soundTick(now);
-  if(!still||fly||grow||film)requestAnimationFrame(loop);else idle=true;
+  if(!still||fly||grow||flow||film)requestAnimationFrame(loop);else idle=true;
 }
 var growShown=0;
-function endGrow(){if(!grow)return;grow=0;bars();if(!film)fit(true);kinT=performance.now();stars.forEach(function(s){s.bt=1});growShown=0;$('bgrow').setAttribute('aria-pressed','false');$('bgrow').textContent='Watch it grow';setYear(1996,true)}
+function endGrow(){endFlow();if(!grow)return;grow=0;bars();if(!film)fit(true);kinT=performance.now();stars.forEach(function(s){s.bt=1});growShown=0;$('bgrow').setAttribute('aria-pressed','false');$('bgrow').textContent='Watch it grow';setYear(1996,true)}
 function kick(){if(still&&idle){idle=false;requestAnimationFrame(loop)}}
 
 function pick(px,py){
   var best=null,bd=1e9;
-  for(var i=0;i<stars.length;i++){var s=stars[i];if(!s.sk)continue;var r=Math.max(radius(s)*s.sk,10),dx=s.sx-px,dy=s.sy-py,d=Math.hypot(dx,dy);
+  for(var i=0;i<stars.length;i++){var s=stars[i];if(!s.sk||(flow&&!s.bt))continue;var r=Math.max(radius(s)*s.sk,10),dx=s.sx-px,dy=s.sy-py,d=Math.hypot(dx,dy);
     if(d<r+4&&d-r-(d3?s.dz*.001:0)<bd){bd=d-r-(d3?s.dz*.001:0);best=s}}
   return best;
 }
@@ -622,7 +646,7 @@ function sharePic(title,line){
 }
 // pointer: drag, pinch, tap
 var pts={},moved=0,pd=0;
-cv.addEventListener('pointerdown',function(e){cv.setPointerCapture(e.pointerId);pts[e.pointerId]={x:e.clientX,y:e.clientY};moved=0;pd=0;fly=null;lastTouch=performance.now();cv.classList.add('drag');$('hint').classList.add('off')});
+cv.addEventListener('pointerdown',function(e){cv.setPointerCapture(e.pointerId);pts[e.pointerId]={x:e.clientX,y:e.clientY};moved=0;pd=0;fly=null;if(flow)flow.follow=false;lastTouch=performance.now();cv.classList.add('drag');$('hint').classList.add('off')});
 cv.addEventListener('pointermove',function(e){
   var p=pts[e.pointerId],ids=Object.keys(pts);
   if(!p){var hg=pickG(e.clientX,e.clientY),h=hg?null:pick(e.clientX,e.clientY);if(h!==hover||hg!==hoverG){hover=h;hoverG=hg;cv.classList.toggle('hit',!!(h||hg));draw()}return}
@@ -638,7 +662,7 @@ function up(e){if(!pts[e.pointerId])return;delete pts[e.pointerId];pd=0;cv.class
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 cv.addEventListener('wheel',function(e){e.preventDefault();lastTouch=performance.now();$('hint').classList.add('off');zoomAt(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0016)),e.clientX,e.clientY)},{passive:false});
 $('zin').addEventListener('click',function(){zoomAt(1.5,W/2,H/2)});$('zout').addEventListener('click',function(){zoomAt(1/1.5,W/2,H/2)});
-$('home').addEventListener('click',function(){closeCard();fit(true);kick()});
+$('home').addEventListener('click',function(){endFlow();closeCard();fit(true);kick()});
 $('close').addEventListener('click',closeCard);
 addEventListener('keydown',function(e){
   if(e.target.tagName==='INPUT'||tlOn||pgOn)return;
@@ -714,7 +738,7 @@ function cornerSongs(){
 $('bcorner').addEventListener('click',cornerSongs);
 $('bgrow').addEventListener('click',function(){
   if(grow){endGrow();return}
-  closeCard();endTour();stop();if(lost)setLost(false);if(night)setNight(false);setYear(1996,true);grow=T0;fit(false);bars();GN4={};GT4={};stars.forEach(function(s){s.bt=0});growShown=0;lastT=0;this.setAttribute('aria-pressed','true');this.textContent='Stop';$('key').style.visibility='hidden';kick();
+  playRiver();
 });
 /* sound: a 30 second preview fades in when a star sits in the middle of the screen */
 function fade(a,to,done){var st=a.volume,t0=performance.now();(function f(){var t=Math.min(1,(performance.now()-t0)/900);a.volume=st+(to-st)*t;if(t<1)requestAnimationFrame(f);else if(done)done()})()}
