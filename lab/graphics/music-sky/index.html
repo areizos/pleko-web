@@ -171,6 +171,10 @@ body{--bar:0px}
 .nu-t button{min-height:40px;padding:0 24px;border:0;border-radius:999px;background:none;color:var(--paper);font:inherit;font-size:16px;font-weight:600;cursor:pointer;transition:background var(--quick)}.nu-t button:hover{background:rgba(246,241,231,.16)}.nu-t button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
 .nu-b button:focus-visible,.nu-all:focus-visible,.nu-l button:focus-visible{outline:2px solid #F0A24A;outline-offset:2px}.nu .card.on~.nu-b{z-index:4}
 .nu-l{list-style:none;margin:0;padding:0}.nu-l button{background:none;border:0;padding:4px 0;color:var(--teal);font:inherit;text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.nu-n[aria-pressed=true]{background:var(--paper);color:var(--ink)}.nu .sig{bottom:calc(28px + var(--bar))}@media (max-width:760px){.nu-t button{padding:0 16px}.nu .nu-f{display:block;margin-top:8px}.nu .nu-f .nu-all{margin:0 16px 0 0;font-size:12px;pointer-events:auto}.nu .nu-j{display:block}.nu-b .nu-d{flex-wrap:nowrap}.nu-b .nu-d .pill{white-space:nowrap}.nu .card.on~.nu-b,.nu:has(.card.on) .nu-b{display:none}.nu .tl{padding-bottom:128px}.nu-b{width:calc(100% - 24px)}.nu .tools{bottom:140px}.nu .sig{bottom:auto}}
+/* try-out: ?hints=1 */
+.whi{position:fixed;z-index:5;max-width:240px;font-family:var(--serif);font-size:18px;line-height:1.25;color:var(--paper);background:rgba(4,36,38,.82);border-radius:12px;padding:12px 16px;opacity:0;pointer-events:none;text-wrap:balance;transition:opacity var(--enter)}.whi.on{opacity:1}
+.whi-s{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;opacity:0;transition:opacity var(--enter)}.whi-s.on{opacity:1}.whi-s.bare{opacity:0}.whi-s path{fill:none;stroke:#F3DFAC;stroke-width:1.5;stroke-linecap:round}
+@media (prefers-reduced-motion:no-preference){.whi-s.on .whi-l{stroke-dasharray:1;animation:whi .8s ease-out both}.whi-s.on .whi-h{animation:whi2 .3s .7s both}@keyframes whi{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes whi2{from{opacity:0}to{opacity:1}}}
 </style>
 <link rel="stylesheet" href="pages.css?v=1">
 </head>
@@ -240,6 +244,6 @@ body{--bar:0px}
   <button class="btn" id="yclose" aria-label="Close the years">×</button>
 </div>
 
-<script src="app.js?v=78"></script>
+<script src="app.js?v=79"></script>
 </body>
 </html>
