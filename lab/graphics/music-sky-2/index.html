@@ -13,7 +13,8 @@
 <!--
   Second version of the music sky (29 Dec 2026), for Alex to compare.
   It does NOT copy the first one: it loads /lab/graphics/music-sky/ as it is today
-  and adds alt.css + alt.js on top (three new views, the business reading, a shorter first screen).
+  and adds alt.css + alt.js on top (three new views, the business reading, a shorter first screen),
+  plus pitch.css + pitch.js (the guided path from music to business: funnel, notes, your words; ?pitch=1).
   So the first page is never touched, and this one follows its updates.
 -->
 <script>
@@ -21,8 +22,8 @@
   var SRC='/lab/graphics/music-sky/',ME='/lab/graphics/music-sky-2/',V='7';
   fetch(SRC+'index.html',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(h){
     h=h.replace('<head>','<head><base href="'+SRC+'">')
-       .replace('</head>','<link rel="stylesheet" href="'+ME+'alt.css?v='+V+'"></head>')
-       .replace('</body>','<script src="'+ME+'alt.js?v='+V+'"><\/script></body>');
+       .replace('</head>','<link rel="stylesheet" href="'+ME+'alt.css?v='+V+'"><link rel="stylesheet" href="'+ME+'pitch.css?v='+V+'"></head>')
+       .replace('</body>','<script src="'+ME+'alt.js?v='+V+'"><\/script><script src="'+ME+'pitch.js?v='+V+'"><\/script></body>');
     document.open();document.write(h);document.close();
   }).catch(function(){var p=document.createElement('p');p.textContent='The music sky did not load. Reload the page to try again.';document.body.appendChild(p)});
 })();
