@@ -1,13 +1,13 @@
 /* Timeline view of the music sky. Loaded on the first press. Data: timeline.json (totals per month and week, hours x 10). */
 window.MusicTimeline=function(A){
 'use strict';
-var el=A.el,stars=A.stars,meta=A.meta,D=null,box,cv,cx,tip,sub,ctl,tbl,leg,W=0,H=0,DPR=1,geo=null,hov=-1,pick=-1,t0=0;
+var el=A.el,stars=A.stars,meta=A.meta,D=null,box,cv,cx,tip,sub,ctl,leg,W=0,H=0,DPR=1,geo=null,hov=-1,pick=-1,t0=0;
 var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var st={view:'how',by:'m',year:0,g:null,art:null,table:false};
+var st={view:'how',by:'m',year:0,g:null,art:null};
 var VIEWS=[['how','How much I listened'],['wo','Zoom into a year'],['gen','Genres over time'],['desk','Mix your own me'],['map','Where my artists are from'],['passport','My music passport'],['waves','Waves of obsession'],['ov','Who overtook whom'],['cl','How they became my favourites'],['new','First listens each year'],['night','What I play at each hour'],['art','One artist'],['sz','What came of my Shazams'],['pl','Every name, stacked'],['mt','The mountain'],['mo','Mountain by month'],['juke','pleko jukebox'],['tapes','My mixtapes']],SHOP={juke:['The pleko ','jukebox','.'],shop:['One shop, ','every genre','.'],tapes:['Thirteen mixtapes, ','from me to you','.']};
 var FOOT='September 2008 to December 2026. About a fifth of the hours are by artists without a genre yet.',FOOT2='The artists I already had before September 2008 start the pile together. The rest land when I first added or played them.',foot=A.el('p','tl-foot',FOOT);
 var LIGHT={desk:1,map:1,passport:1,waves:1,how:1,gen:1,cl:1,'new':1,night:1,art:1,juke:1,tapes:1};
-var HW={desk:['Mix ','your own me','.'],map:['Where the music ','comes from','.'],passport:['Every sound ','I fell for','.'],waves:['Waves of ','obsession','.']},isD=function(k){return k==='passport'||k==='waves'||k==='deep'},isG=function(k){return k==='desk'||k==='map'||k==='maps'||isD(k)},isS=function(k){return k==='shop'||k==='jukebox'},BIG={},bigWait={},names=null,VW={how:1,wo:1,'new':1,night:1,gen:1,sz:1,ov:1,cl:1,art:1},isM=function(){return !!SHOP[st.view]||st.view==='mt'||st.view==='mo'||st.view==='pl'||isG(st.view)||(!!VW[st.view]&&!st.table)},bigKey=function(){return isD(st.view)?'deep':st.view==='desk'?'desk':isG(st.view)?'maps':st.view==='juke'?'jukebox':SHOP[st.view]?'shop':VW[st.view]?'views':st.view==='pl'?'pile':'mountain'};
+var HW={desk:['Mix ','your own me','.'],map:['Where the music ','comes from','.'],passport:['Every sound ','I fell for','.'],waves:['Waves of ','obsession','.']},isD=function(k){return k==='passport'||k==='waves'||k==='deep'},isG=function(k){return k==='desk'||k==='map'||k==='maps'||isD(k)},isS=function(k){return k==='shop'||k==='jukebox'},BIG={},bigWait={},names=null,VW={how:1,wo:1,'new':1,night:1,gen:1,sz:1,ov:1,cl:1,art:1},isM=function(){return !!SHOP[st.view]||st.view==='mt'||st.view==='mo'||st.view==='pl'||isG(st.view)||!!VW[st.view]},bigKey=function(){return isD(st.view)?'deep':st.view==='desk'?'desk':isG(st.view)?'maps':st.view==='juke'?'jukebox':SHOP[st.view]?'shop':VW[st.view]?'views':st.view==='pl'?'pile':'mountain'};
 function fav(L){return L.map(function(x){return [x[0],hrs(x[1])]})}
 function yearCard(y){A.openCard(function(b){b.appendChild(el('p','g','On the timeline'));b.appendChild(el('h2',null,String(y.y)));var nu=el('div','nums');[[Math.round(y.v/10).toLocaleString('en-GB'),'hours'],[(y.v/10/365).toFixed(1),'a day']].forEach(function(q){var d=el('div');d.appendChild(el('b',null,q[0]));d.appendChild(document.createTextNode(q[1]));nu.appendChild(d)});b.appendChild(nu);people(b,'Most played artists',fav(y.top))})}
 function genreCard(n,g,lead,v){A.openCard(function(b){b.appendChild(el('p','g',g));b.appendChild(el('h2',null,n));var s=v.reduce(add,0),m=0;v.forEach(function(x,i){if(x>v[m])m=i});b.appendChild(el('p','it',hrs(s)+' in all. The busiest month was '+label2(D.mk[m])+'.'));people(b,'Mostly',lead.map(function(a){return [a]}))})}
@@ -69,7 +69,7 @@ function paint(now){
   if(gr<1)requestAnimationFrame(paint);
 }
 function gigAt(g){if(st.by==='m')return D.mk.indexOf(g[0]);var d=g[0]+'-'+('0'+(g[1]||15)).slice(-2),i=D.wk.length-1;if(d.slice(0,7)>D.mk[D.mk.length-1]||d<D.wk[0])return -1;while(i>=0&&D.wk[i]>d)i--;return i}
-function lines(i){ // what the tooltip and the table say
+function lines(i){ // what the tooltip says
   var s=set(),o=[];
   if(st.view==='sz')return [s.sz[i]+(s.sz[i]===1?' song':' songs')+' Shazammed'];
   if(st.view==='art')return st.art?[hrs(artLine()[i])]:[];
@@ -102,14 +102,14 @@ function details(i){pick=i;var s=set(),k=keys()[i];
     if(s.sz[i])b.appendChild(el('p','it','I Shazammed '+s.sz[i]+(s.sz[i]===1?' song':' songs')+' too.'));
   });showTip(-1);if(!isM())paint()}
 function one(s){A.page(s)}
-function rec(s){st.table=false;st.view='art';st.art=s;st.by='m';st.g=null;pick=-1;A.closeCard();build()}
+function rec(s){st.view='art';st.art=s;st.by='m';st.g=null;pick=-1;A.closeCard();build()}
 function pill(t,on,f){var b=el('button','pill',t);b.type='button';if(on!=null)b.setAttribute('aria-pressed',on?'true':'false');b.addEventListener('click',f);return b}
 function go(f){f();hov=pick=-1;A.closeCard();build()}
 function say(){
   var s=D.m,m=0,i,t;for(i=0;i<s.t.length;i++)if(s.t[i]>s.t[m])m=i;
   var P=st.by==='m'?'month':'week';
   if(SHOP[st.view]||isG(st.view))return BIG[bigKey()]?BIG[bigKey()].text(st.view):'';
-  if(VW[st.view]&&!st.table)return BIG.views?BIG.views.text(st.view):'';
+  if(VW[st.view])return BIG.views?BIG.views.text(st.view):'';
   if(st.view==='how'||st.view==='wo'||st.view==='ov'||st.view==='cl'){t='Each bar wears the colour of that '+P+'’s number one artist. My busiest month was '+label2(D.mk[m])+', about '+Math.round(s.t[m]/10/new Date(+D.mk[m].slice(0,4),+D.mk[m].slice(5),0).getDate())+' hours a day.'}
   else if(st.view==='gen')t=st.g?'The colour is the artist who led '+GN[st.g]+' that '+P+'.':'One thread per genre, in the colour of the artist who led it that '+P+'. Tap a genre to see it alone.';
   else if(st.view==='new')t='New to me: I first played the artist less than three months earlier.';
@@ -124,7 +124,7 @@ function label2(k){return ML[+k.slice(5)-1]+' '+k.slice(0,4)}
 function build(){
   ctl.textContent='';leg.textContent='';sub.textContent=say();var hw=SHOP[st.view]||HW[st.view]||['The same music, ','in order','.'];h2.textContent=hw[0];h2.appendChild(el('em',null,hw[1]));h2.appendChild(document.createTextNode(hw[2]));A.where(st.view);
   var v=el('div','tl-row');v.setAttribute('role','group');v.setAttribute('aria-label','What to show');
-  VIEWS.filter(function(x){return x[0]!=='art'}).filter(function(x){return !A.lite||LIGHT[x[0]]||x[0]===st.view}).forEach(function(x){v.appendChild(pill(x[1],st.view===x[0],function(){go(function(){st.view=x[0];st.g=null;st.table=false;if(x[0]==='art')st.by='m'})}))});ctl.appendChild(v);var cur=v.querySelector('[aria-pressed=true]');if(cur)v.scrollLeft=Math.max(0,cur.offsetLeft-v.offsetLeft-40);
+  VIEWS.filter(function(x){return x[0]!=='art'}).filter(function(x){return !A.lite||LIGHT[x[0]]||x[0]===st.view}).forEach(function(x){v.appendChild(pill(x[1],st.view===x[0],function(){go(function(){st.view=x[0];st.g=null;if(x[0]==='art')st.by='m'})}))});ctl.appendChild(v);var cur=v.querySelector('[aria-pressed=true]');if(cur)v.scrollLeft=Math.max(0,cur.offsetLeft-v.offsetLeft-40);
   box.classList.toggle('mtn',isM());if(isM()){mountain();return}hideBig();foot.textContent=FOOT;
   var w=el('div','tl-row');
   if(st.view==='art'){var inp=el('input','tl-in');inp.type='search';inp.placeholder='Type an artist';inp.setAttribute('aria-label','Artist to show');inp.value=st.art?st.art.n:'';
@@ -135,37 +135,35 @@ function build(){
   var y0=+D.mk[0].slice(0,4),y1=+D.mk[D.mk.length-1].slice(0,4),se=el('select','tl-in');se.setAttribute('aria-label','Years');[0].concat(Array.from({length:y1-y0+1},function(_,i){return y1-i})).forEach(function(y){var o=el('option',null,y?String(y):'All years');o.value=y;if(y===st.year)o.selected=true;se.appendChild(o)});
   se.addEventListener('change',function(){var y=+se.value;go(function(){st.year=y})});w.appendChild(se);
   if(st.year){var pv=pill('‹',null,function(){go(function(){st.year--})}),nx=pill('›',null,function(){go(function(){st.year++})});pv.setAttribute('aria-label','Year before');nx.setAttribute('aria-label','Year after');pv.disabled=st.year<=y0;nx.disabled=st.year>=y1;w.appendChild(pv);w.appendChild(nx)}
-  w.appendChild(pill('As a table',st.table,function(){st.table=!st.table;build()}));ctl.appendChild(w);
+  ctl.appendChild(w);
   function key(c,t,cl){var s=el('span'),i=el('i',cl);if(c)i.style.background=c;s.appendChild(i);s.appendChild(document.createTextNode(t));leg.appendChild(s)}
   if(st.view!=='sz')key('','Seen live','gig');
-  tbl.hidden=!st.table;box.querySelector('.tl-plot').hidden=st.table;
-  if(st.table){tbl.textContent='';var T=el('table'),hd=el('tr');[st.by==='m'?'Month':'Week','What'].forEach(function(t){hd.appendChild(el('th',null,t))});T.appendChild(hd);var r=range();for(var i=r[1]-1;i>=r[0];i--){var tr=el('tr');tr.appendChild(el('td',null,label(keys()[i],true)));tr.appendChild(el('td',null,lines(i).join(' · ')));T.appendChild(tr)}tbl.appendChild(T)}
-  else size();
+  box.querySelector('.tl-plot').hidden=false;
+  size();
 }
 function mountain(){
-  leg.textContent='';tbl.hidden=true;box.querySelector('.tl-plot').hidden=true;
+  leg.textContent='';box.querySelector('.tl-plot').hidden=true;
   var k=bigKey();hideBig();foot.textContent=k==='pile'?FOOT2:isS(k)||isG(k)?'':st.view==='new'?'A bigger name means more hours since the first listen. Tap a name to see when I played them.':st.view==='night'?'A brighter light, or a longer ray on a phone, means a busier hour. Purple is after ten at night.':FOOT;
   if(BIG[k]){BIG[k].show(st.view);if(isS(k)||isG(k))foot.textContent=BIG[k].foot(st.view);sub.textContent=say();return}
   if(bigWait[k])return;bigWait[k]=true;if(isS(k)){var ln=el('link');ln.rel='stylesheet';ln.href=k==='shop'?'shop.css?v=2':'jukebox.css?v=2';document.head.appendChild(ln)}sub.textContent=VW[st.view]||isS(k)||isG(k)?'Loading…':'Loading the names…';
   function fail(){bigWait[k]=false;sub.textContent='That did not load. Try again in a moment.'}
-  var sc=document.createElement('script'),vw=k==='views';sc.src=k+(k==='mountain'?'.js?v=3':isS(k)?'.js?v=5':isG(k)?'.js?v=1':vw?'.js?v=7':(k==='pile'?'.js?v=5':'.js?v=1'));sc.onerror=fail;
+  var sc=document.createElement('script'),vw=k==='views';sc.src=k+(k==='mountain'?'.js?v=3':isS(k)?'.js?v=5':isG(k)?'.js?v=2':vw?'.js?v=8':(k==='pile'?'.js?v=5':'.js?v=1'));sc.onerror=fail;
   sc.onload=function(){var wait=isS(k)?fetch('shop.json?v=8').then(function(r){return r.json()}):isG(k)?fetch(k==='deep'?'deep.json?v=4':'maps.json?v=5').then(function(r){return r.json()}):vw?fetch('views.json?v=8').then(function(r){return r.json()}):(names=names||fetch('mountain.json?v=6').then(function(r){return r.json()}));wait.then(function(d){return (document.fonts?document.fonts.load('600 20px "Source Sans 3"'):Promise.resolve()).then(function(){
-    bigWait[k]=false;var o=BIG[k]=k==='jukebox'?window.MusicJukebox({lite:A.phone,el:el,stars:stars,one:rec,embed:A.embed,quiet:A.quiet,star:one,tapes:function(){go(function(){st.view='tapes'})},say:function(){sub.textContent=say()}}):k==='shop'?window.MusicShop({lite:A.phone,el:el,stars:stars,one:rec,embed:A.embed,quiet:A.quiet,star:one,say:function(){sub.textContent=say()}}):k==='deep'?window.MusicDeep({el:el,stars:stars,meta:meta,one:one,openCard:A.openCard,closeCard:A.closeCard,months:function(a){return D.a[a]||[]},leaving:function(){return st.view!=='waves'},go:function(v){go(function(){st.view=v})}}):isG(k)?(k==='desk'?window.MusicDesk:window.MusicMaps)({el:el,stars:stars,one:one,openCard:A.openCard,closeCard:A.closeCard,say:function(){sub.textContent=say()}}):vw?window.MusicViews({el:el,stars:stars,gal:meta.gal,GN:GN,MN:MN,ML:ML,one:one,find:A.find,art:function(){return st.art||(st.art=stars[0])},setArt:function(s){st.art=s},star:one,suggest:A.suggest,gigs:function(n){return gigs.filter(function(g){return g[2]===n})},closeCard:A.closeCard,year:yearCard,genre:genreCard,say:function(){sub.textContent=say()},table:function(by){A.closeCard();st.by=by;st.table=true;build()},details:function(by,i){st.by=by;details(i)}}):(k==='pile'?window.MusicPile:window.MusicMountain)({el:el,stars:stars,one:one,say:function(){sub.textContent=say()}});box.insertBefore(o.el,tbl);if(vw)o.load(D,d);else o.load(d);o.hide();
+    bigWait[k]=false;var o=BIG[k]=k==='jukebox'?window.MusicJukebox({lite:A.phone,el:el,stars:stars,one:rec,embed:A.embed,quiet:A.quiet,star:one,tapes:function(){go(function(){st.view='tapes'})},say:function(){sub.textContent=say()}}):k==='shop'?window.MusicShop({lite:A.phone,el:el,stars:stars,one:rec,embed:A.embed,quiet:A.quiet,star:one,say:function(){sub.textContent=say()}}):k==='deep'?window.MusicDeep({el:el,stars:stars,meta:meta,one:one,openCard:A.openCard,closeCard:A.closeCard,months:function(a){return D.a[a]||[]},leaving:function(){return st.view!=='waves'},go:function(v){go(function(){st.view=v})}}):isG(k)?(k==='desk'?window.MusicDesk:window.MusicMaps)({el:el,stars:stars,one:one,openCard:A.openCard,closeCard:A.closeCard,say:function(){sub.textContent=say()}}):vw?window.MusicViews({el:el,stars:stars,gal:meta.gal,GN:GN,MN:MN,ML:ML,one:one,find:A.find,art:function(){return st.art||(st.art=stars[0])},setArt:function(s){st.art=s},star:one,suggest:A.suggest,gigs:function(n){return gigs.filter(function(g){return g[2]===n})},closeCard:A.closeCard,year:yearCard,genre:genreCard,say:function(){sub.textContent=say()},details:function(by,i){st.by=by;details(i)}}):(k==='pile'?window.MusicPile:window.MusicMountain)({el:el,stars:stars,one:one,say:function(){sub.textContent=say()}});box.insertBefore(o.el,box.querySelector('.tl-plot').nextSibling);if(vw)o.load(D,d);else o.load(d);o.hide();
     if(isM()&&bigKey()===k&&box.classList.contains('on')){o.show(st.view);sub.textContent=say();if(isS(k)||isG(k))foot.textContent=o.foot(st.view)}})}).catch(function(){names=null;fail()})};
   document.body.appendChild(sc)}
 function size(){var p=cv.parentNode.getBoundingClientRect();W=p.width;H=p.height;DPR=Math.min(2,devicePixelRatio||1);cv.width=W*DPR;cv.height=H*DPR;t0=performance.now();paint()}
 function at(e){var q=cv.getBoundingClientRect(),x=e.clientX-q.left,i=Math.floor((x-geo.L)/geo.bw)+geo.a;return [i>=geo.a&&i<geo.a+geo.n&&x>=geo.L?i:-1,x,e.clientY-q.top]}
 function rowAt(y){return geo.R.length>1?geo.R[Math.max(0,Math.min(geo.R.length-1,Math.floor((y-geo.top)/geo.rh)))]:null}
 function close(){hideBig();box.classList.remove('on');document.body.classList.remove('tl-on');A.closeCard();A.shown(false)}
-function open(s,v){if(v){st.view=v;st.table=false}else if(!s&&SHOP[st.view])st.view='how';
-  if(s){st.table=false;st.view='art';st.art=s;st.by='m';st.year=0}
+function open(s,v){if(v){st.view=v}else if(!s&&SHOP[st.view])st.view='how';
+  if(s){st.view='art';st.art=s;st.by='m';st.year=0}
   box.classList.add('on');document.body.classList.add('tl-on');A.closeCard();A.shown(true);hov=pick=-1;build();box.querySelector('.tl-x').focus({preventScroll:true})}
 box=el('section','tl');box.setAttribute('aria-label','Timeline');
 var hd=el('div','tl-hd'),ti=el('div');var h2=el('h2');h2.appendChild(document.createTextNode('The same music, '));h2.appendChild(el('em',null,'in order'));h2.appendChild(document.createTextNode('.'));ti.appendChild(h2);sub=el('p','tl-sub');ti.appendChild(sub);hd.appendChild(ti);
 var xb=pill('Back to the sky',null,function(){close()});xb.className='pill tl-x';hd.appendChild(xb);box.appendChild(hd);
 ctl=el('div','tl-ctl');box.appendChild(ctl);leg=el('div','tl-leg');box.appendChild(leg);
-var pl=el('div','tl-plot');cv=el('canvas');cv.tabIndex=0;cv.setAttribute('role','img');cv.setAttribute('aria-label','Chart of listening over time. Use the arrow keys to move and Enter to open, or press As a table.');tip=el('div','tl-tip');tip.setAttribute('aria-live','polite');pl.appendChild(cv);pl.appendChild(tip);box.appendChild(pl);
-tbl=el('div','tl-tbl');tbl.tabIndex=0;tbl.hidden=true;box.appendChild(tbl);
+var pl=el('div','tl-plot');cv=el('canvas');cv.tabIndex=0;cv.setAttribute('role','img');cv.setAttribute('aria-label','Chart of listening over time. Use the arrow keys to move and Enter to open.');tip=el('div','tl-tip');tip.setAttribute('aria-live','polite');pl.appendChild(cv);pl.appendChild(tip);box.appendChild(pl);
 box.appendChild(foot);
 document.body.appendChild(box);cx=cv.getContext('2d');
 cv.addEventListener('pointermove',function(e){if(!geo||e.pointerType==='touch')return;var q=at(e);cv.style.cursor=q[0]>=0||(geo.R.length>1&&!st.g)?'pointer':'default';if(q[0]!==hov){hov=q[0];paint()}showTip(q[0],q[1])});
@@ -173,6 +171,6 @@ cv.addEventListener('pointerleave',function(){hov=-1;showTip(-1);paint()});
 cv.addEventListener('click',function(e){var q=at(e),r=rowAt(q[2]);if(r&&!st.g&&(q[0]<0||W<620)){go(function(){st.g=r.k});return}if(q[0]>=0)details(q[0])});
 cv.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();e.stopPropagation();hov=hov<0?(d>0?geo.a:geo.a+geo.n-1):Math.max(geo.a,Math.min(geo.a+geo.n-1,hov+d));paint();showTip(hov,geo.L+(hov-geo.a+.5)*geo.bw)}else if(e.key==='Enter'&&hov>=0)details(hov)});
 addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('on')){if(A.cardOpen())A.closeCard();else if(!(SHOP[st.view]&&BIG[bigKey()]&&BIG[bigKey()].back()))close();e.stopImmediatePropagation()}},true);
-addEventListener('resize',function(){if(box.classList.contains('on')&&!st.table&&!isM())size()});
+addEventListener('resize',function(){if(box.classList.contains('on')&&!isM())size()});
 return {load:function(d){D=d},open:open,close:close};
 };

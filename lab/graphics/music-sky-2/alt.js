@@ -45,7 +45,7 @@ function firstScreen(){
     var br=el('p','alt-bridge');br.id='alt-bridge';as.parentNode.insertBefore(br,as.nextSibling)}
   var strip=el('div','alt-strip');strip.id='alt-strip';strip.setAttribute('role','status');
   var sp=el('span');sp.appendChild(el('i'));sp.appendChild(el('b',null,'Business reading is on. '));sp.appendChild(document.createTextNode('Artist = customer, genre = product line, hours = revenue. The numbers are still my music.'));
-  var b1=el('button',null,'See the translation');b1.addEventListener('click',function(){sheet('table',table)});
+  var b1=el('button',null,'See the translation');b1.addEventListener('click',function(){sheet('swap',swap)});
   var b2=el('button',null,'Back to music');b2.addEventListener('click',function(){setBiz(false)});
   strip.appendChild(sp);strip.appendChild(b1);strip.appendChild(b2);document.body.appendChild(strip);
 }
@@ -68,6 +68,7 @@ function setBiz(on){
   var as=$('alt-stats');if(as&&meta){as.textContent='';[[nf(meta.artists),' customers · '],[nf(meta.plays),' orders · '],[nf(stars.length),' with a name here']].forEach(function(p){as.appendChild(el('b',null,p[0]));as.appendChild(document.createTextNode(p[1]))})}
   var br=$('alt-bridge');if(br)br.textContent=biz?'Underneath it is still 30 years of my music. Yours would be your orders.':'This is 30 years of my music. It could be five years of your orders.';
   redraw();if(tourAt>=0)tour(tourAt);
+  dispatchEvent(new Event('sky-words'));
 }
 
 /* ---------- a sheet: one view, full screen ---------- */
@@ -197,14 +198,14 @@ function jars(box){
 }
 
 /* ---------- the translation ---------- */
-function table(box){
+function swap(box){
   var l=el('p','alt-label');l.appendChild(el('i'));l.appendChild(document.createTextNode('The translation'));box.appendChild(l);
   box.appendChild(el('h2',null,'Now swap the words.'));open.s.setAttribute('aria-label','The translation');
   box.appendChild(el('p','alt-intro','Nothing on this page is invented business data. It is my music, read with business words, to show what the same work would tell you about your own numbers.'));
-  var tb=el('table','alt-table'),hr=el('tr');hr.appendChild(el('th',null,'On the music sky'));hr.appendChild(el('th',null,'In a business'));tb.appendChild(hr);
+  var tb=el('ul','alt-swap');
   [['An artist','A customer'],['A genre','A product line, or a type of client'],['Hours played','Revenue'],['A play','An order'],['First listen','First order'],
    ['Lost loves','Customers who quietly stopped buying'],['The faithful and the flings','Loyal customers and one-off buyers'],['How much of a year was new','New customers against returning ones'],
-   ['A song I asked my phone about, then played for years','An enquiry that became a customer'],['Ask my music','Ask your sales, in plain words']].forEach(function(r){var tr=el('tr');tr.appendChild(el('td',null,r[0]));tr.appendChild(el('td',null,r[1]));tb.appendChild(tr)});
+   ['A song I asked my phone about, then played for years','An enquiry that became a customer'],['Ask my music','Ask your sales, in plain words']].forEach(function(r){var li=el('li');li.appendChild(el('span','a',r[0]));li.appendChild(el('i'));li.appendChild(el('span','b',r[1]));tb.appendChild(li)});
   box.appendChild(tb);var a=el('a','alt-go','Read how it was made');a.href=ME+'how/';box.appendChild(a);
 }
 
@@ -231,5 +232,5 @@ function tour(i){
 /* ---------- start ---------- */
 firstScreen();setBiz(biz);
 fetch(SRC+'data.json').then(function(r){return r.json()}).then(function(d){meta=d[0];stars=d.slice(1).filter(function(s){return s&&s.n&&s.y});setBiz(biz);
-  var v=new URLSearchParams(location.search).get('see');if(v==='compare')sheet('cmp',compare);else if(v==='faithful')sheet('faith',faithful);else if(v==='new')sheet('new',jars);else if(v==='three')tour(0);else if(v==='translation')sheet('table',table)}).catch(function(){});
+  var v=new URLSearchParams(location.search).get('see');if(v==='compare')sheet('cmp',compare);else if(v==='faithful')sheet('faith',faithful);else if(v==='new')sheet('new',jars);else if(v==='three')tour(0);else if(v==='translation')sheet('swap',swap)}).catch(function(){});
 })();
