@@ -14,6 +14,8 @@ function mix(c,k){var q=c.split(',').map(Number),z=[0,58,58];return 'rgb('+q.map
 function ink(c){var q=c.split(',').map(Number);return q[0]*.299+q[1]*.587+q[2]*.114>125?'#062E2E':'#fff'}
 function btn(c,t,f){var b=el('button',c,t);b.type='button';b.addEventListener('click',f);return b}
 function pct(r){var p=r/meta.artists*100;return p<=.1?'Top 0.1%':p<=.5?'Top 0.5%':p<=1?'Top 1%':p<=2?'Top 2%':'Top 5%'}
+// a concert before the first play counts as the first listen
+function met(s){return Math.min.apply(0,[began(s)].concat((s.live||[]).map(function(l){return +(/\d{4}/.exec(l[0])||[9999])[0]})))}
 function began(s){return s.f===2007?Math.floor(s.b):s.f}
 function mine(k){return RK.filter(function(s){return s.g===k})}
 /* pictures: the photo stays a coloured disc until it arrives */
@@ -60,7 +62,7 @@ function artist(s,from){
   var tt=el('div','pg-tt'),gs=el('p','pg-g');if(s.g==='?')gs.textContent='Not sorted yet';else [s.g,s.g2].forEach(function(k,i){if(!k||!gal[k])return;gs.appendChild(btn('pill',gal[k].name,function(){A.go({g:k})}))});tt.appendChild(gs);tt.appendChild(el('h2',null,s.n));
   var acts=el('p','pg-a');acts.appendChild(A.link(A.SP+(s.id?'artist/'+s.id:'search/'+encodeURIComponent(s.n)+'/artists'),'Open in Spotify ↗'));acts.appendChild(btn('pg-l','Month by month',function(){A.record(s)}));acts.appendChild(btn('pg-l','Copy link',function(){var t=this;if(navigator.clipboard)navigator.clipboard.writeText(location.href).then(function(){t.textContent='Link copied';setTimeout(function(){t.textContent='Copy link'},2000)})}));tt.appendChild(acts);hd.appendChild(tt);inn.appendChild(hd);
   var pk=peak(s.y),al=s.al[0],cov=null;if(al){cov=el('img');cov.alt='';cov.width=72;cov.height=72;cov.hidden=true;var got=A.thumb('track',al[2],function(im){cov.src=im.src;cov.hidden=false});if(got){cov.src=got.src;cov.hidden=false}}
-  inn.appendChild(facts([['My ranking','#'+s.rank,pct(s.rank)+' of '+fmt(meta.artists)+' artists'],['Time together',n1(s.h,'hour'),s.h>=48?'That is '+fmt(s.h/24)+' days and nights':'Since the first listen'],['First listen',String(began(s)),''],['Peak year',pk.t==='Early'?'Early years':pk.t,n1(pk.h,'hour')+(pk.t==='Early'?', up to 2008':' that year')],al&&['Album I played most',al[0],n1(al[1],'hour'),'pg-al',cov]]));
+  inn.appendChild(facts([['My ranking','#'+s.rank,pct(s.rank)+' of '+fmt(meta.artists)+' artists'],['Time together',n1(s.h,'hour'),s.h>=48?'That is '+fmt(s.h/24)+' days and nights':'Since the first listen'],['First listen',String(met(s)),''],['Peak year',pk.t==='Early'?'Early years':pk.t,n1(pk.h,'hour')+(pk.t==='Early'?', up to 2008':' that year')],al&&['Album I played most',al[0],n1(al[1],'hour'),'pg-al',cov]]));
   inn.appendChild(sec('Every year of us. A bigger record means more hours.',thread(s.y,s.c,began(s),'Hours of '+s.n)));
   var ex=el('div','pg-ex');[['Seen live',function(c){return !c[2]}],['On the dance floor',function(c){return c[2]}]].forEach(function(k){var ls=(s.live||[]).filter(k[1]);if(!ls.length)return;var o=el('ul');ls.forEach(function(c){var li=el('li',null,c[1]||'Yes, I was there');if(c[0])li.appendChild(el('small',null,c[0]));o.appendChild(li)});ex.appendChild(sec(k[0],o))});
   if(s.sz){var o=el('ul');s.sz.slice(0,6).forEach(function(c){var li=el('li',null,c[0]);li.appendChild(el('small',null,String(c[1])));o.appendChild(li)});ex.appendChild(sec('Songs I had to Shazam',o))}if(ex.firstChild)inn.appendChild(ex);
