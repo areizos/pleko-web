@@ -40,29 +40,32 @@ function river(cb){if(RV){cb();return}fetch('river.json?v=5').then(function(r){r
 /* Genres on the same canvas as Artists and Years (Alex, 29 Dec 2026, picked "Melt" out of three, then asked for a much more chic animation that works from Artists and from Years).
    One wave from left to right, no separate steps: a thin thread per genre is drawn through the years, the planets fly onto their thread, take their genre's colour, stretch along it like a drop of paint and run together, while the layer swells from its thread until it touches its neighbours.
    Everything is drawn as sharp shapes (no grid). MG.m = how far the melt is (0 to 1), MG.w = how far the threads are drawn. Leaving plays it backwards, faster. Data: melt.json, made by melt.py. The older month by month view is one tap away, "In depth". */
-var MD=null,MG=null;
+var MD=null,MG=null,MY=2005,MN=(2027-MY)*12,MZ=MN-1,hoverM=null; // MY = first year drawn (Alex, 30 Dec 2026: the years before hold too little to see); planets from earlier years sit at the left edge
 var GB={a:[245,96,122],e:[91,141,239],p:[255,157,196],d:[255,200,61],h:[255,107,44],t:[142,124,255],s:[217,70,59],r:[111,214,255],f:[168,214,92],m:[216,230,242],j:[201,138,62],l:[46,230,168]};
 function ss(q){q=Math.max(0,Math.min(1,q));return q*q*(3-2*q)}
-function meltData(cb){if(MD){meltPlace();cb();return}fetch('melt.json?v=1').then(function(r){return r.json()}).then(function(d){MD={k:d.k.split(''),v:d.v};meltPlace();cb()}).catch(function(){$('hint').textContent='The genres did not load. Try again in a moment.';$('hint').classList.remove('off')})}
+function meltData(cb){if(MD){meltPlace();cb();return}fetch('melt.json?v=1').then(function(r){return r.json()}).then(function(d){MD={k:d.k.split(''),v:d.v.map(function(r){return r.slice(r.length-MN)})};meltPlace();cb()}).catch(function(){$('hint').textContent='The genres did not load. Try again in a moment.';$('hint').classList.remove('off')})}
 /* the layers for this screen: MD.e[g][i] = upper edge of layer g in month i, in sky units; the last row is the bottom */
 function meltPlace(){
-  var ph=W<760,S0=(W-60)/2460,hw=MD.hw=Math.max(200,ph?Math.min(H-450,330):Math.min(H-400,W*.36))/S0,n=360,i,g,G=MD.k.length,mx=0,tot=[],E=MD.e=[];MD.s0=S0;
-  for(i=0;i<n;i++){tot[i]=0;for(g=0;g<G;g++)tot[i]+=MD.v[g][i];mx=Math.max(mx,tot[i])}
+  var ph=W<760,S0=(W-60)/2520,hw=MD.hw=Math.max(200,ph?Math.min(H-400,330):Math.min(H-300,W*.5))/S0,n=MN,i,g,G=MD.k.length,mx=0,tot=[],E=MD.e=[];MD.s0=S0;
+  for(i=0;i<n;i++){tot[i]=0;for(g=0;g<G;g++)tot[i]+=MD.v[g][i];mx=Math.max(mx,tot[i])}MD.mx=mx;
   for(g=0;g<=G;g++)E[g]=[];for(i=0;i<n;i++){var y=-tot[i]/mx*hw/2;for(g=0;g<G;g++){E[g][i]=y;y+=MD.v[g][i]/mx*hw}E[G][i]=y}
-  var L=[];stars.forEach(function(s,j){var gi=MD.k.indexOf(s.g);if(gi<0)gi=0;var yr=+s.yk||2008,at=(yr-1997)*12+.8+rnd(j*3+1)*10.4,q=MX(at),a=ME(gi,at),z=ME(gi+1,at),th=z-a;s.gi=gi;s.mx=q;s.my=a+th*(.12+.76*rnd(j*3+2));s.m0=q;s.m1=s.my;L.push(s)});
+  var L=[];stars.forEach(function(s,j){var gi=MD.k.indexOf(s.g);if(gi<0)gi=0;var yr=+s.yk||2008,at=Math.max(1+rnd(j*3+1)*5,(yr-MY)*12+.8+rnd(j*3+1)*10.4),q=MX(at),a=ME(gi,at),z=ME(gi+1,at),th=z-a;s.gi=gi;s.mx=q;s.my=a+th*(.12+.76*rnd(j*3+2));s.m0=q;s.m1=s.my;L.push(s)});
   L.sort(function(p,q){return p.mx-q.mx});var pull=.12,it,u,v,p,q;
   for(it=0;it<24;it++)for(u=0;u<L.length;u++){p=L[u];for(v=u+1;v<L.length;v++){q=L[v];var dx=q.mx-p.mx;if(dx>70)break;var R=(p.r+q.r)*.72+2,dy=q.my-p.my;if(Math.abs(dy)>=R||Math.abs(dx)>=R)continue;var d=Math.sqrt(dx*dx+dy*dy)||.1;if(d<R){var k=(R-d)/2/d*.5;p.mx-=dx*k;q.mx+=dx*k;p.my-=dy*k;q.my+=dy*k}}
     p.mx+=(p.m0-p.mx)*pull;p.my+=(p.m1-p.my)*pull}
   stars.forEach(function(s){s.mu=Math.max(0,Math.min(1,(s.mx+1200)/2400))});
   // a name for each layer, where it is widest and nobody else is written
-  MD.l=[];MD.lm={};var used=[];MD.k.map(function(k,g){return [k,g,Math.max.apply(null,MD.v[g])]}).sort(function(p,q){return q[2]-p[2]}).slice(0,ph?6:12).forEach(function(o){var g=o[1],best=-1e9,at=0,f=ph?70:110,nm=gal[o[0]].name,ed=Math.ceil((nm.length*3.6+14)/(2400*S0)*360);
+  MD.l=[];MD.lm={};var used=[];MD.k.map(function(k,g){return [k,g,Math.max.apply(null,MD.v[g])]}).sort(function(p,q){return q[2]-p[2]}).slice(0,ph?6:12).forEach(function(o){var g=o[1],best=-1e9,at=0,f=ph?70:110,nm=gal[o[0]].name,ed=Math.ceil((nm.length*3.6+14)/(2400*S0)*MN);
     for(i=ed;i<n-ed;i++){var th=(E[g+1][i]-E[g][i])*S0,x=MX(i)*S0,y=(E[g+1][i]+E[g][i])/2*S0,sc=Math.min(th,34);used.forEach(function(w){var ax=Math.abs(w[0]-x),ay=Math.abs(w[1]-y);if(ax<w[2]+nm.length*4&&ay<26)sc-=60;else if(ax<f&&ay<34)sc-=6});if(sc>best){best=sc;at=i}}
     var q={k:o[0],name:nm,x:MX(at),y:(E[g+1][at]+E[g][at])/2,lr:0,z:0,th:(E[g+1][at]-E[g][at])*S0};used.push([q.x*S0,q.y*S0,nm.length*4+8]);MD.l.push(q);MD.lm[q.k]=q})}
-function MX(i){return -1200+i/359*2400}
-function ME(g,i){i=Math.max(0,Math.min(358.999,i));var a=Math.floor(i),E=MD.e[g];return E[a]+(E[a+1]-E[a])*(i-a)}
-function genreAt(px,py){if(!MD||lay!=='gen')return null;var i=((px-TX)/S+1200)/2400*359,y=(py-TY)/S,g;if(i<0||i>359)return null;for(g=0;g<MD.k.length;g++)if(y>=ME(g,i)-3/S&&y<ME(g+1,i)+3/S&&ME(g+1,i)-ME(g,i)>.5)return MD.k[g];return null}
+function MX(i){return -1200+i/MZ*2400}
+function ME(g,i){i=Math.max(0,Math.min((MZ-.001),i));var a=Math.floor(i),E=MD.e[g];return E[a]+(E[a+1]-E[a])*(i-a)}
+function genreAt(px,py){if(!MD||lay!=='gen')return null;var i=((px-TX)/S+1200)/2400*MZ,y=(py-TY)/S,g;if(i<0||i>MZ)return null;for(g=0;g<MD.k.length;g++)if(y>=ME(g,i)-3/S&&y<ME(g+1,i)+3/S&&ME(g+1,i)-ME(g,i)>.5)return MD.k[g];return null}
+function meltAt(px,py){var k=MG&&MG.m<1?null:genreAt(px,py);if(!k)return null;var y=Math.max(0,Math.min(MN/12-1,Math.floor(((px-TX)/S+1200)/2400*MZ/12))),g=MD.k.indexOf(k),h=0,i;for(i=y*12;i<y*12+12;i++)h+=MD.v[g][i];return {k:k,y:MY+y,h:h/10,x:px,py:py}}
+function meltTip(){var q=hoverM;if(!q||lay!=='gen'||hoverG)return;var t=gal[q.k].name+' · '+q.y,u=(q.h<1?'under 1 hour':'about '+(q.h<20?Math.round(q.h):Math.round(q.h/5)*5)+' hours'),c=GB[q.k];cx.font='600 14px "Source Sans 3",system-ui,sans-serif';var w=Math.max(cx.measureText(t).width,cx.measureText(u).width)+44,x=Math.max(8,Math.min(W-w-8,q.x+16)),y=Math.max(8,q.py-62);
+  cx.fillStyle='rgba('+PAPER+',.97)';rr(x,y,w,48,12);cx.fill();cx.fillStyle='rgb('+c+')';cx.beginPath();cx.arc(x+16,y+17,5,0,7);cx.fill();cx.textAlign='left';cx.textBaseline='middle';cx.fillStyle='#12302f';cx.fillText(t,x+28,y+17);cx.font='14px "Source Sans 3",system-ui,sans-serif';cx.fillText(u,x+28,y+34)}
 function meltTick(now){if(!MG)return;var dt=lastT?Math.min(60,now-lastT):0;MG.w=Math.min(1,MG.w+dt/1300);if(MG.on||MG.dir<0)MG.m+=dt/(MG.dir<0?900:2300)*MG.dir;if(MG.m>=1)MG.m=1;if(MG.m<=0&&MG.dir<0){var f=MG.then;MG=null;if(f)f()}}
-/* how far the melt is at one place: u = 0 on the left (1997), 1 on the right (2026). The left melts first. */
+/* how far the melt is at one place: u = 0 on the left (the first year drawn), 1 on the right (2026). The left melts first. */
 function meltK(u){if(!MG)return 1;var k=MG.m*1.8-u*.8;return k<0?0:k>1?1:k}
 function ez(q){return q<=0?0:q>=1?1:q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2}
 function meltFade(s){return 1-ss(meltK(s.mu)/.4)}
@@ -73,7 +76,10 @@ function drawMelt(now){
   function P(x,y){if(!d3){X=x*S+TX;Y=y*S+TY;K=S;return}var vx=x-PV[0],vy=y-PV[1],vz=-PV[2],x1=vx*cy+vz*sy,z1=-vx*sy+vz*cy,y1=vy*cp-z1*sp,z2=vy*sp+z1*cp,f=Dw/Math.max(80,Dw+z2);X=W/2+x1*S*f;Y=H/2+y1*S*f;K=S*Math.min(f,1.5)}
   // the years underneath
   cx.font='12px "Source Sans 3",system-ui,sans-serif';cx.textAlign='center';cx.textBaseline='middle';var st=2400/30*S<34?5:1;
-  for(i=0;i<30;i++){if(st>1&&(1997+i)%5)continue;k=al*(MG?ss((w*1.5-i/30)*4):1);if(k<=0)continue;P(MX(i*12+6),base);cx.fillStyle='rgba('+MINT+','+k+')';cx.fillText(String(1997+i),X,Y+20)}
+  for(i=0;i<MN/12;i++){if(st>1&&(MY+i)%5)continue;k=al*(MG?ss((w*1.5-i/(MN/12))*4):1);if(k<=0)continue;P(MX(i*12+6),base);cx.fillStyle='rgba('+MINT+','+k+')';cx.fillText(String(MY+i),X,Y+20)}
+  if(al>0){var hs=[100,50,25,20,10,5],hh=5,un=MD.hw/MD.mx;for(i=0;i<hs.length;i++)if(hs[i]*10*un*S<=MD.hw*S*.3){hh=hs[i];break}
+    var bh=hh*10*un/2;P(-1262,-bh);var bx=X,b0=Y;P(-1262,bh);var b1=Y;cx.strokeStyle='rgba('+MINT+','+.8*al+')';cx.lineWidth=1;cx.beginPath();cx.moveTo(bx-4,b0);cx.lineTo(bx+4,b0);cx.moveTo(bx,b0);cx.lineTo(bx,b1);cx.moveTo(bx-4,b1);cx.lineTo(bx+4,b1);cx.stroke();
+    cx.save();cx.translate(bx-10,(b0+b1)/2);cx.rotate(-Math.PI/2);cx.fillStyle='rgba('+MINT+','+al+')';cx.fillText(hh+' hours a month',0,0);cx.restore()}
   if(!al)return;
   // the layers, each swelling from its own middle
   var lw=Math.min(2,1.2+S*.6)*ss((m-.3)/.5),T=[],B=[];cx.lineJoin='round';cx.strokeStyle='rgb('+BGC+')';
@@ -82,7 +88,7 @@ function drawMelt(now){
     if(n<2)continue;cx.beginPath();for(i=0;i<n;i++)cx.lineTo(T[i*2],T[i*2+1]);for(i=n-1;i>=0;i--)cx.lineTo(B[i*2],B[i*2+1]);cx.closePath();cx.fillStyle='rgb('+GB[MD.k[g]]+')';cx.fill();if(lw>.05){cx.lineWidth=lw;cx.stroke()}}
   if(m>=1)return;
   // the threads the planets land on
-  var ta=.7*(1-ss((m-.75)/.25))*(MG&&MG.dir<0?ss(m*4):1),end=w*1.08*359;cx.lineWidth=1.25;cx.lineCap='round';
+  var ta=.7*(1-ss((m-.75)/.25))*(MG&&MG.dir<0?ss(m*4):1),end=w*1.08*MZ;cx.lineWidth=1.25;cx.lineCap='round';
   if(ta>0)for(g=0;g<G;g++){var F0=MD.e[g],F1=MD.e[g+1],pen=false;cx.beginPath();
     for(i=0;i<360&&i<=end;i+=2){if((F1[i]-F0[i])*S<.35){pen=false;continue}P(MX(i),(F0[i]+F1[i])/2);if(pen)cx.lineTo(X,Y);else cx.moveTo(X,Y);pen=true}
     cx.strokeStyle='rgba('+GB[MD.k[g]]+','+ta+')';cx.stroke()}
@@ -101,7 +107,7 @@ function setLay(v,then){endGrow();stop();if(v===lay&&!(MG&&MG.dir<0)){if(then)th
   if(lay==='gen'&&MG){if(v==='gen'){MG.dir=1;MG.then=MG.to=null;nuPaint();return}MG.to=v;MG.dir=-1;MG.then=function(){setLay(v,then)};if(!still){closeCard();nuPaint();kick();return}MG=null}
   if(v==='gen'&&!(MD&&MD.at===W+'x'+H&&RV)){river(function(){meltData(function(){MD.at=W+'x'+H;setLay(v,then)})});return}
   river(function(){
-  var up=v!=='sky',ge=v==='gen',R=v==='river'?RV.r:ge?.8:1;MG=null;stars.forEach(function(s){s.tx=ge?s.mx:up?s.rx:s.hx;s.ty=ge?s.my:up?s.ry:s.hy;s.tz=up?0:s.hz});closeCard();nuYear='';lay=v;GA=ge?MD.l:up?RV.g:meta.gal;LG=ge?MD.lm:up?RV.m:gal;specks=null;bk=[];shot=null;hover=null;hoverG=null;
+  var up=v!=='sky',ge=v==='gen',R=v==='river'?RV.r:ge?.8:1;MG=null;stars.forEach(function(s){s.tx=ge?s.mx:up?s.rx:s.hx;s.ty=ge?s.my:up?s.ry:s.hy;s.tz=up?0:s.hz});closeCard();nuYear='';lay=v;GA=ge?MD.l:up?RV.g:meta.gal;LG=ge?MD.lm:up?RV.m:gal;specks=null;bk=[];shot=null;hover=null;hoverG=null;hoverM=null;
   if(!up&&!LITE&&!PHONE){PV=[(W/2-TX)/S,(H/2-TY)/S,0];d3=true}
   stars.forEach(function(s){s.ax=s.x;s.ay=s.yy;s.az=s.z;s.x=s.tx;s.yy=s.ty;s.z=s.tz;s.dl=ge?s.mu*.5:((s.rx+1000)/2000)*.35});
   layA={t:performance.now(),up:up,R:R,d:ge?2000:1500,sp:ge?.5:.65,yaw:yaw%(Math.PI*2),pitch:pitch,r:layR,then:then};if(layA.yaw>Math.PI)layA.yaw-=Math.PI*2;if(layA.yaw<-Math.PI)layA.yaw+=Math.PI*2;
@@ -207,9 +213,9 @@ function size(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c
 function fit(animate){
   var a=stars.filter(function(s){return s.g!=='?'}),x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
   a.forEach(function(s){x0=Math.min(x0,s.x-s.r);x1=Math.max(x1,s.x+s.r);y0=Math.min(y0,s.yy-s.r);y1=Math.max(y1,s.yy+s.r)});
-  if(lay==='gen'){x0=-1230;x1=1230;y0=-MD.hw/2;y1=MD.hw/2+30/MD.s0}
+  if(lay==='gen'){x0=-1290;x1=1230;y0=-MD.hw/2;y1=MD.hw/2+30/MD.s0}
   if(lay==='river'&&RV)RV.g.forEach(function(g){x0=Math.min(x0,g.x-60);x1=Math.max(x1,g.x+60)});
-  var on=yrs||!!grow,top=W<760?(on?165:170):190,bot=(lay!=='sky'?150:110)+(on&&W<=760?264:0);
+  var on=yrs||!!grow,top=W<760?(on?165:170):lay==='gen'?120:190,bot=(lay!=='sky'?150:110)+(on&&W<=760?264:0);
   var s=Math.min((W-60)/(x1-x0),(H-top-bot)/(y1-y0));
   MID=[(x0+x1)/2-(on&&W>760&&lay==='sky'?Math.min(130,W*.08)/s:0),(y0+y1)/2];
   if(d3&&lay==='sky'){go(s*.9,MID[0],MID[1]+(bot-top)/2/s,animate,0);return}
@@ -510,6 +516,7 @@ function draw(now){
     gl.forEach(function(q){var ga=ga0*gin(q.k,now);if(lay==='gen'){ga=ss((meltK((LG[q.k].x+1200)/2400)-.8)/.2);q.y+=(1-ga)*8}if(!ga)return;if(ga>.4)GL.push(q);var on=hoverG===q.k;cx.fillStyle=on?'rgba('+PAPER+',.95)':'rgba('+BGD+','+(.78*ga)+')';rr(q.x-q.w/2,q.y-q.h/2,q.w,q.h,q.h/2);cx.fill();
       cx.fillStyle=on?'#12302f':'rgba('+PAPER+','+ga+')';cx.font='italic '+q.f+'px "Literata",Georgia,serif';cx.fillText(q.t,q.x,q.y+1)});
   }
+  meltTip();
 }
 var GL=[],hoverG=null;
 function pickG(x,y){for(var i=GL.length-1;i>=0;i--){var q=GL[i];if(Math.abs(x-q.x)<=q.w/2+4&&Math.abs(y-q.y)<=q.h/2+4)return q.k}return null}
@@ -715,7 +722,7 @@ var pts={},moved=0,pd=0;
 cv.addEventListener('pointerdown',function(e){cv.setPointerCapture(e.pointerId);pts[e.pointerId]={x:e.clientX,y:e.clientY};moved=0;pd=0;fly=null;if(flow)flow.follow=false;lastTouch=performance.now();cv.classList.add('drag');$('hint').classList.add('off')});
 cv.addEventListener('pointermove',function(e){
   var p=pts[e.pointerId],ids=Object.keys(pts);
-  if(!p){var hg=pickG(e.clientX,e.clientY),h=hg?null:pick(e.clientX,e.clientY);if(h!==hover||hg!==hoverG){hover=h;hoverG=hg;cv.classList.toggle('hit',!!(h||hg));draw()}return}
+  if(!p){var hg=pickG(e.clientX,e.clientY),h=hg?null:pick(e.clientX,e.clientY),hm=lay==='gen'&&e.pointerType==='mouse'&&!hg?meltAt(e.clientX,e.clientY):null;if(h!==hover||hg!==hoverG||hm||hoverM){hover=h;hoverG=hg;hoverM=hm;cv.classList.toggle('hit',!!(h||hg||hm));draw()}return}
   lastTouch=performance.now();
   if(ids.length===1&&d3){yaw+=(e.clientX-p.x)*.005;pitch=Math.max(-1.3,Math.min(1.3,pitch-(e.clientY-p.y)*.005));moved+=Math.abs(e.clientX-p.x)+Math.abs(e.clientY-p.y)}
   else if(ids.length===1){TX+=e.clientX-p.x;TY+=e.clientY-p.y;moved+=Math.abs(e.clientX-p.x)+Math.abs(e.clientY-p.y)}
