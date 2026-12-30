@@ -19,7 +19,7 @@
 -->
 <script>
 (function(){
-  var SRC='/lab/graphics/music-sky/',ME='/lab/graphics/music-sky-2/',V='12';
+  var SRC='/lab/graphics/music-sky/',ME='/lab/graphics/music-sky-2/',V='13';
   fetch(SRC+'index.html',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(h){
     h=h.replace('<head>','<head><base href="'+SRC+'">')
        .replace('</head>','<link rel="stylesheet" href="'+ME+'alt.css?v='+V+'"><link rel="stylesheet" href="'+ME+'pitch.css?v='+V+'"></head>')
